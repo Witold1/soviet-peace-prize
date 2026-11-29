@@ -4,6 +4,36 @@
 [data-kind="announce"],
 [data-kind="announce-note"] { cursor: pointer; }
 
+/* Touch first-tap: square dashed reticle; dashes march along the edge. */
+#tip-arm {
+  position: fixed;
+  z-index: 4;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#tip-arm[hidden] { display: none; }
+
+#tip-arm svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#tip-arm rect {
+  fill: none;
+  stroke: #888;
+  stroke-width: 1;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+  animation: tip-arm-march 1.6s linear infinite;
+}
+
+@keyframes tip-arm-march {
+  to { stroke-dashoffset: -10; }
+}
+
 #tip {
   position: fixed;
   z-index: 5;

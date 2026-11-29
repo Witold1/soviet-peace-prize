@@ -1,12 +1,62 @@
 .tally {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
   margin: 4px 0 12px;
-  font-family: Georgia, "Palatino Linotype", Palatino, serif;
-  font-size: 26px;
-  line-height: 1.25;
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.tally-row {
+  overflow: hidden;
+  width: 100%;
+  /* Room for the footnote superscript above the baseline. */
+  padding-top: 0.2em;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tally-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tally-marquee 22s linear infinite;
+}
+
+.tally-row:nth-child(2) .tally-track {
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+
+.tally-set {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding-inline-end: 2.5rem;
+  white-space: nowrap;
+}
+
+.tally-part {
+  flex: none;
+  white-space: nowrap;
 }
 
 .tally .m { color: var(--male); }
 .tally .f { color: var(--female); }
+
+/* Bus-board crawl: content advances left → right. */
+@keyframes tally-marquee {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.tally:hover .tally-track,
+.tally:focus-within .tally-track {
+  animation-play-state: paused;
+}
 
 .swatch.sq {
   width: 11px;
@@ -198,5 +248,28 @@ html[data-display="phone"] .years-step[data-step="span"] {
 
   .years-steps {
     display: none;
+  }
+
+  .tally-row {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .tally-track {
+    animation: none;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .tally-set[aria-hidden="true"] {
+    display: none;
+  }
+
+  .tally-set {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

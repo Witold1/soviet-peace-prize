@@ -1,0 +1,58 @@
+/* Scratch pad for ideas not yet in the main telling. */
+
+.drafts-park {
+  opacity: 0.92;
+}
+
+.drafts-park > .lead {
+  max-width: 40rem;
+  margin-bottom: 1.25rem;
+  color: #555;
+}
+
+.drafts-park .essay ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.drafts-park .essay li {
+  margin: 0 0 0.65rem;
+}
+
+.drafts-park .essay li:last-child {
+  margin-bottom: 0;
+}
+
+.draft-stamps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.35rem 0 0;
+  max-width: 36rem;
+}
+
+.draft-stamps figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.draft-stamps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f3f0ea;
+}
+
+.draft-stamps figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #555;
+}
+
+@container page (max-width: 520px) {
+  .draft-stamps {
+    grid-template-columns: 1fr;
+    max-width: 18rem;
+  }
+}

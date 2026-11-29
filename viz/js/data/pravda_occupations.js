@@ -181,8 +181,7 @@ function tipOccupationLine(person) {
   var row = pravdaOccFor(person);
   var text = pravdaOccText(row);
   if (!text) return occLabel(person.occupation);
-  // Optional country tag kept separate in the file; restore for the tip quote.
-  if (row.country) text = text + " (" + row.country + ")";
+  // Country stays on the tip's «представитель …» line, not in the decree quote.
   // All lines shown in decree dative form. source:"decree" is a read from
   // the ukaz; source:"caption" + to_decree marks a portrait line rewritten
   // into that case (pending manual annotator check).

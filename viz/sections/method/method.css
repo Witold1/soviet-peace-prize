@@ -44,33 +44,13 @@
   cursor: pointer;
 }
 
-/* Float the “… >” onto the last visible line, right after the cut text
-   (not pinned to the box’s right edge). */
-.methodology li.is-clamped:not(.is-open) .meth-clamp-slot {
-  float: right;
-  width: 0;
-  height: 1.5em;
-}
-
 .methodology li.is-clamped:not(.is-open) .meth-clamp-more {
-  float: right;
-  clear: right;
-  margin-left: 0.2em;
   color: #000;
   font-weight: 500;
   letter-spacing: 0.02em;
-  line-height: 1.5;
-  /* Match section wash so the marker sits in the text, not on a white island. */
-  background: #fce5cd;
 }
 
-html[data-dev-plain] .methodology li.is-clamped:not(.is-open) .meth-clamp-more {
-  background: var(--bg);
-}
-
-.methodology li.is-open .meth-clamp-slot,
 .methodology li.is-open .meth-clamp-more,
-.methodology li:not(.is-clamped) .meth-clamp-slot,
 .methodology li:not(.is-clamped) .meth-clamp-more {
   display: none;
 }

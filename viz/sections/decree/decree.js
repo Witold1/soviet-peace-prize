@@ -9,7 +9,7 @@ var DECREE_1949_ANNOTS = [
 var DECREE_1956_ANNOTS = [
   { id: "title", x: 0.035, y: 0.484, w: 0.455, h: 0.032, textKey: "renameAnnotTitle" },
   { id: "medal", x: 0.040, y: 0.568, w: 0.228, h: 0.014, textKey: "renameAnnotMedal" },
-  { id: "ten", x: 0.268, y: 0.520, w: 0.248, h: 0.023, textKey: "renameAnnotTen" }
+  { id: "ten", x: 0.268, y: 0.520, w: 0.236, h: 0.023, textKey: "renameAnnotTen" }
 ];
 
 var DECREE_1989_ANNOTS = [
@@ -297,6 +297,9 @@ document.querySelectorAll(".ukaz-loupe").forEach(function (loupe) {
   var mark = loupe.querySelector(".ukaz-mark");
   var text = loupe.closest(".ukaz-text");
   if (!img || !lens || !mark || !text) return;
+  // Fig. 5 / 7 story stacks: side crop + markers are enough; the floating
+  // magnifier fights the stack and is hard to use on a phone.
+  if (loupe.closest(".destalin")) return;
 
   function hideLens() {
     lens.classList.remove("is-on");
@@ -391,21 +394,10 @@ document.querySelectorAll(".ukaz-loupe").forEach(function (loupe) {
 
 var destalinPrevStop = -1;
 var destalinAnimating = false;
-var destalinRushBuilt = false;
-var destalinRushRaf = 0;
-var DESTALIN_RUSH_SRCS = [
-  "../figures/pravda-1953-065-blur.jpg",
-  "../figures/pravda-1953-191-blur.jpg",
-  "../figures/pravda-1955-040-blur.jpg",
-  "../figures/destalin-blur.jpg"
-];
-var DESTALIN_RUSH_COUNT = 18;
 
-// Stable page tilts - same order as stops - so the land doesn't snap upright.
-var DESTALIN_TILTS = [-1.15, 0.9, -0.7, 1.05, -0.95];
-
-// Start on the renaming decree; › then walks the earlier destalinization carousel.
-var destalinStop = DESTALIN_TILTS.length - 1;
+// Start on the renaming decree; › then walks the earlier destalinization stops.
+var DESTALIN_STOP_COUNT = 5;
+var destalinStop = DESTALIN_STOP_COUNT - 1;
 var destalinReady = false;
 var destalinCropRaf = 0;
 
@@ -415,114 +407,6 @@ function destalinReduced() {
 
 function destalinStops() {
   return Array.prototype.slice.call(document.querySelectorAll("#destalin-carousel .destalin-panel.is-stop"));
-}
-
-function destalinRushRand(min, max) {
-  return min + Math.random() * (max - min);
-}
-
-function destalinRushSoftMask() {
-  var x = Math.round(destalinRushRand(15, 85));
-  var y = Math.round(destalinRushRand(10, 75));
-  var r = Math.round(destalinRushRand(28, 62));
-  var x2 = Math.round(destalinRushRand(10, 90));
-  var y2 = Math.round(destalinRushRand(15, 85));
-  var r2 = Math.round(destalinRushRand(18, 44));
-  return (
-    "radial-gradient(circle at " +
-    x +
-    "% " +
-    y +
-    "%, #000 0%, #000 " +
-    Math.round(r * 0.35) +
-    "%, transparent " +
-    r +
-    "%), radial-gradient(circle at " +
-    x2 +
-    "% " +
-    y2 +
-    "%, #000 0%, transparent " +
-    r2 +
-    "%)"
-  );
-}
-
-function destalinTiltFor(stopIndex) {
-  return DESTALIN_TILTS[((stopIndex % DESTALIN_TILTS.length) + DESTALIN_TILTS.length) % DESTALIN_TILTS.length];
-}
-
-function dressDestalinGhost(ghost) {
-  var tilt = destalinRushRand(-2.8, 2.8);
-  var posX = Math.round(destalinRushRand(0, 70));
-  var posY = Math.round(destalinRushRand(0, 35));
-  ghost.style.setProperty("--tilt", tilt.toFixed(2) + "deg");
-  ghost.style.setProperty("--ghost-blur", destalinRushRand(0.15, 0.85).toFixed(2) + "px");
-  ghost.style.setProperty("--soft-blur", destalinRushRand(1.4, 3.4).toFixed(2) + "px");
-  ghost.style.setProperty("--soft-mask", destalinRushSoftMask());
-  ghost.style.setProperty("--ghost-pos", posX + "% " + posY + "%");
-}
-
-function buildDestalinRush() {
-  var strip = document.getElementById("destalin-rush-strip");
-  if (!strip || destalinRushBuilt) return;
-  strip.textContent = "";
-  var i;
-  for (i = 0; i < DESTALIN_RUSH_COUNT; i++) {
-    var ghost = document.createElement("div");
-    ghost.className = "destalin-rush-ghost";
-    var src = DESTALIN_RUSH_SRCS[i % DESTALIN_RUSH_SRCS.length];
-    var base = document.createElement("img");
-    base.className = "destalin-rush-base";
-    base.src = src;
-    base.alt = "";
-    base.decoding = "async";
-    base.draggable = false;
-    var soft = document.createElement("img");
-    soft.className = "destalin-rush-soft";
-    soft.src = src;
-    soft.alt = "";
-    soft.decoding = "async";
-    soft.draggable = false;
-    soft.setAttribute("aria-hidden", "true");
-    ghost.appendChild(base);
-    ghost.appendChild(soft);
-    dressDestalinGhost(ghost);
-    strip.appendChild(ghost);
-  }
-  destalinRushBuilt = true;
-}
-
-function prepareDestalinRush(fromStop, toStop, forward) {
-  var stage = document.getElementById("destalin-stage");
-  var rush = document.getElementById("destalin-rush");
-  var strip = document.getElementById("destalin-rush-strip");
-  var page = document.querySelector("#destalin-carousel .destalin-panel.is-current .destalin-page");
-  if (!stage || !rush || !strip || !page || !strip.children.length) return null;
-  var stageRect = stage.getBoundingClientRect();
-  var pageRect = page.getBoundingClientRect();
-  var left = pageRect.left - stageRect.left;
-  var top = pageRect.top - stageRect.top;
-  var w = page.offsetWidth;
-  var h = page.offsetHeight;
-  rush.style.left = left.toFixed(1) + "px";
-  rush.style.top = top.toFixed(1) + "px";
-  rush.style.width = w.toFixed(1) + "px";
-  rush.style.height = h.toFixed(1) + "px";
-  var gap = parseFloat(getComputedStyle(strip).columnGap || getComputedStyle(strip).gap) || 6;
-  var i;
-  for (i = 0; i < strip.children.length; i++) {
-    var ghost = strip.children[i];
-    ghost.style.width = w.toFixed(1) + "px";
-    dressDestalinGhost(ghost);
-  }
-  // Soften the first/last ghost so the upright target handoff is less abrupt.
-  var startGhost = forward ? 0 : strip.children.length - 1;
-  var endGhost = forward ? strip.children.length - 1 : 0;
-  strip.children[startGhost].style.setProperty("--tilt", destalinTiltFor(fromStop).toFixed(2) + "deg");
-  strip.children[endGhost].style.setProperty("--tilt", "0deg");
-  var step = w + gap;
-  var travel = (strip.children.length - 1) * step;
-  return { strip: strip, travel: travel };
 }
 
 function applyDestalin(stopIndex, opts) {
@@ -607,90 +491,28 @@ function syncDestalinButton() {
   }
 }
 
-function clearDestalinRush(root) {
-  if (!root) return;
-  root.classList.remove("is-rushing");
-}
-
 function setDestalinStop(stopIndex, animate) {
-  var root = document.getElementById("destalin");
   var stops = destalinStops();
   if (!stops.length) return;
   var nextStop = Math.max(0, Math.min(stops.length - 1, stopIndex));
   var from = destalinStop;
   var changed = from !== nextStop;
   destalinStop = nextStop;
-  if (destalinRushRaf) {
-    cancelAnimationFrame(destalinRushRaf);
-    destalinRushRaf = 0;
-  }
   var enterCrop = changed || !destalinReady;
-  if (!animate || destalinReduced() || !changed) {
-    clearDestalinRush(root);
-    destalinAnimating = false;
-    if (animate && changed) destalinPrevStop = from;
-    applyDestalin(destalinStop, { enterCrop: enterCrop, animateCrop: false });
-    destalinReady = true;
-    syncDestalinButton();
-    return;
-  }
-  buildDestalinRush();
-  destalinAnimating = true;
+  if (animate && changed) destalinPrevStop = from;
+  destalinAnimating = false;
+  applyDestalin(destalinStop, {
+    enterCrop: enterCrop,
+    animateCrop: !!(animate && changed && !destalinReduced())
+  });
+  destalinReady = true;
   syncDestalinButton();
-  // Always leaf forward, including the wrap from last → first.
-  var forward = true;
-  clearDestalinRush(root);
-  if (root) root.classList.add("is-rushing");
-  var rush = prepareDestalinRush(from, nextStop, forward);
-  if (!rush) {
-    clearDestalinRush(root);
-    destalinAnimating = false;
-    applyDestalin(destalinStop, { enterCrop: true, animateCrop: false });
-    destalinReady = true;
-    syncDestalinButton();
-    return;
-  }
-  var strip = rush.strip;
-  var fromX = 0;
-  var toX = -rush.travel;
-  strip.style.transform = "translate3d(" + fromX.toFixed(1) + "px,0,0)";
-  void strip.offsetWidth;
-  var start = performance.now();
-  var wrap = nextStop < from;
-  var dur = wrap ? 920 : 720;
-
-  function finish() {
-    if (!destalinAnimating) return;
-    destalinAnimating = false;
-    destalinRushRaf = 0;
-    destalinPrevStop = from;
-    clearDestalinRush(root);
-    applyDestalin(destalinStop, { enterCrop: true, animateCrop: !destalinReduced() });
-    destalinReady = true;
-    syncDestalinButton();
-  }
-
-  function frame(now) {
-    var t = Math.min(1, (now - start) / dur);
-    // Ease in-out cubic: slow on the current page, whip through the carousel, settle.
-    var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    var x = fromX + (toX - fromX) * eased;
-    strip.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
-    if (t < 1) {
-      destalinRushRaf = requestAnimationFrame(frame);
-      return;
-    }
-    finish();
-  }
-
-  destalinRushRaf = requestAnimationFrame(frame);
 }
 
 function layoutDestalin() {
   var track = document.getElementById("destalin-carousel");
   var next = document.getElementById("destalin-next");
   if (!track) return;
-  buildDestalinRush();
   if (next && !next.dataset.destalinBound) {
     next.dataset.destalinBound = "1";
     function advanceDestalin() {

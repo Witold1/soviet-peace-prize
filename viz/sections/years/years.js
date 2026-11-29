@@ -118,35 +118,82 @@ function syncYearColorChrome() {
 function renderYearTally() {
   var tally = document.getElementById("year-tally");
   tally.replaceChildren();
-  var menCount = PEOPLE_SEEN.filter(function (person) { return person.gender === "male"; }).length;
-  var womenCount = PEOPLE_SEEN.length - menCount;
+  var menCount = 0;
+  var womenCount = 0;
   var minY = Infinity;
   var maxY = -Infinity;
   var cohorts = new Set();
+  var countries = new Set();
   PEOPLE_SEEN.forEach(function (person) {
+    if (person.gender === "female") womenCount += 1;
+    else menCount += 1;
     cohorts.add(person.year);
     var bounds = cohortBounds(person.year);
     if (bounds[0] < minY) minY = bounds[0];
     if (bounds[1] > maxY) maxY = bounds[1];
+    if (person.birthCountry) countries.add(person.birthCountry);
+    else if (person.country) {
+      var linked = String(person.country).split(";")[0].trim();
+      if (linked) countries.add(linked);
+    }
   });
   // 1950→1990 reads as forty years in the essay, not 41 inclusive ticks.
   var yearSpan = Math.max(0, maxY - minY);
-  var prizeCount = cohorts.size;
+  var awardCount = cohorts.size;
+  var laureateCount = PEOPLE_SEEN.length;
 
-  tally.append(tallyYears(yearSpan));
-  tally.append(", ");
-  tally.append(tallyPrizes(prizeCount));
-  tally.append(", ");
-  var menEl = document.createElement("span");
-  menEl.className = "m";
-  menEl.textContent = tallyMen(menCount);
-  tally.appendChild(menEl);
-  tally.append(", ");
-  var womenEl = document.createElement("span");
-  womenEl.className = "f";
-  womenEl.textContent = tallyWomen(womenCount);
-  tally.appendChild(womenEl);
-  tally.append(".");
+  function makePart(text, className, awardsFnMode) {
+    var el = document.createElement("span");
+    el.className = "tally-part" + (className ? " " + className : "");
+    el.appendChild(document.createTextNode(text));
+    if (awardsFnMode) {
+      var awardsFn = document.createElement("sup");
+      awardsFn.className = "fn";
+      var awardsBtn = document.createElement("button");
+      awardsBtn.type = "button";
+      awardsBtn.className = "fn-ref";
+      if (awardsFnMode === "prime") awardsBtn.id = "fnref-6";
+      awardsBtn.setAttribute("data-fn", "6");
+      awardsBtn.textContent = "6";
+      awardsFn.appendChild(awardsBtn);
+      el.appendChild(awardsFn);
+    }
+    return el;
+  }
+
+  function makeSet(items, prime) {
+    var set = document.createElement("span");
+    set.className = "tally-set";
+    if (!prime) set.setAttribute("aria-hidden", "true");
+    items.forEach(function (item) {
+      var fnMode = item.awardsFn ? (prime ? "prime" : "clone") : "";
+      set.appendChild(makePart(item.text, item.className, fnMode));
+    });
+    return set;
+  }
+
+  function makeRow(items) {
+    var row = document.createElement("div");
+    row.className = "tally-row";
+    var track = document.createElement("div");
+    track.className = "tally-track";
+    track.appendChild(makeSet(items, true));
+    // Duplicate for a seamless bus-board loop (footnote on both; id only once).
+    track.appendChild(makeSet(items, false));
+    row.appendChild(track);
+    tally.appendChild(row);
+  }
+
+  makeRow([
+    { text: tallyYears(yearSpan) },
+    { text: tallyAwards(awardCount), awardsFn: true },
+    { text: tallyCountries(countries.size) }
+  ]);
+  makeRow([
+    { text: tallyLaureates(laureateCount) },
+    { text: tallyMen(menCount), className: "m" },
+    { text: tallyWomen(womenCount), className: "f" }
+  ]);
 }
 
 function renderYears() {

@@ -163,7 +163,7 @@ var PORTRAITS = {
 };
 
 // Charts before the ghost section use faces we can show.
-// The six without one stay in PEOPLE / PEOPLE_GHOST for the closing section.
+// Names without chart portraits stay in PEOPLE / PEOPLE_GHOST for the closing section.
 var PEOPLE_SEEN = PEOPLE.filter(function (person) {
   return !!(typeof PORTRAITS === "object" && PORTRAITS && PORTRAITS[person.i]);
 });
@@ -179,5 +179,7 @@ var GHOST_PORTRAITS = {
   130: "portraits/ghosts/1973-1974 Sam Nujoma 130.jpg",
   153: "portraits/ghosts/1983-1984 Charilaos Florakis 153.jpg",
   165: "portraits/ghosts/1988 Abdul Sattar Edhi 165.jpg",
+  167: "portraits/ghosts/1952 Halldor Laxness 167.jpg",
+  168: "portraits/ghosts/Martin Andersen Nexo 168.jpg",
 };
 

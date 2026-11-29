@@ -1,6 +1,17 @@
 const tip = document.getElementById("tip");
+const tipArm = document.getElementById("tip-arm");
 let current = null;
 let pinned = false;
+// Touch/pen: first tap highlights only; second tap on the same mark opens the tip.
+let armed = false;
+let lastPointerType = "mouse";
+let ignoreClick = false;
+let touchPending = null;
+let touchStartX = 0;
+let touchStartY = 0;
+const TOUCH_SLOP = 12;
+const ARM_PAD = 2;
+const ARM_MIN = 12;
 
 function formatCoord(value) {
   return String(Math.round(value * 100000) / 100000);
@@ -59,21 +70,8 @@ function fillTip(person, options) {
   }
   const prize = document.createElement("div");
   prize.className = "meta";
-  prize.appendChild(document.createTextNode(tipPrizeLine(person)));
-  if (person.age != null && person.age !== "") {
-    prize.appendChild(document.createElement("br"));
-    prize.appendChild(document.createTextNode(agePhrase(person.age)));
-  }
+  prize.textContent = tipPrizeLine(person);
   tip.appendChild(prize);
-  const placeLine = typeof tipBornAffiliatedLine === "function"
-    ? tipBornAffiliatedLine(person)
-    : "";
-  if (placeLine) {
-    const place = document.createElement("div");
-    place.className = "meta";
-    place.textContent = placeLine;
-    tip.appendChild(place);
-  }
   const quote = typeof tipOccupationLine === "function"
     ? tipOccupationLine(person)
     : "";
@@ -83,13 +81,20 @@ function fillTip(person, options) {
     ukaz.textContent = quote;
     tip.appendChild(ukaz);
   }
-  // Temporary: Wikidata occupation / work blurb alongside the Pravda line.
-  const wikiWork = typeof workText === "function" ? workText(person) : (person.work || "");
-  if (wikiWork && wikiWork !== quote) {
-    const work = document.createElement("div");
-    work.className = "work";
-    work.textContent = wikiWork;
-    tip.appendChild(work);
+  const placeLine = typeof tipBornAffiliatedLine === "function"
+    ? tipBornAffiliatedLine(person)
+    : "";
+  if (placeLine) {
+    const place = document.createElement("div");
+    place.className = "meta";
+    place.textContent = placeLine;
+    tip.appendChild(place);
+  }
+  if (person.age != null && person.age !== "") {
+    const age = document.createElement("div");
+    age.className = "meta";
+    age.textContent = agePhrase(person.age);
+    tip.appendChild(age);
   }
   appendWikiLink(person);
 }
@@ -218,7 +223,32 @@ function restoreMark(mark) {
   mark.setAttribute("stroke", mark.dataset.stroke || "none");
 }
 
-function activate(mark, x, y) {
+function isTouchPointer(type) {
+  return type === "touch" || type === "pen";
+}
+
+function hideTipPanel() {
+  tip.hidden = true;
+  tip.classList.remove("has-portrait");
+}
+
+function clearArmReticle() {
+  if (!tipArm) return;
+  tipArm.hidden = true;
+}
+
+function showArmReticle(mark) {
+  if (!tipArm || !mark) return;
+  var r = mark.getBoundingClientRect();
+  var side = Math.max(r.width, r.height, ARM_MIN) + ARM_PAD * 2;
+  tipArm.style.width = side + "px";
+  tipArm.style.height = side + "px";
+  tipArm.style.left = r.left + r.width / 2 - side / 2 + "px";
+  tipArm.style.top = r.top + r.height / 2 - side / 2 + "px";
+  tipArm.hidden = false;
+}
+
+function highlightMark(mark) {
   if (current && current !== mark) restoreMark(current);
   current = mark;
   if (mark.dataset.kind === "announce") {
@@ -230,36 +260,61 @@ function activate(mark, x, y) {
       var hotPrize = hotRoot.querySelector('.announce-prize-mark[data-announce="' + mark.dataset.announce + '"]');
       if (hotPrize) hotPrize.classList.add("is-hot");
     }
-    if (typeof fillAnnounceTip === "function") {
-      fillAnnounceTip(ANNOUNCE_EVENTS[Number(mark.dataset.announce)]);
-    }
-    placeTip(x, y);
     return;
   }
   if (mark.dataset.kind === "announce-note") {
     mark.classList.add("is-hot");
-    if (typeof fillAnnounceNoteTip === "function") {
-      fillAnnounceNoteTip(mark.dataset.note);
-    }
-    placeTip(x, y);
     return;
   }
   if (mark.dataset.kind === "medal" || mark.dataset.kind === "portrait") {
     mark.classList.add("is-hot");
     var tile = mark.querySelector(".tile");
     if (tile && tile.dataset.hot) tile.style.background = tile.dataset.hot;
-  } else if (isMapSquareMark(mark)) {
+    return;
+  }
+  if (isMapSquareMark(mark)) {
     mark.classList.add("is-hot");
-  } else {
-    mark.setAttribute("fill", mark.dataset.hot);
-    mark.setAttribute("stroke", "#000");
-    if (!mark.getAttribute("stroke-width")) mark.setAttribute("stroke-width", "1.25");
-    mark.setAttribute("vector-effect", "non-scaling-stroke");
+    return;
+  }
+  mark.setAttribute("fill", mark.dataset.hot);
+  mark.setAttribute("stroke", "#000");
+  if (!mark.getAttribute("stroke-width")) mark.setAttribute("stroke-width", "1.25");
+  mark.setAttribute("vector-effect", "non-scaling-stroke");
+}
+
+function fillTipFor(mark) {
+  if (mark.dataset.kind === "announce") {
+    if (typeof fillAnnounceTip === "function") {
+      fillAnnounceTip(ANNOUNCE_EVENTS[Number(mark.dataset.announce)]);
+    }
+    return;
+  }
+  if (mark.dataset.kind === "announce-note") {
+    if (typeof fillAnnounceNoteTip === "function") {
+      fillAnnounceNoteTip(mark.dataset.note);
+    }
+    return;
   }
   var onWall = mark.dataset.kind === "medal" || mark.dataset.kind === "portrait" || mark.dataset.kind === "empty";
   if (mark.dataset.g) fillPlaceTip(PLACE_GROUPS[Number(mark.dataset.g)]);
   else fillTip(PEOPLE[Number(mark.dataset.i)], { skipPortrait: onWall });
+}
+
+function activate(mark, x, y) {
+  armed = false;
+  clearArmReticle();
+  highlightMark(mark);
+  fillTipFor(mark);
   placeTip(x, y);
+}
+
+function armMark(mark) {
+  pinned = false;
+  armed = true;
+  hideTipPanel();
+  if (current && current !== mark) restoreMark(current);
+  current = mark;
+  showArmReticle(mark);
 }
 
 function deactivate(mark) {
@@ -267,40 +322,46 @@ function deactivate(mark) {
   if (current) restoreMark(current);
   current = null;
   pinned = false;
-  tip.hidden = true;
-  tip.classList.remove("has-portrait");
+  armed = false;
+  clearArmReticle();
+  hideTipPanel();
 }
 
 document.body.addEventListener("pointerover", function (event) {
+  if (isTouchPointer(event.pointerType)) return;
   if (insideTip(event.target)) return;
-  if (pinned) return;
+  if (pinned || armed) return;
   const mark = markFrom(event.target);
   if (!mark) return;
   activate(mark, event.clientX, event.clientY);
 });
 
 document.body.addEventListener("pointermove", function (event) {
-  if (!current || pinned || insideTip(event.target)) return;
+  if (isTouchPointer(event.pointerType)) return;
+  if (!current || pinned || armed || tip.hidden || insideTip(event.target)) return;
   placeTip(event.clientX, event.clientY);
 });
 
 document.body.addEventListener("pointerout", function (event) {
+  if (isTouchPointer(event.pointerType)) return;
   const toTip = insideTip(event.relatedTarget);
   const mark = markFrom(event.target);
   if (mark) {
     const next = markFrom(event.relatedTarget);
-    if (next === mark || toTip || pinned) return;
+    if (next === mark || toTip || pinned || armed) return;
     deactivate(mark);
     return;
   }
-  if (insideTip(event.target) && !toTip && !markFrom(event.relatedTarget) && !pinned) {
+  if (insideTip(event.target) && !toTip && !markFrom(event.relatedTarget) && !pinned && !armed) {
     deactivate(current);
   }
 });
 
 document.body.addEventListener("focusin", function (event) {
+  // Tap-focus on touch must not open the tip; two-tap handles that.
+  if (isTouchPointer(lastPointerType)) return;
   if (insideTip(event.target)) return;
-  if (pinned) return;
+  if (pinned || armed) return;
   const mark = markFrom(event.target);
   if (!mark) return;
   const rect = mark.getBoundingClientRect();
@@ -308,7 +369,8 @@ document.body.addEventListener("focusin", function (event) {
 });
 
 document.body.addEventListener("focusout", function (event) {
-  if (insideTip(event.relatedTarget) || pinned) return;
+  if (isTouchPointer(lastPointerType)) return;
+  if (insideTip(event.relatedTarget) || pinned || armed) return;
   const mark = markFrom(event.target);
   if (!mark) return;
   deactivate(mark);
@@ -317,7 +379,10 @@ document.body.addEventListener("focusout", function (event) {
 function pinFromEvent(event) {
   // Portrait tips often cover the mark; a press on the tip should pin, not no-op.
   if (insideTip(event.target)) {
-    if (current) pinned = true;
+    if (current) {
+      pinned = true;
+      armed = false;
+    }
     return true;
   }
   const mark = markFrom(event.target);
@@ -329,21 +394,88 @@ function pinFromEvent(event) {
   return false;
 }
 
-// Touch/pen: pointerover opens the tip, then pointerout on lift closes it before
-// click can pin - open/close/open flicker. Pin on pointerdown so out is ignored.
+function touchTapAt(mark, x, y) {
+  // Second tap on the armed mark: open and pin the tip.
+  if (armed && current === mark) {
+    pinned = true;
+    activate(mark, x, y);
+    return;
+  }
+  // Tip already open on this mark: keep it pinned.
+  if (pinned && current === mark && !tip.hidden) return;
+  // First tap (or a different mark): highlight only.
+  armMark(mark);
+}
+
+function clearTouchPending() {
+  touchPending = null;
+}
+
+// Touch/pen: two-tap open. Commit on pointerup so a scroll drag (moved past
+// slop) never arms or opens a tip. Ignore the synthetic click after.
 document.body.addEventListener("pointerdown", function (event) {
-  if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
-  pinFromEvent(event);
+  lastPointerType = event.pointerType || "mouse";
+  if (!isTouchPointer(event.pointerType)) return;
+  if (insideTip(event.target)) {
+    if (current) {
+      pinned = true;
+      armed = false;
+    }
+    clearTouchPending();
+    return;
+  }
+  const mark = markFrom(event.target);
+  if (!mark) {
+    clearTouchPending();
+    if (pinned || current || armed) deactivate(current);
+    return;
+  }
+  touchPending = mark;
+  touchStartX = event.clientX;
+  touchStartY = event.clientY;
 });
 
+document.body.addEventListener("pointermove", function (event) {
+  if (!touchPending || !isTouchPointer(event.pointerType)) return;
+  var dx = event.clientX - touchStartX;
+  var dy = event.clientY - touchStartY;
+  if (dx * dx + dy * dy > TOUCH_SLOP * TOUCH_SLOP) clearTouchPending();
+});
+
+document.body.addEventListener("pointerup", function (event) {
+  if (!isTouchPointer(event.pointerType)) return;
+  var mark = touchPending;
+  clearTouchPending();
+  if (!mark) return;
+  // Finger may have left the mark; still treat as a tap on the pressed target.
+  touchTapAt(mark, event.clientX, event.clientY);
+  // Swallow the synthetic click so it cannot open on the first tap.
+  ignoreClick = true;
+});
+
+document.body.addEventListener("pointercancel", function (event) {
+  if (!isTouchPointer(event.pointerType)) return;
+  clearTouchPending();
+});
+
+// Drop an armed highlight if the page moves - scroll was the intent, not a tip.
+window.addEventListener("scroll", function () {
+  if (touchPending) clearTouchPending();
+  if (armed && !pinned) deactivate(current);
+}, true);
+
 document.body.addEventListener("click", function (event) {
+  if (ignoreClick) {
+    ignoreClick = false;
+    return;
+  }
   if (pinFromEvent(event)) return;
-  if (pinned || current) deactivate(current);
+  if (pinned || current || armed) deactivate(current);
 });
 
 document.body.addEventListener("keydown", function (event) {
   if (event.key !== "Escape") return;
-  if (current || pinned) {
+  if (current || pinned || armed) {
     event.preventDefault();
     deactivate(current);
   }
