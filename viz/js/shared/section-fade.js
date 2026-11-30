@@ -22,7 +22,7 @@ function refreshSectionFadeHeight() {
 function sectionFadeNodes() {
   if (!SECTION_FADE_NODES) {
     SECTION_FADE_NODES = Array.prototype.slice.call(
-      document.querySelectorAll(".hook, #decree-1949, #occupation, #years, #decree-1956, #ages, #decree-1989, #births, #ghosts, #worlds, #drafts, #footnotes, #method")
+      document.querySelectorAll(".hook, #decree-1949, #occupation, #years, #decree-1956, #ages, #decree-1989, #births, #ghosts, #extra-gamification, #worlds, #drafts, #footnotes, #method")
     );
   }
   return SECTION_FADE_NODES;

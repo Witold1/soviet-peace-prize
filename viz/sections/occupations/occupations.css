@@ -24,8 +24,11 @@ polygon.no-link { cursor: default; }
 }
 
 .occ-scrolly:not(.is-sticky) #occ-rain-block { order: 1; }
-.occ-scrolly:not(.is-sticky) #occ-main-cap { order: 2; }
-.occ-scrolly:not(.is-sticky) #occ-legend { order: 3; }
+.occ-scrolly:not(.is-sticky) #occ-flock-block {
+  order: 2;
+  margin: 0 0 1.4rem;
+}
+.occ-scrolly:not(.is-sticky) #occ-main-cap { order: 3; }
 .occ-scrolly:not(.is-sticky) #occ-fig3-block { order: 4; }
 .occ-scrolly:not(.is-sticky) #src-occ { order: 5; }
 .occ-scrolly:not(.is-sticky) #occ-chord-block {
@@ -132,9 +135,9 @@ polygon.no-link { cursor: default; }
 }
 
 /* Fig. 3b: one story button at a time; click advances the beat. */
-.occ-scrolly:not(.is-sticky) .occ-narrow-host .occ-slip[data-step="3"]:not(.is-live),
 .occ-scrolly:not(.is-sticky) .occ-narrow-host .occ-slip[data-step="4"]:not(.is-live),
-.occ-scrolly:not(.is-sticky) .occ-narrow-host .occ-slip[data-step="5"]:not(.is-live) {
+.occ-scrolly:not(.is-sticky) .occ-narrow-host .occ-slip[data-step="5"]:not(.is-live),
+.occ-scrolly:not(.is-sticky) .occ-narrow-host .occ-slip[data-step="6"]:not(.is-live) {
   display: none;
 }
 
@@ -188,10 +191,6 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-pin {
 .occ-scrolly.is-sticky #occ-scrub {
   order: 2;
   display: block;
-}
-
-.occ-scrolly.is-sticky #occ-legend {
-  order: 3;
 }
 
 .occ-scrolly.is-sticky #occ-stage {
@@ -320,6 +319,7 @@ html[data-dev-plain] .occ-scrub-marks span {
 /* One shared frame for 3 / 3a / 3b. Rain + clouds stay top-aligned so 3a
    does not jump between center and top; the denser flower stays centered. */
 .occ-scrolly.is-sticky #occ-rain-block,
+.occ-scrolly.is-sticky #occ-flock-block,
 .occ-scrolly.is-sticky #occ-fig3-block,
 .occ-scrolly.is-sticky #occ-chord-block {
   position: absolute;
@@ -338,8 +338,30 @@ html[data-dev-plain] .occ-scrub-marks span {
   justify-content: flex-start;
 }
 
+.occ-scrolly.is-sticky #occ-flock-block,
 .occ-scrolly.is-sticky #occ-chord-block {
   justify-content: center;
+}
+
+#occ-flock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+#occ-flock svg {
+  display: block;
+  overflow: visible;
+}
+
+.occ-scrolly:not(.is-sticky) #occ-flock svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.occ-scrolly.is-sticky #occ-flock svg {
+  transform-origin: center center;
 }
 
 .occ-scrolly.is-sticky .occ-rain {
@@ -453,22 +475,48 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
   pointer-events: auto;
 }
 
+.occ-key {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.occ-key-f {
+  background: #ee8eaa;
+  color: #1a1a1a;
+}
+
+.occ-key-m {
+  background: #157e88;
+  color: #fff;
+}
+
 /* 3a + 3b stay in layout always (opacity/visibility only). display:none
    made FLIP measure 0×0 boxes - that is why hexes stopped flying.
-   Rain can hard-hide: it is not part of the morph. */
+   Rain and the whole cloud can hard-hide: they are not part of the FLIP. */
+.occ-scrolly.is-sticky.is-rain:not(.is-rain-fading) #occ-flock-block,
 .occ-scrolly.is-sticky.is-rain:not(.is-rain-fading) #occ-fig3-block,
 .occ-scrolly.is-sticky.is-rain:not(.is-rain-fading) #occ-chord-block,
+.occ-scrolly.is-sticky.is-flock:not(.is-flock-fading):not(.is-rain-fading) #occ-fig3-block,
+.occ-scrolly.is-sticky.is-flock #occ-chord-block,
+.occ-scrolly.is-sticky.is-clouds:not(.is-flock-fading) #occ-flock-block,
 .occ-scrolly.is-sticky.is-clouds:not(.is-flipping) #occ-chord-block,
-.occ-scrolly.is-sticky.is-chord:not(.is-flipping) #occ-fig3-block {
+.occ-scrolly.is-sticky.is-chord #occ-flock-block,
+.occ-scrolly.is-sticky.is-chord:not(.is-flipping) #occ-fig3-block,
+.occ-scrolly.is-sticky.is-flipping #occ-flock-block {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
   z-index: 0;
 }
 
+.occ-scrolly.is-sticky.is-flock:not(.is-rain-fading) #occ-rain-block,
 .occ-scrolly.is-sticky.is-clouds:not(.is-rain-fading) #occ-rain-block,
 .occ-scrolly.is-sticky.is-chord #occ-rain-block,
-.occ-scrolly.is-sticky.is-flipping #occ-rain-block {
+.occ-scrolly.is-sticky.is-flipping #occ-rain-block,
+.occ-scrolly.is-sticky.is-flock-fading #occ-rain-block {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
@@ -476,15 +524,23 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
 }
 
 .occ-scrolly.is-sticky.is-rain-fading #occ-rain-block,
-.occ-scrolly.is-sticky.is-rain-fading #occ-fig3-block {
+.occ-scrolly.is-sticky.is-rain-fading #occ-flock-block {
   pointer-events: none;
   z-index: 2;
 }
 
-.occ-scrolly.is-sticky.is-rain-fading #occ-chord-block {
+.occ-scrolly.is-sticky.is-rain-fading #occ-fig3-block,
+.occ-scrolly.is-sticky.is-rain-fading #occ-chord-block,
+.occ-scrolly.is-sticky.is-flock-fading #occ-chord-block {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+
+.occ-scrolly.is-sticky.is-flock-fading #occ-flock-block,
+.occ-scrolly.is-sticky.is-flock-fading #occ-fig3-block {
+  pointer-events: none;
+  z-index: 2;
 }
 
 .occ-scrolly.is-sticky.is-flipping #occ-fig3-block,
@@ -492,18 +548,6 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
   opacity: 1 !important;
   visibility: visible !important;
   z-index: 2;
-}
-
-.occ-scrolly.is-sticky.is-rain #occ-legend {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.occ-scrolly.is-sticky.is-rain-fading #occ-legend {
-  visibility: visible;
-  pointer-events: none;
-  transition: opacity 0.45s ease;
 }
 
 /* Hide cloud captions only while flying 3a → 3b. On the reverse they must

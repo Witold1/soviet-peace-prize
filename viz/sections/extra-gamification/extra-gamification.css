@@ -1,0 +1,233 @@
+.extra-toast {
+  position: fixed;
+  z-index: 30;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: min(22rem, calc(100vw - 32px));
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  color: #1a1a1a;
+}
+
+.extra-toast[hidden] {
+  display: none;
+}
+
+.extra-toast-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+}
+
+.extra-toast-icon svg {
+  width: 2.35rem;
+  height: auto;
+}
+
+.extra-toast-icon img {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-fit: contain;
+}
+
+.extra-toast-copy {
+  min-width: 0;
+}
+
+.extra-toast-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.extra-toast-name {
+  margin: 0.12rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .extra-toast:not(.is-out) {
+    animation: extra-toast-in 0.35s ease;
+  }
+
+  .extra-toast.is-out {
+    animation: extra-toast-out 0.28s ease forwards;
+  }
+}
+
+@keyframes extra-toast-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes extra-toast-out {
+  to { opacity: 0; transform: translateX(18px); }
+}
+
+@media (max-width: 720px) {
+  .extra-toast { top: 52px; }
+}
+
+@container page (max-width: 720px) {
+  .extra-toast { top: 52px; }
+}
+
+.extra-lead {
+  margin: 0 0 1rem;
+}
+
+.extra-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem 0.55rem;
+  align-items: end;
+}
+
+.extra-mount {
+  position: relative;
+  min-width: 0;
+}
+
+.extra-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 6.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.extra-slot svg {
+  width: 4.4rem;
+  height: auto;
+}
+
+.extra-slot img {
+  width: auto;
+  max-width: 100%;
+  max-height: 6rem;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.extra-slot.is-locked img,
+.extra-slot.is-locked svg {
+  opacity: 0.32;
+}
+
+a.extra-slot,
+a.extra-slot:hover {
+  color: inherit;
+  text-decoration: none;
+  text-decoration-line: none;
+}
+
+div.extra-slot {
+  cursor: default;
+}
+
+a.extra-slot::after {
+  content: none;
+}
+
+.extra-slot:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 2px;
+}
+
+.extra-tip {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(100% + 0.45rem);
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  transform: translateX(-50%);
+  text-align: left;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: inherit;
+  text-decoration: none;
+  text-decoration-line: none;
+  cursor: pointer;
+}
+
+a.extra-tip:hover {
+  color: inherit;
+  text-decoration: none;
+  text-decoration-line: none;
+}
+
+a.extra-tip::after {
+  content: none;
+}
+
+div.extra-tip {
+  cursor: default;
+}
+
+.extra-mount:first-child .extra-tip {
+  left: 0;
+  transform: none;
+}
+
+.extra-mount:last-child .extra-tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.extra-tip[hidden] {
+  display: none;
+}
+
+.extra-tip-name {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.extra-tip-about {
+  margin: 0;
+}
+
+.extra-tip a {
+  display: inline-block;
+  margin-top: 0.4rem;
+}
+
+@container page (max-width: 720px) {
+  .extra-board { gap: 0.4rem 0.3rem; }
+  .extra-slot { height: 4.4rem; }
+  .extra-slot svg { width: 2.8rem; }
+  .extra-slot img { max-height: 4.2rem; }
+}
+
+@media (max-width: 720px) {
+  .extra-board { gap: 0.4rem 0.3rem; }
+  .extra-slot { height: 4.4rem; }
+  .extra-slot svg { width: 2.8rem; }
+  .extra-slot img { max-height: 4.2rem; }
+}

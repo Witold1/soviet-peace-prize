@@ -9,8 +9,9 @@ var YEAR_SCROLL = {
 };
 var YEARS_MODE_KEY = "laureates-years-mode";
 
-// Fig. 4 scrolly: squares → stretched spans → announcement ribbons, one chart.
-var YEAR_ORDER = ["columns", "span", "announce"];
+// Fig. 4 scrolly: squares, stretched spans, then the announcement chart.
+// The later announce steps keep that chart and swap the former 4a tooltips as slips.
+var YEAR_ORDER = ["columns", "span", "announce", "announce", "announce", "announce", "announce", "announce", "announce"];
 var YEAR_ASM = null;
 function syncYearsModeControls() {
   document.documentElement.setAttribute("data-years-mode", "stretched");
@@ -92,10 +93,14 @@ function yearPhase(progress) {
     spanT = 0;
   } else if (i === 1) {
     spanT = local < 0.42 ? yearSmooth(local / 0.42) : 1;
-  } else {
+  } else if (i === 2) {
     spanT = 1;
     lowerT = local < 0.55 ? yearSmooth(local / 0.55) : 1;
-    noteT = local < 0.4 ? 0 : yearSmooth((local - 0.4) / 0.6);
+    noteT = 1;
+  } else {
+    spanT = 1;
+    lowerT = 1;
+    noteT = 1;
   }
   return { step: YEAR_ORDER[i] || "announce", spanT: spanT, lowerT: lowerT, noteT: noteT };
 }
@@ -274,10 +279,7 @@ function applyYearAssembly(phase) {
     if (g > 0.35) asm.lower.removeAttribute("aria-hidden");
     else asm.lower.setAttribute("aria-hidden", "true");
   }
-  if (asm.notes) {
-    asm.notes.style.opacity = phase.noteT.toFixed(3);
-    asm.notes.style.pointerEvents = phase.noteT > 0.45 ? "auto" : "none";
-  }
+  paintYearNotes();
   if (asm.svg) {
     var key = g > 0.45 ? "yearAssembleAria" : "yearAria";
     if (asm.ariaKey !== key) {
@@ -293,12 +295,29 @@ function yearSlipProgress() {
   return yearsScrollProgress() * YEAR_ORDER.length;
 }
 
+function paintYearNotes() {
+  var asm = YEAR_ASM;
+  if (!asm || !asm.noteList) return;
+  var p = yearSlipProgress();
+  asm.noteList.forEach(function (group, index) {
+    var local = yearSlipLocal(p, index + 4);
+    var opacity = local >= 0.22 ? 1 : local <= 0 ? 0 : yearSmooth(local / 0.22);
+    group.style.opacity = opacity.toFixed(3);
+    var frame = group.querySelector(".announce-note-frame");
+    if (!frame) return;
+    var frameOpacity = 0;
+    if (local > 0 && local < 0.72) {
+      if (local < 0.2) frameOpacity = yearSmooth(local / 0.2);
+      else if (local > 0.5) frameOpacity = yearSmooth((0.72 - local) / 0.22);
+      else frameOpacity = 1;
+    }
+    frame.style.opacity = frameOpacity.toFixed(3);
+  });
+}
+
 function yearSlipLocal(p, n) {
   if (n <= 1) return p;
-  var local = YEAR_PARK + (p - (n - 1)) * (1 - YEAR_PARK);
-  // The last slip stays on the assembled chart instead of leaving.
-  if (n === YEAR_ORDER.length && local > 0.5) return 0.5;
-  return local;
+  return YEAR_PARK + (p - (n - 1)) * (1 - YEAR_PARK);
 }
 
 function yearCardShift(t, travel) {
@@ -590,6 +609,27 @@ function yearsVerticalStale() {
   return (w + "x" + window.innerHeight) !== YEAR_VERT_KEY;
 }
 
+function yearVerticalFrameHeight() {
+  var pin = document.getElementById("years-pin");
+  var chart = document.getElementById("year-chart");
+  var chrome = 0;
+  if (pin) {
+    var pinStyle = getComputedStyle(pin);
+    chrome += (parseFloat(pinStyle.paddingTop) || 0) + (parseFloat(pinStyle.paddingBottom) || 0);
+    Array.prototype.forEach.call(pin.children, function (el) {
+      var style = getComputedStyle(el);
+      if (style.display === "none" || style.position === "absolute") return;
+      var margin = (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+      if (chart && el.contains(chart)) {
+        chrome += margin;
+        return;
+      }
+      chrome += el.offsetHeight + margin;
+    });
+  }
+  return Math.max(280, Math.round(window.innerHeight - yearsStickyTop() - chrome));
+}
+
 function renderYearsVertical(cohorts) {
   var minYear = 1950;
   var maxYear = 1990;
@@ -597,7 +637,7 @@ function renderYearsVertical(cohorts) {
   var maxStack = Math.max.apply(null, cohorts.map(function (entry) { return entry[1].length; }).concat([1]));
   var host = document.getElementById("year-chart");
   var hostW = host && host.clientWidth > 40 ? host.clientWidth : 320;
-  var maxH = Math.max(280, window.innerHeight - 210);
+  var maxH = yearVerticalFrameHeight();
   // Each frame is the full column. Years run downward and stay inside the
   // frame, including the first and last label. Stacks grow to the right.
   var endPad = 16;
@@ -626,7 +666,9 @@ function renderYearsVertical(cohorts) {
   var maxR = 2.4 + Math.sqrt(maxN) * 3.1;
   var labelX4a = announceLeft + 50;
   var spineX = labelX4a + 8 + maxR;
-  var xMouth = hostW - 10;
+  var rightSlot = 56;
+  var xMouth = hostW - rightSlot;
+  var labelRight = xMouth + 8;
 
   YEAR_ASM.vertical = true;
   YEAR_ASM.vbX0 = columnsLeft;
@@ -736,6 +778,8 @@ function renderYearsVertical(cohorts) {
       xMouth: xMouth,
       xTipCol: spineX,
       labelX: labelX4a,
+      axisRight: xMouth,
+      labelRight: labelRight,
       frameLeft: announceLeft,
       tickStep: tickStep,
       minYear: minYear,

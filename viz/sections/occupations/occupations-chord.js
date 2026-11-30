@@ -933,7 +933,7 @@ function occChordMaxH() {
   var vh = window.innerHeight || 800;
   var pinTop = typeof occStickyTop === "function" ? occStickyTop() : 16;
   var reserved = pinTop + 20;
-  ["occ-main-cap", "occ-legend"].forEach(function (id) {
+  ["occ-main-cap"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) reserved += el.offsetHeight;
   });

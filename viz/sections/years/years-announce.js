@@ -384,15 +384,10 @@ function mountYearAnnounce(svg, geom) {
   ribbons.setAttribute("class", "announce-ribbons");
   var tips = svgEl("g");
   tips.setAttribute("class", "announce-tips");
-  var notes = svgEl("g");
-  notes.setAttribute("class", "announce-notes");
-  notes.style.opacity = "0";
-  notes.style.pointerEvents = "none";
 
   lower.appendChild(rail);
   lower.appendChild(ribbons);
   lower.appendChild(tips);
-  lower.appendChild(notes);
   svg.appendChild(lower);
 
   ANNOUNCE_EVENTS.forEach(function (ev, index) {
@@ -477,8 +472,12 @@ function mountYearAnnounce(svg, geom) {
   });
 
   YEAR_ASM.lower = lower;
-  YEAR_ASM.notes = notes;
-  drawAnnounceNotes(notes, xYear, y0, y1);
+  mountYearNotes(svg, function (note) {
+    return {
+      x: xYear(note.year),
+      y: note.gap ? y1 - 36 : (y0 + y1) / 2 + 18
+    };
+  });
 }
 
 function mountYearAnnounceVertical(svg, geom) {
@@ -501,49 +500,49 @@ function mountYearAnnounceVertical(svg, geom) {
 
   var rail = svgEl("g");
   rail.setAttribute("class", "year-announce-rail");
-  var spine = svgEl("line");
-  spine.setAttribute("x1", x1);
-  spine.setAttribute("x2", x1);
-  spine.setAttribute("y1", yYear(geom.minYear));
-  spine.setAttribute("y2", yYear(geom.maxYear));
-  spine.setAttribute("class", "axis-line");
-  rail.appendChild(spine);
   var tickStep = geom.tickStep || 5;
-  for (var tick = geom.minYear; tick <= geom.maxYear; tick += tickStep) {
-    var yTick = yYear(tick);
-    var tickLine = svgEl("line");
-    var pointingLeft = x1 < x0;
-    var tickDir = pointingLeft ? -5 : 5;
-    var labelX = geom.labelX != null ? geom.labelX : (pointingLeft ? x1 - 8 : x1 + 10);
-    tickLine.setAttribute("x1", x1);
-    tickLine.setAttribute("x2", x1 + tickDir);
-    tickLine.setAttribute("y1", yTick);
-    tickLine.setAttribute("y2", yTick);
-    tickLine.setAttribute("class", "axis-line");
-    rail.appendChild(tickLine);
-    var lab = svgEl("text");
-    lab.setAttribute("x", labelX);
-    lab.setAttribute("y", yTick);
-    lab.setAttribute("text-anchor", pointingLeft || geom.labelX != null ? "end" : "start");
-    lab.setAttribute("dominant-baseline", "middle");
-    lab.setAttribute("class", "axis");
-    lab.textContent = String(tick);
-    rail.appendChild(lab);
+  function addYearSpine(x, tickOut, labelX, anchor) {
+    var spine = svgEl("line");
+    spine.setAttribute("x1", x);
+    spine.setAttribute("x2", x);
+    spine.setAttribute("y1", yYear(geom.minYear));
+    spine.setAttribute("y2", yYear(geom.maxYear));
+    spine.setAttribute("class", "axis-line");
+    rail.appendChild(spine);
+    for (var tick = geom.minYear; tick <= geom.maxYear; tick += tickStep) {
+      var yTick = yYear(tick);
+      var tickLine = svgEl("line");
+      tickLine.setAttribute("x1", x);
+      tickLine.setAttribute("x2", x + tickOut);
+      tickLine.setAttribute("y1", yTick);
+      tickLine.setAttribute("y2", yTick);
+      tickLine.setAttribute("class", "axis-line");
+      rail.appendChild(tickLine);
+      var lab = svgEl("text");
+      lab.setAttribute("x", labelX);
+      lab.setAttribute("y", yTick);
+      lab.setAttribute("text-anchor", anchor);
+      lab.setAttribute("dominant-baseline", "middle");
+      lab.setAttribute("class", "axis");
+      lab.textContent = String(tick);
+      rail.appendChild(lab);
+    }
+  }
+  var pointingLeft = x1 < x0;
+  var leftLabel = geom.labelX != null ? geom.labelX : (pointingLeft ? x1 - 8 : x1 + 10);
+  addYearSpine(x1, pointingLeft ? -5 : 5, leftLabel, pointingLeft || geom.labelX != null ? "end" : "start");
+  if (geom.axisRight != null && geom.labelRight != null) {
+    addYearSpine(geom.axisRight, 5, geom.labelRight, "start");
   }
 
   var ribbons = svgEl("g");
   ribbons.setAttribute("class", "announce-ribbons");
   var tips = svgEl("g");
   tips.setAttribute("class", "announce-tips");
-  var notes = svgEl("g");
-  notes.setAttribute("class", "announce-notes");
-  notes.style.opacity = "0";
-  notes.style.pointerEvents = "none";
 
   lower.appendChild(rail);
   lower.appendChild(ribbons);
   lower.appendChild(tips);
-  lower.appendChild(notes);
   svg.appendChild(lower);
 
   ANNOUNCE_EVENTS.forEach(function (ev, index) {
@@ -629,10 +628,138 @@ function mountYearAnnounceVertical(svg, geom) {
   });
 
   YEAR_ASM.lower = lower;
-  YEAR_ASM.notes = notes;
   var noteX = x0 + (x1 - x0) * 0.46;
-  drawAnnounceNotes(notes, null, 0, 0, function (note) {
-    return { x: noteX, y: yYear(note.year) };
+  var maxR = 0;
+  ANNOUNCE_EVENTS.forEach(function (ev) {
+    var r = announceTipRadius(ev.n);
+    if (r > maxR) maxR = r;
+  });
+  var gapX = x1 + maxR + 18;
+  mountYearNotes(svg, function (note) {
+    return {
+      x: note.gap ? gapX : noteX,
+      y: yYear(note.year) + (note.gap ? 4 : 18),
+      rotate: true
+    };
+  });
+}
+
+function announceNoteDefs() {
+  return [
+    { year: 1953.0, label: "announceNoteLabelAnnual" },
+    { year: 1956.8, label: "announceNoteLabelRename", gap: true },
+    { year: 1963.5, label: "announceNoteLabelAnnual" },
+    { year: 1974.0, label: "announceNoteLabelBiennial" },
+    { year: 1981.0, label: "announceNoteLabelGap3", gap: true },
+    { year: 1988.5, label: "announceNoteLabelPerestroika", gap: true }
+  ];
+}
+
+function mountYearNotes(svg, place) {
+  if (!svg || !YEAR_ASM || typeof place !== "function") return;
+  var layer = svgEl("g");
+  layer.setAttribute("class", "announce-notes");
+  layer.setAttribute("pointer-events", "none");
+  YEAR_ASM.noteList = announceNoteDefs().map(function (note) {
+    var pos = place(note);
+    var group = svgEl("g");
+    group.setAttribute("class", "announce-note");
+    group.style.opacity = "0";
+    var text = svgEl("text");
+    text.setAttribute("x", pos.x.toFixed(2));
+    text.setAttribute("y", pos.y.toFixed(2));
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("dominant-baseline", "middle");
+    text.setAttribute("class", "announce-note-label");
+    text.setAttribute("data-i18n", note.label);
+    text.textContent = t(note.label);
+    if (pos.rotate) {
+      group.setAttribute("transform", "rotate(90 " + pos.x.toFixed(2) + " " + pos.y.toFixed(2) + ")");
+    }
+    group.appendChild(text);
+    layer.appendChild(group);
+    return group;
+  });
+  svg.appendChild(layer);
+  spreadYearNotes(YEAR_ASM.noteList, svg);
+  frameYearNotes(YEAR_ASM.noteList);
+}
+
+function frameYearNotes(list) {
+  if (!list) return;
+  list.forEach(function (group) {
+    var text = group.querySelector("text");
+    if (!text) return;
+    var box = text.getBBox();
+    var frame = svgEl("rect");
+    frame.setAttribute("class", "announce-note-frame");
+    frame.setAttribute("x", (box.x - 5).toFixed(2));
+    frame.setAttribute("y", (box.y - 3).toFixed(2));
+    frame.setAttribute("width", (box.width + 10).toFixed(2));
+    frame.setAttribute("height", (box.height + 6).toFixed(2));
+    frame.setAttribute("rx", "2");
+    frame.style.opacity = "0";
+    group.insertBefore(frame, text);
+  });
+}
+
+function spreadYearNotes(list, svg) {
+  if (!list || list.length < 2 || !svg) return;
+  var items = list.map(function (group) {
+    var text = group.querySelector("text");
+    var box = text.getBBox();
+    var rotated = !!group.getAttribute("transform");
+    return {
+      group: group,
+      text: text,
+      x: parseFloat(text.getAttribute("x")),
+      y: parseFloat(text.getAttribute("y")),
+      halfX: (rotated ? box.height : box.width) / 2,
+      halfY: (rotated ? box.width : box.height) / 2 + 4,
+      rotated: rotated
+    };
+  });
+  for (var pass = 0; pass < items.length; pass++) {
+    var moved = false;
+    for (var i = 0; i < items.length; i++) {
+      for (var j = i + 1; j < items.length; j++) {
+        var a = items[i];
+        var b = items[j];
+        if (Math.abs(a.x - b.x) >= a.halfX + b.halfX) continue;
+        var yNeed = a.halfY + b.halfY;
+        var yGap = Math.abs(b.y - a.y);
+        if (yGap >= yNeed) continue;
+        var push = (yNeed - yGap) / 2;
+        if (b.y >= a.y) {
+          a.y -= push;
+          b.y += push;
+        } else {
+          b.y -= push;
+          a.y += push;
+        }
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  var vb = svg.viewBox && svg.viewBox.baseVal;
+  if (vb && vb.height) {
+    var top = Infinity;
+    var bot = -Infinity;
+    items.forEach(function (item) {
+      top = Math.min(top, item.y - item.halfY);
+      bot = Math.max(bot, item.y + item.halfY);
+    });
+    var shift = 0;
+    if (top < 4) shift = 4 - top;
+    if (bot + shift > vb.height - 4) shift -= (bot + shift) - (vb.height - 4);
+    if (shift) items.forEach(function (item) { item.y += shift; });
+  }
+  items.forEach(function (item) {
+    item.text.setAttribute("y", item.y.toFixed(2));
+    if (item.rotated) {
+      item.group.setAttribute("transform", "rotate(90 " + item.x.toFixed(2) + " " + item.y.toFixed(2) + ")");
+    }
   });
 }
 
@@ -701,11 +828,8 @@ function renderAnnounceChart() {
   ribbons.setAttribute("class", "announce-ribbons");
   var tips = svgEl("g");
   tips.setAttribute("class", "announce-tips");
-  var notes = svgEl("g");
-  notes.setAttribute("class", "announce-notes");
   svg.appendChild(ribbons);
   svg.appendChild(tips);
-  svg.appendChild(notes);
   var layers = { ribbons: ribbons, tips: tips };
 
   ANNOUNCE_EVENTS.forEach(function (ev, index) {
@@ -728,8 +852,6 @@ function renderAnnounceChart() {
   });
 
   host.appendChild(svg);
-  // Notes need layout (getBBox) after the SVG is in the document.
-  drawAnnounceNotes(notes, xYear, yAward, yAnnounce);
   centerAnnounceChartScroll();
 }
 
@@ -743,65 +865,3 @@ function centerAnnounceChartScroll() {
   });
 }
 
-function fillAnnounceNoteTip(noteId) {
-  var panel = document.getElementById("tip");
-  if (!panel || !noteId) return;
-  panel.classList.remove("has-portrait");
-  panel.replaceChildren();
-  var body = document.createElement("div");
-  body.className = "meta";
-  body.setAttribute("data-i18n", noteId);
-  body.textContent = t(noteId);
-  panel.appendChild(body);
-}
-
-function drawAnnounceNotes(layer, xYear, yAward, yAnnounce, at) {
-  var yMid = (yAward + yAnnounce) / 2;
-  // Centered short labels; full copy lives in the tip on click/hover.
-  var notes = [
-    { year: 1953.0, label: "announceNoteLabelAnnual", detail: "announceNoteAnnualStalin" },
-    { year: 1956.8, label: "announceNoteLabelRename", detail: "announceNoteRename" },
-    { year: 1963.5, label: "announceNoteLabelAnnual", detail: "announceNoteAnnualLenin" },
-    { year: 1974.0, label: "announceNoteLabelBiennial", detail: "announceNoteBiennial" },
-    { year: 1981.0, label: "announceNoteLabelGap3", detail: "announceNoteGap3" },
-    { year: 1988.5, label: "announceNoteLabelPerestroika", detail: "announceNotePerestroika" }
-  ];
-  notes.forEach(function (note) {
-    var pos = at ? at(note) : null;
-    var x = pos ? pos.x : xYear(note.year);
-    var yNote = pos ? pos.y : yMid;
-    var group = svgEl("g");
-    group.setAttribute("class", "announce-note");
-    group.setAttribute("data-mark", "1");
-    group.setAttribute("data-kind", "announce-note");
-    group.setAttribute("data-note", note.detail);
-    group.setAttribute("tabindex", "0");
-    group.setAttribute("role", "button");
-    group.setAttribute("aria-label", t(note.label) + ". " + t(note.detail));
-
-    var text = svgEl("text");
-    text.setAttribute("x", x.toFixed(2));
-    text.setAttribute("y", yNote.toFixed(2));
-    if (at) {
-      text.style.fontSize = "11px";
-      group.setAttribute("transform", "rotate(90 " + x.toFixed(2) + " " + yNote.toFixed(2) + ")");
-    }
-    text.setAttribute("text-anchor", "middle");
-    text.setAttribute("dominant-baseline", "middle");
-    text.setAttribute("class", "announce-note-label");
-    text.setAttribute("data-i18n", note.label);
-    text.textContent = t(note.label);
-    group.appendChild(text);
-
-    layer.appendChild(group);
-    var box = text.getBBox();
-    var hit = svgEl("rect");
-    hit.setAttribute("class", "announce-note-hit");
-    hit.setAttribute("x", (box.x - 4).toFixed(2));
-    hit.setAttribute("y", (box.y - 3).toFixed(2));
-    hit.setAttribute("width", (box.width + 8).toFixed(2));
-    hit.setAttribute("height", (box.height + 6).toFixed(2));
-    hit.setAttribute("fill", "transparent");
-    group.insertBefore(hit, text);
-  });
-}

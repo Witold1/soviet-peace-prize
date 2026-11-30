@@ -389,7 +389,14 @@ html[data-display="phone"] #year-chart svg.wide.year-assemble:not(.is-vertical) 
 }
 
 .announce-note {
-  cursor: pointer;
+  pointer-events: none;
+}
+
+.announce-note-frame {
+  fill: #fff;
+  stroke: #1a1a1a;
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
 }
 
 .announce-note-label {
@@ -400,6 +407,7 @@ html[data-display="phone"] #year-chart svg.wide.year-assemble:not(.is-vertical) 
   text-decoration-style: dotted;
   text-underline-offset: 2px;
 }
+
 
 .announce-note:hover .announce-note-label,
 .announce-note:focus .announce-note-label,

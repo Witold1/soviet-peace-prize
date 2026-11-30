@@ -506,6 +506,12 @@ function setDestalinStop(stopIndex, animate) {
   });
   destalinReady = true;
   syncDestalinButton();
+  if (animate && changed) {
+    destalinMoves += 1;
+    if (destalinMoves >= 2 && typeof extraMarkSection === "function") {
+      extraMarkSection("decree-1956");
+    }
+  }
 }
 
 function layoutDestalin() {
@@ -539,6 +545,7 @@ var rename1989PrevStop = -1;
 var rename1989CropRaf = 0;
 var rename1989Animating = false;
 
+var rename1989Moves = 0;
 var RENAME1989_CAPTION_KEYS = ["rename1989CapPravda", "rename1989CapUkaz", "rename1989CapStatute"];
 var RENAME1989_ASK_KEYS = ["rename1989AskPravda", "rename1989AskUkaz", "rename1989AskStatute"];
 

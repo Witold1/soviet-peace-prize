@@ -224,9 +224,67 @@ function renderOccupations() {
   if (chordBlock) chordBlock.hidden = false;
   if (note) note.hidden = true;
   if (srcChord) srcChord.hidden = false;
+  if (typeof renderOccFlock === "function") renderOccFlock();
   if (typeof renderOccChord === "function") renderOccChord();
   if (typeof renderOccRain === "function") renderOccRain();
   if (typeof afterRenderOccMorph === "function") afterRenderOccMorph();
+}
+
+function occFlockPeople() {
+  var people = (typeof PEOPLE_SEEN !== "undefined" && PEOPLE_SEEN) ? PEOPLE_SEEN.slice() : [];
+  people.sort(occSortPeople);
+  return people;
+}
+
+function occFlockHexR() {
+  if (typeof occChartNarrow === "function" && occChartNarrow()) return 16;
+  if (typeof occUseSticky === "function" && occUseSticky()) return 18;
+  return 14;
+}
+
+function occFlockPhrase() {
+  var people = occFlockPeople();
+  var n = people.length;
+  var women = occWomenCount(people);
+  var wPct = n ? Math.round((100 * women) / n) : 0;
+  var mPct = n ? 100 - wPct : 0;
+  var ru = typeof lang !== "undefined" && lang === "ru";
+  var count = typeof countNoun === "function"
+    ? countNoun(n, "person", "people", "человек", "человека", "человек")
+    : String(n);
+  var menLabel = mPct + "% " + (ru ? "мужчин" : "men");
+  var womenLabel = wPct + "% " + (ru ? "женщин" : "women");
+  var joiner = ru ? " и " : " and ";
+  return {
+    html: count + ", " +
+      '<span class="occ-key occ-key-m">' + menLabel + "</span>" +
+      joiner +
+      '<span class="occ-key occ-key-f">' + womenLabel + "</span>.",
+    text: count + ", " + menLabel + joiner + womenLabel + "."
+  };
+}
+
+function occFillFlockSlip() {
+  var slip = document.getElementById("occ-slip-flock");
+  if (!slip) return;
+  var phrase = occFlockPhrase();
+  slip.innerHTML = phrase.html;
+}
+
+function renderOccFlock() {
+  var host = document.getElementById("occ-flock");
+  if (!host || typeof renderCloud !== "function") return;
+  var people = occFlockPeople();
+  host.replaceChildren();
+  occFillFlockSlip();
+  if (!people.length) return;
+  var phrase = occFlockPhrase();
+  var svg = renderCloud(people, occFlockHexR(), occFillOf, occHotOf);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", phrase.text);
+  svg.setAttribute("width", svg.dataset.w);
+  svg.setAttribute("height", svg.dataset.h);
+  host.appendChild(svg);
 }
 
 var occCloudSeen = false;
@@ -338,14 +396,8 @@ function prepareOccCloudEntrance() {
     return;
   }
 
-  // Reload already on Fig. 3b: do not arm a flight that races FLIP.
-  if (
-    typeof occUseSticky === "function" &&
-    occUseSticky() &&
-    typeof occScrollWantsChord === "function" &&
-    occScrollWantsChord()
-  ) {
-    occCloudSeen = true;
+  // Sticky 3a flies out of the shared cloud. Do not park hexes above the frame.
+  if (typeof occUseSticky === "function" && occUseSticky()) {
     occCloudSettleMarks();
     return;
   }

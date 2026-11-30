@@ -1,5 +1,5 @@
-// Fig. 3 sticky: rain (Pravda lines) → clouds (3a) → chord (3b).
-// Rain↔clouds crossfade; clouds↔chord hex FLIP; chord→rain via clouds.
+// Fig. 3 sticky: rain → flock (everyone) → clouds (3a) → chord (3b).
+// Rain↔flock crossfade. Flock↔clouds and clouds↔chord are hex FLIPs.
 
 var OCC_FLIP_MS = 2200;
 var OCC_RAIN_FADE_MS = 780;
@@ -84,8 +84,8 @@ function occRefreshGates() {
     heights.push(h);
     total += h;
   });
-  if (total < 1 || heights.length < 5) {
-    return (occGatesCache = { rain: 0.24, morph: 0.46, triple: 0.63, civic: 0.81 });
+  if (total < 1 || heights.length < 6) {
+    return (occGatesCache = { rain: 0.18, flock: 0.36, morph: 0.54, triple: 0.72, civic: 0.86 });
   }
   var acc = 0;
   var cuts = [];
@@ -95,9 +95,10 @@ function occRefreshGates() {
   }
   return (occGatesCache = {
     rain: cuts[0],
-    morph: cuts[1],
-    triple: cuts[2],
-    civic: cuts[3]
+    flock: cuts[1],
+    morph: cuts[2],
+    triple: cuts[3],
+    civic: cuts[4]
   });
 }
 
@@ -117,7 +118,7 @@ function occBindScrub() {
   if (host) {
     var g = occRefreshGates();
     host.replaceChildren();
-    [0, g.rain, g.morph, g.triple, g.civic, 1].forEach(function (mark) {
+    [0, g.rain, g.flock, g.morph, g.triple, g.civic, 1].forEach(function (mark) {
       var span = document.createElement("span");
       span.style.left = (Math.max(0, Math.min(1, mark)) * 100).toFixed(2) + "%";
       host.appendChild(span);
@@ -166,31 +167,41 @@ function occModeAtProgress(progress) {
   var g = occGates();
   progress = Math.max(0, Math.min(1, Number(progress) || 0));
   if (progress < g.rain) return "rain";
+  if (progress < g.flock) return "flock";
   if (progress < g.morph) return "clouds";
   return "chord";
 }
 
-// Scroll hysteresis - stops tiny wheel jitter from bouncing rain↔clouds↔chord.
+// Scroll hysteresis - one beat at a time, so a small wheel nudge does not skip the flock.
 function occScrollMode(progress) {
   if (progress == null) progress = occScrollProgress();
   var g = occGates();
-  var rainGate = g.rain;
-  var chordGate = g.morph;
   var mode = occViewMode || "rain";
+  var rainOut = g.rain * 0.92;
+  var rainBack = g.rain * 0.55;
+  var flockOut = g.flock * 0.92;
+  var flockBack = g.flock * 0.72;
+  var chordOut = g.morph * 0.92;
+  var chordBack = g.morph * 0.72;
 
   if (mode === "chord") {
-    if (progress < chordGate * 0.72) {
-      return progress < rainGate * 0.55 ? "rain" : "clouds";
-    }
-    return "chord";
+    if (progress >= chordBack) return "chord";
+    if (progress >= flockBack) return "clouds";
+    return progress < rainBack ? "rain" : "flock";
   }
   if (mode === "clouds") {
-    if (progress >= chordGate * 0.92) return "chord";
-    if (progress < rainGate * 0.55) return "rain";
-    return "clouds";
+    if (progress >= chordOut) return "chord";
+    if (progress >= flockBack) return "clouds";
+    return progress < rainBack ? "rain" : "flock";
   }
-  if (progress >= chordGate * 0.92) return "chord";
-  if (progress >= rainGate * 0.92) return "clouds";
+  if (mode === "flock") {
+    if (progress >= flockOut) return "clouds";
+    if (progress < rainBack) return "rain";
+    return "flock";
+  }
+  if (progress >= chordOut) return "chord";
+  if (progress >= flockOut) return "clouds";
+  if (progress >= rainOut) return "flock";
   return "rain";
 }
 
@@ -200,7 +211,7 @@ function occScrollWantsChord(progress) {
 
 var occNarrowActiveStep = null;
 var occNarrowStoryBound = false;
-var OCC_NARROW_CHORD_STEPS = ["3", "4", "5"];
+var OCC_NARROW_CHORD_STEPS = ["4", "5", "6"];
 
 function occAllSlips() {
   var pin = occEl("occ-pin");
@@ -210,7 +221,7 @@ function occAllSlips() {
 
 function occNarrowChordStep() {
   if (OCC_NARROW_CHORD_STEPS.indexOf(occNarrowActiveStep) !== -1) return occNarrowActiveStep;
-  return "3";
+  return "4";
 }
 
 function occClearSlipInline() {
@@ -303,16 +314,18 @@ function occParkSlipsNarrow() {
     slips[slip.getAttribute("data-step") || ""] = slip;
   });
   var rainHost = occNarrowHostFor(occEl("occ-rain"));
+  var flockHost = occNarrowHostFor(occEl("occ-flock"));
   var cloudHost = occNarrowHostFor(occEl("clouds"));
   var chordHost = occNarrowHostFor(occEl("occ-chord"));
   if (rainHost && slips["1"]) rainHost.appendChild(slips["1"]);
-  if (cloudHost && slips["2"]) cloudHost.appendChild(slips["2"]);
+  if (flockHost && slips["2"]) flockHost.appendChild(slips["2"]);
+  if (cloudHost && slips["3"]) cloudHost.appendChild(slips["3"]);
   if (chordHost) {
-    ["3", "4", "5"].forEach(function (step) {
+    ["4", "5", "6"].forEach(function (step) {
       if (slips[step]) chordHost.appendChild(slips[step]);
     });
   }
-  [rainHost, cloudHost, chordHost].forEach(function (host) {
+  [rainHost, flockHost, cloudHost, chordHost].forEach(function (host) {
     if (!host || !host.parentNode) return;
     occEnsureNarrowToggle(host, host.parentNode);
   });
@@ -322,8 +335,8 @@ function occPaintNarrowChordStory() {
   if (typeof occChordSetStory !== "function") return;
   var step = occNarrowChordStep();
   var story = null;
-  if (step === "5") story = "civic";
-  else if (step === "4") story = "triples";
+  if (step === "6") story = "civic";
+  else if (step === "5") story = "triples";
   occChordSetStory(story);
 }
 
@@ -418,7 +431,7 @@ function layoutOccSticky() {
   if (scrolly) {
     scrolly.classList.toggle("is-sticky", sticky);
     if (!sticky) {
-      scrolly.classList.remove("is-rain", "is-clouds", "is-chord", "is-flipping", "is-rain-fading");
+      scrolly.classList.remove("is-rain", "is-flock", "is-clouds", "is-chord", "is-flipping", "is-rain-fading", "is-flock-fading");
     }
   }
   if (!sticky) {
@@ -463,6 +476,14 @@ function occClearFlipStyles() {
     };
   if (clouds && !keepEntrance) {
     Array.prototype.forEach.call(clouds.querySelectorAll("polygon"), clearPoly);
+    Array.prototype.forEach.call(clouds.querySelectorAll("figcaption"), function (cap) {
+      cap.style.opacity = "";
+      cap.style.transition = "";
+    });
+  }
+  var flockHost = occEl("occ-flock");
+  if (flockHost) {
+    Array.prototype.forEach.call(flockHost.querySelectorAll("polygon"), clearPoly);
   }
   if (chord) {
     Array.prototype.forEach.call(chord.querySelectorAll("polygon"), clearPoly);
@@ -516,12 +537,48 @@ function fitOccChordToStage() {
   wrap.style.transform = "scale(" + (room / h).toFixed(4) + ")";
 }
 
+function clearOccFlockFit() {
+  var svg = document.querySelector("#occ-flock svg");
+  if (!svg) return;
+  svg.style.transform = "";
+  svg.style.transformOrigin = "";
+}
+
+function fitOccFlockToStage() {
+  var stage = occEl("occ-stage");
+  var host = occEl("occ-flock");
+  var svg = host && host.querySelector("svg");
+  if (!svg) return;
+  if (!stage || !occUseSticky()) {
+    clearOccFlockFit();
+    return;
+  }
+  clearOccFlockFit();
+  var naturalH = svg.offsetHeight || Number(svg.getAttribute("height")) || 0;
+  var naturalW = svg.offsetWidth || Number(svg.getAttribute("width")) || 0;
+  if (naturalH < 8 || naturalW < 8) return;
+  var widthRoom = stage.clientWidth || naturalW;
+  if (typeof occChartNarrow === "function" && occChartNarrow()) {
+    var shell = document.querySelector(".shell");
+    if (shell && shell.clientWidth > widthRoom) widthRoom = shell.clientWidth;
+  }
+  var scale = Math.min(
+    (widthRoom * 0.96) / naturalW,
+    ((stage.clientHeight || occStageLockH || naturalH) * 0.9) / naturalH
+  );
+  if (!(scale > 0) || !isFinite(scale) || Math.abs(scale - 1) < 0.012) return;
+  svg.style.transformOrigin = "center center";
+  svg.style.transform = "scale(" + scale.toFixed(4) + ")";
+}
+
 function occFitStageContents() {
   var clouds = occEl("clouds");
   var prev = clouds ? clouds.style.transform : "";
+  fitOccFlockToStage();
   fitOccCloudsToStage();
   fitOccChordToStage();
   if (!clouds || clouds.style.transform === prev) return;
+  if (typeof occUseSticky === "function" && occUseSticky()) return;
   if (occCloudEntering || occCloudSeen) return;
   if (!clouds.classList.contains("is-pending")) return;
   if (typeof armOccCloudEntrance === "function") armOccCloudEntrance();
@@ -576,7 +633,7 @@ function occOuterHeight(el) {
   return (el.offsetHeight || 0) + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
 }
 
-// Room left for the shared frame once the pinned caption, scrub, legend, and source are in.
+// Room left for the shared frame once the pinned caption, scrub, and source are in.
 function occStageBudget() {
   var vh = window.innerHeight || document.documentElement.clientHeight || 800;
   var pin = occEl("occ-pin");
@@ -625,6 +682,7 @@ function occClampPinToViewport() {
 function occSizeStage() {
   var stage = occEl("occ-stage");
   var rain = occEl("occ-rain-block");
+  var flock = occEl("occ-flock-block");
   var fig3 = occEl("occ-fig3-block");
   var chord = occEl("occ-chord-block");
   var pin = occEl("occ-pin");
@@ -634,6 +692,7 @@ function occSizeStage() {
     occStageCapVh = 0;
     occChordFitKey = "";
     clearOccCloudFit();
+    clearOccFlockFit();
     fitOccChordToStage();
     if (stage) {
       stage.style.minHeight = "";
@@ -661,6 +720,7 @@ function occSizeStage() {
   }
   var h = Math.max(
     occLayerNaturalHeight(rain),
+    occLayerNaturalHeight(flock),
     occLayerNaturalHeight(fig3),
     occLayerNaturalHeight(chord),
     1
@@ -733,10 +793,11 @@ function occStackTick(progress) {
   var g = occGates();
   progress = Math.max(0, Math.min(1, Number(progress) || 0));
   if (progress <= g.rain) return progress / Math.max(g.rain, 1e-6);
-  if (progress <= g.morph) return 1 + (progress - g.rain) / Math.max(g.morph - g.rain, 1e-6);
-  if (progress <= g.triple) return 2 + (progress - g.morph) / Math.max(g.triple - g.morph, 1e-6);
-  if (progress <= g.civic) return 3 + (progress - g.triple) / Math.max(g.civic - g.triple, 1e-6);
-  return 4 + (progress - g.civic) / Math.max(1 - g.civic, 1e-6) * 1.35;
+  if (progress <= g.flock) return 1 + (progress - g.rain) / Math.max(g.flock - g.rain, 1e-6);
+  if (progress <= g.morph) return 2 + (progress - g.flock) / Math.max(g.morph - g.flock, 1e-6);
+  if (progress <= g.triple) return 3 + (progress - g.morph) / Math.max(g.triple - g.morph, 1e-6);
+  if (progress <= g.civic) return 4 + (progress - g.triple) / Math.max(g.civic - g.triple, 1e-6);
+  return 5 + (progress - g.civic) / Math.max(1 - g.civic, 1e-6) * 1.35;
 }
 
 function occSlipLocal(p, n) {
@@ -834,8 +895,8 @@ function refreshOccMorphCopy() {
   var cap = occEl("cap-occ");
   var source = occEl("src-occ");
   var nKey = mode === "chord" ? "n3b" : mode === "clouds" ? "n3a" : "n3";
-  var cKey = mode === "chord" ? "capOccChord" : mode === "rain" ? "capOccRain" : "capOcc";
-  var sKey = mode === "chord" ? "srcOccChord" : mode === "rain" ? "srcOccRain" : "srcOcc";
+  var cKey = mode === "chord" ? "capOccChord" : mode === "clouds" ? "capOcc" : "capOccRain";
+  var sKey = mode === "chord" ? "srcOccChord" : mode === "clouds" ? "srcOcc" : mode === "flock" ? "srcOccFlock" : "srcOccRain";
   if (figNo) {
     figNo.setAttribute("data-i18n", nKey);
     figNo.textContent = t(nKey);
@@ -855,6 +916,7 @@ function occApplyModeClasses(mode) {
   var scrolly = occEl("occ-scrolly");
   if (!scrolly) return;
   scrolly.classList.toggle("is-rain", mode === "rain");
+  scrolly.classList.toggle("is-flock", mode === "flock");
   scrolly.classList.toggle("is-clouds", mode === "clouds");
   scrolly.classList.toggle("is-chord", mode === "chord");
   scrolly.classList.remove("is-flipping");
@@ -862,23 +924,16 @@ function occApplyModeClasses(mode) {
 
 function occClearRainFadeStyles() {
   var scrolly = occEl("occ-scrolly");
-  var rainBlock = occEl("occ-rain-block");
-  var fig3 = occEl("occ-fig3-block");
-  var legend = occEl("occ-legend");
-  if (scrolly) scrolly.classList.remove("is-rain-fading");
-  occClearLayerInline(rainBlock);
-  occClearLayerInline(fig3);
-  if (legend) {
-    legend.style.opacity = "";
-    legend.style.visibility = "";
-    legend.style.transition = "";
-    legend.style.pointerEvents = "";
-  }
+  if (scrolly) scrolly.classList.remove("is-rain-fading", "is-flock-fading");
+  occClearLayerInline(occEl("occ-rain-block"));
+  occClearLayerInline(occEl("occ-flock-block"));
+  occClearLayerInline(occEl("occ-fig3-block"));
 }
 
 function occSnapMode(mode) {
-  if (mode !== "rain" && mode !== "clouds" && mode !== "chord") mode = "clouds";
+  if (mode !== "rain" && mode !== "flock" && mode !== "clouds" && mode !== "chord") mode = "clouds";
   var rainBlock = occEl("occ-rain-block");
+  var flock = occEl("occ-flock-block");
   var fig3 = occEl("occ-fig3-block");
   var chordBlock = occEl("occ-chord-block");
   occAbortTimers();
@@ -888,6 +943,7 @@ function occSnapMode(mode) {
   occApplyModeClasses(mode);
   occClearRainFadeStyles();
   occClearLayerInline(rainBlock);
+  occClearLayerInline(flock);
   occClearLayerInline(fig3);
   occClearLayerInline(chordBlock);
   occClearFlipStyles();
@@ -902,15 +958,6 @@ function occSnapMode(mode) {
       occPaintNarrowChordStory();
     }
   }
-  if (
-    mode === "clouds" &&
-    typeof playOccCloudEntrance === "function" &&
-    typeof occCloudSeen !== "undefined" &&
-    !occCloudSeen
-  ) {
-    playOccCloudEntrance();
-  }
-
   var pending = occPendingMode;
   occPendingMode = null;
   if (pending && pending !== mode && occUseSticky() && occFlipArmed) {
@@ -920,95 +967,201 @@ function occSnapMode(mode) {
   }
 }
 
-function occPlayRainCrossfade(toClouds) {
+function occFadePair(fromEl, toEl, done) {
+  var fade = "opacity " + (OCC_RAIN_FADE_MS / 1000).toFixed(2) + "s ease";
+  fromEl.style.transition = "none";
+  toEl.style.transition = "none";
+  fromEl.style.visibility = "visible";
+  toEl.style.visibility = "visible";
+  fromEl.style.pointerEvents = "none";
+  toEl.style.pointerEvents = "none";
+  fromEl.style.opacity = "1";
+  toEl.style.opacity = "0";
+  void fromEl.offsetWidth;
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      fromEl.style.transition = fade;
+      toEl.style.transition = fade;
+      fromEl.style.opacity = "0";
+      toEl.style.opacity = "1";
+      occRainFadeTimer = window.setTimeout(function () {
+        occRainFadeTimer = 0;
+        done();
+      }, OCC_RAIN_FADE_MS + 50);
+    });
+  });
+}
+
+function occPlayRainCrossfade(toFlock) {
   var scrolly = occEl("occ-scrolly");
   var rainBlock = occEl("occ-rain-block");
+  var flock = occEl("occ-flock-block");
   var fig3 = occEl("occ-fig3-block");
   var chordBlock = occEl("occ-chord-block");
-  var legend = occEl("occ-legend");
-  if (!scrolly || !rainBlock || !fig3) {
-    occSnapMode(toClouds ? "clouds" : "rain");
-    return;
-  }
-  if (scrolly.classList.contains("is-chord") && !scrolly.classList.contains("is-flipping")) {
-    occPendingMode = toClouds ? "clouds" : "rain";
-    occPlayFlip(false);
+  if (!scrolly || !rainBlock || !flock) {
+    occSnapMode(toFlock ? "flock" : "rain");
     return;
   }
 
   occAbortTimers();
-  var landFlock =
-    toClouds &&
-    typeof playOccCloudEntrance === "function" &&
-    !(typeof occCloudReduced === "function" && occCloudReduced());
-
   occMorphing = true;
-  occViewMode = toClouds ? "clouds" : "rain";
+  occViewMode = toFlock ? "flock" : "rain";
   refreshOccMorphCopy();
 
+  [fig3, chordBlock].forEach(function (el) {
+    if (!el) return;
+    el.style.opacity = "0";
+    el.style.visibility = "hidden";
+    el.style.pointerEvents = "none";
+  });
+
+  scrolly.classList.add("is-rain-fading");
+  scrolly.classList.toggle("is-rain", !toFlock);
+  scrolly.classList.toggle("is-flock", toFlock);
+  scrolly.classList.remove("is-clouds", "is-chord", "is-flipping", "is-flock-fading");
+
+  if (typeof syncOccRainMotion === "function") syncOccRainMotion(true);
+  occSizeStage();
+
+  var fromEl = toFlock ? rainBlock : flock;
+  var toEl = toFlock ? flock : rainBlock;
+  occFadePair(fromEl, toEl, function () {
+    if (typeof syncOccRainMotion === "function") syncOccRainMotion(!toFlock);
+    occSnapMode(toFlock ? "flock" : "rain");
+  });
+}
+
+function occPlayFlockCrossfade(toClouds) {
+  var scrolly = occEl("occ-scrolly");
+  var flock = occEl("occ-flock-block");
+  var fig3 = occEl("occ-fig3-block");
+  var rainBlock = occEl("occ-rain-block");
+  var chordBlock = occEl("occ-chord-block");
+  var clouds = occEl("clouds");
+  if (!scrolly || !flock || !fig3 || !clouds) {
+    occSnapMode(toClouds ? "clouds" : "flock");
+    return;
+  }
+
+  occAbortTimers();
+  occMorphing = true;
+  occViewMode = toClouds ? "clouds" : "flock";
+  if (typeof occCloudSeen !== "undefined") occCloudSeen = true;
+  refreshOccMorphCopy();
+
+  if (rainBlock) {
+    rainBlock.style.display = "none";
+    rainBlock.style.opacity = "0";
+    rainBlock.style.visibility = "hidden";
+    rainBlock.style.pointerEvents = "none";
+  }
   if (chordBlock) {
     chordBlock.style.opacity = "0";
     chordBlock.style.visibility = "hidden";
     chordBlock.style.pointerEvents = "none";
   }
 
-  rainBlock.style.transition = "none";
+  scrolly.classList.add("is-flock-fading");
+  scrolly.classList.toggle("is-flock", !toClouds);
+  scrolly.classList.toggle("is-clouds", toClouds);
+  scrolly.classList.remove("is-rain", "is-chord", "is-flipping", "is-rain-fading");
+
+  flock.style.transition = "none";
   fig3.style.transition = "none";
-  rainBlock.style.pointerEvents = "none";
+  flock.style.display = "";
+  fig3.style.display = "";
+  flock.style.visibility = "visible";
+  fig3.style.visibility = "visible";
+  flock.style.opacity = "1";
+  fig3.style.opacity = "1";
+  flock.style.pointerEvents = "none";
   fig3.style.pointerEvents = "none";
 
-  if (landFlock) {
-    fig3.style.visibility = "hidden";
-    fig3.style.opacity = "0";
-  }
-
-  scrolly.classList.add("is-rain-fading");
-  scrolly.classList.toggle("is-rain", !toClouds);
-  scrolly.classList.toggle("is-clouds", toClouds);
-  scrolly.classList.remove("is-chord", "is-flipping");
-
-  if (typeof syncOccRainMotion === "function") syncOccRainMotion(true);
+  if (typeof syncOccRainMotion === "function") syncOccRainMotion(false);
+  if (typeof occCloudSettleMarks === "function") occCloudSettleMarks();
+  occClearFlipStyles();
   occSizeStage();
+  void flock.offsetWidth;
+  void fig3.offsetWidth;
 
-  if (landFlock && typeof armOccCloudEntrance === "function") {
-    fig3.style.visibility = "visible";
-    armOccCloudEntrance();
-    fig3.style.opacity = "1";
-    rainBlock.style.visibility = "visible";
-    rainBlock.style.opacity = "1";
-  } else {
-    rainBlock.style.visibility = "visible";
-    fig3.style.visibility = "visible";
-    rainBlock.style.opacity = toClouds ? "1" : "0";
-    fig3.style.opacity = toClouds ? "0" : "1";
+  var flockMap = occMarkMap(occEl("occ-flock"));
+  var cloudMap = occMarkMap(clouds);
+  var flyingMap = toClouds ? cloudMap : flockMap;
+  var fromMap = toClouds ? flockMap : cloudMap;
+  var pairs = [];
+
+  Object.keys(flyingMap).forEach(function (id) {
+    var el = flyingMap[id];
+    var src = fromMap[id];
+    if (!el || !src) return;
+    var from = occPolyCenter(src);
+    var to = occPolyCenter(el);
+    if (!from.w || !to.w) return;
+    var screenDx = from.x - to.x;
+    var screenDy = from.y - to.y;
+    var local = occCssDeltaForScreen(el, screenDx, screenDy);
+    pairs.push({
+      el: el,
+      dx: local.x,
+      dy: local.y,
+      screenDist: Math.hypot(screenDx, screenDy),
+      scale: from.w / to.w
+    });
+  });
+
+  if (!pairs.length) {
+    occFadePair(toClouds ? flock : fig3, toClouds ? fig3 : flock, function () {
+      occSnapMode(toClouds ? "clouds" : "flock");
+    });
+    return;
   }
 
-  if (legend) {
-    legend.style.transition = "none";
-    legend.style.visibility = "visible";
-    legend.style.pointerEvents = "none";
-    legend.style.opacity = toClouds ? "0" : "1";
-  }
+  Object.keys(fromMap).forEach(function (id) {
+    fromMap[id].style.opacity = "0";
+    fromMap[id].style.transition = "none";
+  });
 
-  void rainBlock.offsetWidth;
+  var captions = Array.prototype.slice.call(fig3.querySelectorAll("figcaption"));
+  captions.forEach(function (cap) {
+    cap.style.transition = "none";
+    cap.style.opacity = toClouds ? "0" : "1";
+  });
+
+  pairs.forEach(function (p) {
+    p.el.style.opacity = "1";
+    p.el.style.transformBox = "fill-box";
+    p.el.style.transformOrigin = "center";
+    p.el.style.transition = "none";
+    p.el.style.transform =
+      "translate(" + p.dx.toFixed(2) + "px, " + p.dy.toFixed(2) + "px) scale(" +
+      p.scale.toFixed(4) + ")";
+  });
+
+  void fig3.offsetWidth;
 
   requestAnimationFrame(function () {
     requestAnimationFrame(function () {
-      var fade = "opacity " + (OCC_RAIN_FADE_MS / 1000).toFixed(2) + "s ease";
-      rainBlock.style.transition = fade;
-      fig3.style.transition = landFlock ? "none" : fade;
-      rainBlock.style.opacity = toClouds ? "0" : "1";
-      if (!landFlock) fig3.style.opacity = toClouds ? "1" : "0";
-      if (legend) {
-        legend.style.transition = "opacity 0.45s ease " + (toClouds ? "0.18s" : "0s");
-        legend.style.opacity = toClouds ? "1" : "0";
-      }
-      if (landFlock) playOccCloudEntrance(true, true);
-      occRainFadeTimer = window.setTimeout(function () {
-        occRainFadeTimer = 0;
-        if (typeof syncOccRainMotion === "function") syncOccRainMotion(!toClouds);
-        occSnapMode(toClouds ? "clouds" : "rain");
-      }, OCC_RAIN_FADE_MS + 50);
+      var ease = "cubic-bezier(0.4, 0.0, 0.2, 1)";
+      var maxDist = 0;
+      pairs.forEach(function (p) {
+        maxDist = Math.max(maxDist, p.screenDist);
+      });
+      var maxStagger = 0.35;
+      var dur = (OCC_FLIP_MS / 1000).toFixed(2) + "s";
+      pairs.forEach(function (p) {
+        var delay = maxDist > 1 ? (p.screenDist / maxDist) * maxStagger : 0;
+        p.el.style.transition = "transform " + dur + " " + ease + " " + delay.toFixed(3) + "s";
+        p.el.style.transform = "translate(0px, 0px) scale(1)";
+      });
+      captions.forEach(function (cap) {
+        cap.style.transition = "opacity 0.7s ease " + (toClouds ? "0.55s" : "0s");
+        cap.style.opacity = toClouds ? "1" : "0";
+      });
+      refreshOccMorphCopy();
+      occFlipTimer = window.setTimeout(function () {
+        occFlipTimer = 0;
+        occSnapMode(toClouds ? "clouds" : "flock");
+      }, OCC_FLIP_MS + maxStagger * 1000 + 120);
     });
   });
 }
@@ -1020,6 +1173,7 @@ function occPlayFlip(toChord) {
   var fig3 = occEl("occ-fig3-block");
   var chordBlock = occEl("occ-chord-block");
   var rainBlock = occEl("occ-rain-block");
+  var flock = occEl("occ-flock-block");
   if (!scrolly || !clouds || !chordHost || !fig3 || !chordBlock) {
     occSnapMode(toChord ? "chord" : "clouds");
     return;
@@ -1033,6 +1187,12 @@ function occPlayFlip(toChord) {
     rainBlock.style.opacity = "0";
     rainBlock.style.visibility = "hidden";
     rainBlock.style.pointerEvents = "none";
+  }
+  if (flock) {
+    flock.style.display = "none";
+    flock.style.opacity = "0";
+    flock.style.visibility = "hidden";
+    flock.style.pointerEvents = "none";
   }
   if (typeof occCloudSettleMarks === "function") occCloudSettleMarks();
   if (typeof occCloudSeen !== "undefined") occCloudSeen = true;
@@ -1049,7 +1209,7 @@ function occPlayFlip(toChord) {
   scrolly.classList.add("is-flipping");
   scrolly.classList.toggle("is-clouds", !toChord);
   scrolly.classList.toggle("is-chord", toChord);
-  scrolly.classList.remove("is-rain", "is-rain-fading");
+  scrolly.classList.remove("is-rain", "is-flock", "is-rain-fading", "is-flock-fading");
   occSizeStage();
   void fig3.offsetWidth;
   void chordBlock.offsetWidth;
@@ -1144,8 +1304,41 @@ function occPlayFlip(toChord) {
   });
 }
 
+function occKnownMode(mode) {
+  if (mode === "rain" || mode === "flock" || mode === "clouds" || mode === "chord") return mode;
+  return "clouds";
+}
+
+function occStepToward(target) {
+  var order = ["rain", "flock", "clouds", "chord"];
+  var from = order.indexOf(occViewMode || "rain");
+  var to = order.indexOf(target);
+  if (from < 0) from = 0;
+  if (to < 0) to = 2;
+  if (from === to) return target;
+  var next = order[from + (to > from ? 1 : -1)];
+  occPendingMode = next === target ? null : target;
+  return next;
+}
+
+function occPlayStep(from, to) {
+  if ((from === "rain" && to === "flock") || (from === "flock" && to === "rain")) {
+    occPlayRainCrossfade(to === "flock");
+    return;
+  }
+  if ((from === "flock" && to === "clouds") || (from === "clouds" && to === "flock")) {
+    occPlayFlockCrossfade(to === "clouds");
+    return;
+  }
+  if ((from === "clouds" && to === "chord") || (from === "chord" && to === "clouds")) {
+    occPlayFlip(to === "chord");
+    return;
+  }
+  occSnapMode(to);
+}
+
 function occSetMode(mode) {
-  if (mode !== "rain" && mode !== "clouds" && mode !== "chord") mode = "clouds";
+  mode = occKnownMode(mode);
 
   if (!occUseSticky()) {
     occPendingMode = null;
@@ -1184,22 +1377,7 @@ function occSetMode(mode) {
     return;
   }
 
-  // rain↔clouds crossfade; clouds↔chord FLIP;
-  // rain→chord FLIP direct; chord→rain FLIP to clouds then fade.
-  if (occViewMode === "chord" && mode === "rain") {
-    occPendingMode = "rain";
-    occPlayFlip(false);
-    return;
-  }
-  if (occViewMode === "rain" && mode === "chord") {
-    occPlayFlip(true);
-    return;
-  }
-  if (occViewMode === "rain" || mode === "rain") {
-    occPlayRainCrossfade(mode === "clouds");
-    return;
-  }
-  occPlayFlip(mode === "chord");
+  occPlayStep(occViewMode || "rain", occStepToward(mode));
 }
 
 function occScrollProgress() {
@@ -1283,7 +1461,7 @@ function restoreOccScrollAnchor() {
     occScrollProgressCached = progress;
   }
   jump();
-  var restoreMode = data.mode === "rain" || data.mode === "clouds" || data.mode === "chord"
+  var restoreMode = data.mode === "rain" || data.mode === "flock" || data.mode === "clouds" || data.mode === "chord"
     ? data.mode
     : (data.chord ? "chord" : occScrollMode(progress));
   occPendingMode = null;
@@ -1296,8 +1474,8 @@ function restoreOccScrollAnchor() {
 function occChordStoryForProgress(progress) {
   if ((occViewMode || "") !== "chord") return null;
   var tick = occStackTick(progress);
-  var civic = occSlipLocal(tick, 5);
-  var triples = occSlipLocal(tick, 4);
+  var civic = occSlipLocal(tick, 6);
+  var triples = occSlipLocal(tick, 5);
   if (civic >= 0.12 && civic <= 1.02) return "civic";
   if (triples >= 0.12 && triples <= 1.02) return "triples";
   return null;
@@ -1327,9 +1505,11 @@ function syncOccupations() {
   if (
     scrolly.classList.contains("is-sticky") ||
     scrolly.classList.contains("is-rain") ||
+    scrolly.classList.contains("is-flock") ||
     scrolly.classList.contains("is-chord") ||
     scrolly.classList.contains("is-flipping") ||
     scrolly.classList.contains("is-rain-fading") ||
+    scrolly.classList.contains("is-flock-fading") ||
     occViewMode !== "clouds"
   ) {
     occPendingMode = null;
