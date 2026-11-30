@@ -766,7 +766,7 @@ function ensureOccRain() {
 function syncOccRainMotion(active) {
   var host = document.getElementById(OCC_RAIN_HOST);
   if (!host || !occRainState) return;
-  // Sticky: only animate during the rain step. Narrow: always on.
+  // Sticky (wide and narrow): only animate during the rain step.
   var want = occRainReduced()
     ? false
     : (typeof occUseSticky === "function" && occUseSticky() ? !!active : true);

@@ -114,9 +114,12 @@ function occAppendCloudFigure(host, group, opts) {
   figure.className = "group";
   if (opts.dataAttr) figure.dataset[opts.dataAttr] = group.key;
 
+  var hexR = opts.hexR != null
+    ? opts.hexR
+    : (typeof occHexSize === "function" ? occHexSize() : 12);
   var svg = renderCloud(
     group.people,
-    typeof occHexSize === "function" ? occHexSize() : 12,
+    hexR,
     occFillOf,
     occHotOf
   );
@@ -206,7 +209,10 @@ function renderOccupations() {
   for (const group of groups) {
     occAppendCloudFigure(clouds, group, {
       dataAttr: "occKey",
-      wrapLines: true
+      wrapLines: true,
+      // Narrow cells were leaving ~7px hexes. 12 fills the row without
+      // a second scale-down on a normal phone height.
+      hexR: (typeof occChartNarrow === "function" && occChartNarrow()) ? 12 : undefined
     });
   }
 

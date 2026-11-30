@@ -426,8 +426,80 @@ function heroSetTargetT(next, section) {
   heroAnimRaf = requestAnimationFrame(heroAnimTick);
 }
 
+var heroScrubbing = false;
+
+function buildHeroScrub() {
+  var host = document.getElementById("hero-scrub-marks");
+  if (!host) return;
+  var cuts = [0, HERO_MORPH_PROGRESS, 1];
+  var key = cuts.join(",");
+  if (host.dataset.cuts !== key) {
+    host.dataset.cuts = key;
+    host.replaceChildren();
+    for (var i = 0; i < cuts.length; i++) {
+      var mark = document.createElement("span");
+      mark.className = "hero-scrub-mark";
+      mark.style.left = (cuts[i] * 100).toFixed(2) + "%";
+      host.appendChild(mark);
+    }
+  }
+  var input = document.getElementById("hero-scrub-input");
+  if (input && !input.dataset.bound) {
+    input.dataset.bound = "1";
+    input.addEventListener("pointerdown", function () { heroScrubbing = true; });
+    input.addEventListener("input", onHeroScrubInput);
+    input.addEventListener("change", onHeroScrubEnd);
+    input.addEventListener("pointerup", onHeroScrubEnd);
+    input.addEventListener("keyup", onHeroScrubEnd);
+  }
+}
+
+function heroScrollToProgress(p) {
+  var track = document.getElementById("hero-track");
+  var pin = document.getElementById("hero-pin");
+  if (!track || !pin) return;
+  p = heroClamp01(p);
+  var range = track.offsetHeight - pin.offsetHeight;
+  if (range <= 1) return;
+  var wantTop = -p * range;
+  var dy = track.getBoundingClientRect().top - wantTop;
+  if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+  if (typeof syncSectionFade === "function") syncSectionFade();
+  syncHero();
+}
+
+function onHeroScrubInput() {
+  var input = document.getElementById("hero-scrub-input");
+  var scrub = document.getElementById("hero-scrub");
+  if (!input) return;
+  heroScrubbing = true;
+  if (scrub) scrub.classList.add("is-scrubbing");
+  var p = heroClamp01(Number(input.value) / 1000);
+  if (scrub) scrub.style.setProperty("--hero-t", (p * 100).toFixed(2) + "%");
+  heroScrollToProgress(p);
+}
+
+function onHeroScrubEnd() {
+  var scrub = document.getElementById("hero-scrub");
+  heroScrubbing = false;
+  if (scrub) scrub.classList.remove("is-scrubbing");
+  paintHeroScrub();
+}
+
+function paintHeroScrub(p) {
+  var scrub = document.getElementById("hero-scrub");
+  var input = document.getElementById("hero-scrub-input");
+  if (!scrub) return;
+  if (p == null) p = heroTrackProgress();
+  p = heroClamp01(p);
+  scrub.style.setProperty("--hero-t", (p * 100).toFixed(2) + "%");
+  if (input && !heroScrubbing) input.value = String(Math.round(p * 1000));
+}
+
 function heroDriveFromScroll(section) {
   var progress = heroTrackProgress();
+  buildHeroScrub();
+  paintHeroScrub(progress);
   // Caption tracks scroll even while the dove morph is in flight.
   heroPaintCountRide(heroCountRideT(progress));
   if (heroMorphing) return;

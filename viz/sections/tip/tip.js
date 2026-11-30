@@ -41,6 +41,7 @@ function portraitSrc(person) {
 
 function fillTip(person, options) {
   tip.replaceChildren();
+  tip.classList.remove("has-faces");
   var withPortrait = !(options && options.skipPortrait);
   var src = withPortrait ? portraitSrc(person) : "";
   if (src) {
@@ -67,6 +68,13 @@ function fillTip(person, options) {
     native.className = "ru";
     native.textContent = alt;
     tip.appendChild(native);
+  }
+  const lifeLine = typeof tipLifeDatesLine === "function" ? tipLifeDatesLine(person) : "";
+  if (lifeLine) {
+    const life = document.createElement("div");
+    life.className = "meta";
+    life.textContent = lifeLine;
+    tip.appendChild(life);
   }
   const prize = document.createElement("div");
   prize.className = "meta";
@@ -164,6 +172,7 @@ function fillPlaceTip(group) {
   }
 
   tip.classList.remove("has-portrait");
+  tip.classList.remove("has-faces");
   tip.replaceChildren();
   const name = document.createElement("div");
   name.className = "name";
@@ -175,12 +184,36 @@ function fillPlaceTip(group) {
     ? groupPackMeta(people.length, mode)
     : groupBorn(people.length);
   tip.appendChild(meta);
+  if (group.packTip && appendPackFaces(people)) return;
   const list = document.createElement("div");
   list.className = "work";
   const names = people.map(personName);
   const shown = names.slice(0, 8);
   list.textContent = shown.join(", ") + (names.length > shown.length ? moreNames(names.length - shown.length) : "");
   tip.appendChild(list);
+}
+
+function appendPackFaces(people) {
+  var faces = document.createElement("div");
+  faces.className = "faces";
+  people.forEach(function (person) {
+    var src = portraitSrc(person);
+    if (!src) return;
+    var label = personName(person);
+    var face = document.createElement("div");
+    face.className = "face";
+    face.title = label;
+    var img = document.createElement("img");
+    img.src = src;
+    img.alt = label;
+    img.draggable = false;
+    face.appendChild(img);
+    faces.appendChild(face);
+  });
+  if (!faces.childElementCount) return false;
+  tip.classList.add("has-faces");
+  tip.appendChild(faces);
+  return true;
 }
 
 function isMapSquareMark(mark) {
@@ -230,6 +263,7 @@ function isTouchPointer(type) {
 function hideTipPanel() {
   tip.hidden = true;
   tip.classList.remove("has-portrait");
+  tip.classList.remove("has-faces");
 }
 
 function clearArmReticle() {

@@ -1,28 +1,36 @@
+/* Legacy superscript wrapper — keep harmless if old markup remains. */
 .fn {
-  font-size: 0.75em;
-  line-height: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 
+/* Footnote trigger: dotted underline on the explained phrase, not a raised number. */
 .fn-ref {
-  display: inline-block;
+  display: inline;
   margin: 0;
-  padding: 0.15em 0.2em 0.05em;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  line-height: 1;
+  line-height: inherit;
   cursor: pointer;
   vertical-align: baseline;
   text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(26, 26, 26, 0.55);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   scroll-margin-top: 72px;
 }
 
 .fn-ref.is-open {
   position: relative;
   z-index: 21;
+  text-decoration-style: solid;
+  text-decoration-color: #1a1a1a;
 }
 
 .fn-ref:focus-visible,

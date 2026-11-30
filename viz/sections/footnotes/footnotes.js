@@ -28,8 +28,14 @@ function syncFn() {
   document.querySelectorAll("[data-fn]").forEach(function (btn) {
     var id = btn.getAttribute("data-fn");
     var on = open && id === fnOpen;
+    var phrase = (btn.textContent || "").replace(/\s+/g, " ").trim();
     btn.setAttribute("aria-expanded", on ? "true" : "false");
-    btn.setAttribute("aria-label", t("fnRef") + " " + id);
+    btn.setAttribute(
+      "aria-label",
+      phrase && !/^\d+$/.test(phrase)
+        ? phrase + " (" + t("fnRef") + " " + id + ")"
+        : t("fnRef") + " " + id
+    );
     btn.classList.toggle("is-open", on);
   });
   if (open) {

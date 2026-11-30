@@ -18,7 +18,7 @@ polygon.no-link { cursor: default; }
   display: contents;
 }
 
-/* Narrow story (no sticky): button slips sit in the center of each chart. */
+/* Reduced motion (no sticky): button slips sit in the center of each chart. */
 .occ-scrolly:not(.is-sticky) #occ-comments {
   display: none;
 }
@@ -169,6 +169,16 @@ polygon.no-link { cursor: default; }
 
 html[data-dev-plain] .occ-scrolly.is-sticky .occ-pin {
   background: var(--bg);
+}
+
+html[data-display="phone"] .occ-scrolly.is-sticky .occ-pin {
+  top: 8px;
+}
+
+@container page (max-width: 640px) {
+  .occ-scrolly.is-sticky .occ-pin {
+    top: 8px;
+  }
 }
 
 .occ-scrolly.is-sticky #occ-main-cap {
@@ -338,6 +348,17 @@ html[data-dev-plain] .occ-scrub-marks span {
   flex: 1 1 auto;
   /* Floor for stage measure; then stretch to the shared frame. */
   min-height: clamp(400px, 72vh, 720px);
+}
+
+/* Narrow sticky sizes the frame to the viewport; the rain floor would overflow it. */
+html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
+  min-height: 0;
+}
+
+@container page (max-width: 640px) {
+  .occ-scrolly.is-sticky .occ-rain {
+    min-height: 0;
+  }
 }
 
 .occ-scrolly.is-sticky #occ-fig3-block .clouds,
@@ -510,35 +531,8 @@ html[data-dev-plain] .occ-scrub-marks span {
 }
 
 .occ-step {
-  /* Long runway - stack travel reads as a glide, not a snap. */
-  height: 48vh;
-  height: 48svh;
-  min-height: 260px;
-}
-
-.occ-step[data-step="rain"] {
-  height: 52vh;
-  height: 52svh;
-  min-height: 280px;
-}
-
-.occ-step[data-step="chord"] {
-  height: 36vh;
-  height: 36svh;
-  min-height: 200px;
-}
-
-.occ-step[data-step="triple"] {
-  height: 40vh;
-  height: 40svh;
-  min-height: 220px;
-}
-
-.occ-step[data-step="civic"] {
-  /* Last slip - room to park, then exit upward. */
-  height: 42vh;
-  height: 42svh;
-  min-height: 230px;
+  height: var(--sticky-step);
+  min-height: var(--sticky-step-min);
 }
 
 /* Newspaper Matrix-rain of Pravda occupation leads (ink, not green code). */
@@ -610,6 +604,39 @@ html[data-dev-plain] .occ-rain {
 
 .occ-scrolly.is-sticky .clouds .group figcaption .caption-line {
   white-space: normal;
+}
+
+/* Narrow sticky keeps two columns so captions stay in their own cells. */
+html[data-display="phone"] .occ-scrolly.is-sticky .clouds {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 0.15rem;
+}
+
+html[data-display="phone"] .occ-scrolly.is-sticky .clouds .group figcaption {
+  margin-top: 4px;
+}
+
+html[data-display="phone"] .occ-scrolly.is-sticky .occ-slip {
+  max-width: 92%;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.88rem;
+}
+
+@container page (max-width: 640px) {
+  .occ-scrolly.is-sticky .clouds {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem 0.15rem;
+  }
+
+  .occ-scrolly.is-sticky .clouds .group figcaption {
+    margin-top: 4px;
+  }
+
+  .occ-scrolly.is-sticky .occ-slip {
+    max-width: 92%;
+    padding: 0.32rem 0.5rem;
+    font-size: 0.88rem;
+  }
 }
 
 @media (min-width: 641px) {

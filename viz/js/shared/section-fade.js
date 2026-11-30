@@ -22,7 +22,7 @@ function refreshSectionFadeHeight() {
 function sectionFadeNodes() {
   if (!SECTION_FADE_NODES) {
     SECTION_FADE_NODES = Array.prototype.slice.call(
-      document.querySelectorAll(".hook, #occupation, #years, #decree-1956, #ages, #decree-1989, #births, #ghosts, #worlds, #drafts, #footnotes, #method")
+      document.querySelectorAll(".hook, #decree-1949, #occupation, #years, #decree-1956, #ages, #decree-1989, #births, #ghosts, #worlds, #drafts, #footnotes, #method")
     );
   }
   return SECTION_FADE_NODES;
@@ -64,11 +64,12 @@ function syncSectionFade() {
       var enter = (height - rect.top) / (height - enterEnd);
       var leave;
       if (node.id === "occupation") {
-        // Occupation is sticky only on desktop; on narrow use normal leave
-        // so a long section does not stay oddly opaque while scrolling.
+        // Sticky runway (wide and narrow) fades on the pin, not the long steps.
         leave = (typeof occUseSticky === "function" && occUseSticky())
           ? rect.bottom / (height * 0.22)
           : (rect.bottom - leaveEnd) / (leaveStart - leaveEnd);
+      } else if (node.id === "ages" && typeof agesUseSticky === "function" && agesUseSticky()) {
+        leave = rect.bottom / (height * 0.22);
       } else {
         leave = (rect.bottom - leaveEnd) / (leaveStart - leaveEnd);
       }

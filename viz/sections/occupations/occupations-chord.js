@@ -941,7 +941,13 @@ function occChordMaxH() {
   var note = document.getElementById("occ-chord-note");
   reserved += note && note.offsetHeight > 8 ? note.offsetHeight + 12 : 72;
   reserved += 16;
-  return Math.max(420, vh - reserved);
+  var room = vh - reserved;
+  // Narrow sticky: the flower shares the viewport frame, so it may sit under 420.
+  if (typeof occChartNarrow === "function" && occChartNarrow()) {
+    if (typeof occStageBudget === "function") return Math.max(160, Math.floor(occStageBudget() * 0.96));
+    return Math.max(160, room);
+  }
+  return Math.max(420, room);
 }
 
 function renderOccChord() {
@@ -951,19 +957,29 @@ function renderOccChord() {
 
   var records = occClusterRecords();
   var narrow = typeof occChartNarrow === "function" && occChartNarrow();
+  var sticky = typeof occUseSticky === "function" && occUseSticky();
   // Same tile size as the Fig. 3 clouds.
   var hexR = typeof occHexSize === "function" ? occHexSize() : (narrow ? 9 : 12);
   var layout = occClusterLayout(records, hexR);
-  // Narrow screens keep full-size hexes and labels and scroll sideways (like
-  // the age chart) instead of shrinking the flower to fit.
-  var maxW = narrow ? Infinity : Math.min(920, host.clientWidth || 920);
+  // Reduced-motion narrow keeps full-size hexes in a sideways scroller.
+  // Sticky narrow fits the height and stays wider than the column, same idea:
+  // the flower is not squeezed to the text measure.
+  var scrollAside = narrow && !sticky;
+  var bleedWide = narrow && sticky;
+  var hostW = host.clientWidth || 0;
+  if (hostW < 8) {
+    var pin = document.getElementById("occ-pin");
+    hostW = pin && pin.clientWidth > 8 ? pin.clientWidth : 320;
+  }
+  var maxW = (scrollAside || bleedWide) ? Infinity : Math.min(920, hostW);
   // viewBox scaling shrinks SVG text, and label extents change the viewBox.
   // Probe once, then one corrective render (was up to 4 full rebuilds).
-  var maxH = occChordMaxH();
-  var scale = narrow ? 1 : 0.75;
+  var maxH = scrollAside ? Infinity : occChordMaxH();
+  var scale = scrollAside ? 1 : 0.75;
   var svg = renderOccClusterCloud(layout, hexR, { label: 16 / scale, hub: 14 / scale }, narrow);
-  if (!narrow) {
-    var next = Math.min(1, maxW / Number(svg.dataset.w), maxH / Number(svg.dataset.h));
+  if (!scrollAside) {
+    var widthCap = bleedWide ? Infinity : maxW;
+    var next = Math.min(1, widthCap / Number(svg.dataset.w), maxH / Number(svg.dataset.h));
     if (Math.abs(next - scale) >= 0.005) {
       scale = next;
       svg = renderOccClusterCloud(layout, hexR, { label: 16 / scale, hub: 14 / scale }, narrow);
@@ -973,10 +989,10 @@ function renderOccChord() {
   svg.setAttribute("height", Number(svg.dataset.h) * scale);
 
   var wrap = document.createElement("div");
-  wrap.className = "occ-compound-union-wrap" + (narrow ? " is-scroll" : "");
+  wrap.className = "occ-compound-union-wrap" + ((scrollAside || bleedWide) ? " is-scroll" : "");
   wrap.appendChild(svg);
   host.replaceChildren(wrap);
-  if (narrow) {
+  if (scrollAside || bleedWide) {
     requestAnimationFrame(function () {
       var maxScroll = wrap.scrollWidth - wrap.clientWidth;
       wrap.scrollLeft = maxScroll > 0 ? maxScroll / 2 : 0;
@@ -1075,5 +1091,15 @@ function renderOccChord() {
   if (note) {
     note.textContent = "";
     note.hidden = true;
+  }
+  // Chord often arrives after the sticky frame is measured. Refit once
+  // the pin is already in sticky layout (skip the pre-layout render).
+  var occScrolly = document.getElementById("occ-scrolly");
+  if (
+    occScrolly && occScrolly.classList.contains("is-sticky") &&
+    typeof occSizingStage !== "undefined" && !occSizingStage &&
+    typeof occSizeStage === "function"
+  ) {
+    occSizeStage();
   }
 }

@@ -390,7 +390,37 @@ function renderMapSequence() {
       seat.labelPush = 0;
     });
     mapSeparateTiles(seatList, 5);
-    pickCorners(seatList);
+    // Fig. 8а/б, ordinary (wide) screen. Small shifts after separation
+    // so the packs stay where asked instead of being pushed back.
+    var squareNudge = {
+      mapSqUnitedStates: { dx: -28, dy: 0 },
+      mapSqCanada: { dx: -28, dy: 0 },
+      mapSqOceania: { dx: -22, dy: -18 },
+      mapSqSoutheastAsia: { dx: 30, dy: 14 },
+      mapSqSouthAmerica: { dx: 14, dy: 0 },
+      mapSqWestAsia: { dx: 16, dy: 0 },
+      mapSqAfrica: { dx: 16, dy: 0 }
+    };
+    seatList.forEach(function (seat) {
+      var nudge = squareNudge[seat.key];
+      if (!nudge) return;
+      seat.cx += nudge.dx;
+      seat.cy += nudge.dy;
+    });
+    // Pinned sides: tl/br/bl/tr are corners; b = centered below, r = centered right.
+    var pinnedLabels = {
+      mapSqEastAsia: "tl",
+      mapSqSouthAsia: "b",
+      mapSqAfrica: "bl",
+      mapSqSoutheastAsia: "bl",
+      mapSqWestAsia: "r",
+      mapSqEasternEurope: "r",
+      mapSqUnitedStates: "l"
+    };
+    seatList.forEach(function (seat) {
+      if (pinnedLabels[seat.key]) seat.labelCorner = pinnedLabels[seat.key];
+    });
+    pickCorners(seatList, pinnedLabels);
     // Keep the full geographic canvas by default. Only expand if labels/tiles
     // stick out - never crop land (that cut the bottom off Fig. 8я on desktop).
     if (frame.mapW != null && frame.mapH != null) {
@@ -853,7 +883,7 @@ function renderMapSequence() {
           x3: raw.x3,
           y3: raw.y3,
           anchor: raw.anchor,
-          textX: raw.anchor === "start" ? raw.box.x0 : raw.box.x1,
+          textX: raw.anchor === "start" ? raw.box.x0 : raw.anchor === "middle" ? (raw.box.x0 + raw.box.x1) / 2 : raw.box.x1,
           textY: raw.box.y0 + lineH * 0.8,
           box: raw.box,
           noLeader: false
@@ -1003,31 +1033,46 @@ function renderMapSequence() {
 
   function calloutGeom(item) {
     var half = item.side / 2;
-    var sx = item.labelCorner.indexOf("r") >= 0 ? 1 : -1;
-    var sy = item.labelCorner.indexOf("b") >= 0 ? 1 : -1;
+    var corner = item.labelCorner || "br";
+    var sideX = corner === "r" ? 1 : corner === "l" ? -1 : 0;
+    var sideY = corner === "b" ? 1 : corner === "t" ? -1 : 0;
+    var straight = corner === "r" || corner === "l" || corner === "b" || corner === "t";
+    var sx = straight ? sideX : (corner.indexOf("r") >= 0 ? 1 : -1);
+    var sy = straight ? sideY : (corner.indexOf("b") >= 0 ? 1 : -1);
     var outward = calloutStem + (item.labelPush || 0);
     var lw = item.labelW;
     var lh = item.labelH;
     var x1 = item.cx + sx * half;
     var y1 = item.cy + sy * half;
-    var labelCX = x1 + sx * (outward + calloutGap + lw / 2);
-    var labelCY = y1 + sy * (Math.min(outward, 18) * 0.4 + lh * 0.08);
+    var labelCX;
+    var labelCY;
+    if (straight) {
+      var gap = Math.max(6, outward * 0.35) + calloutGap;
+      labelCX = item.cx + sx * (half + gap + (sx === 0 ? 0 : lw / 2));
+      labelCY = item.cy + sy * (half + gap + (sy === 0 ? 0 : lh / 2));
+    } else {
+      labelCX = x1 + sx * (outward + calloutGap + lw / 2);
+      labelCY = y1 + sy * (Math.min(outward, 18) * 0.4 + lh * 0.08);
+    }
     var box = {
       x0: labelCX - lw / 2,
       y0: labelCY - lh / 2,
       x1: labelCX + lw / 2,
       y1: labelCY + lh / 2
     };
-    var x3 = sx > 0 ? box.x0 : box.x1;
-    var y3 = labelCY;
+    var anchor = sx < 0 ? "end" : sx > 0 ? "start" : "middle";
+    var x3 = anchor === "start" ? box.x0 : anchor === "end" ? box.x1 : (box.x0 + box.x1) / 2;
+    var y3 = straight ? (sy > 0 ? box.y0 : sy < 0 ? box.y1 : labelCY) : labelCY;
+    var x2 = straight ? x1 + (x3 - x1) * 0.45 : x1 + sx * Math.max(10, outward * 0.45);
+    var y2 = straight ? y1 + (y3 - y1) * 0.45 : y3;
     return {
       x1: x1,
       y1: y1,
-      x2: x1 + sx * Math.max(10, outward * 0.45),
-      y2: y3,
+      x2: x2,
+      y2: y2,
       x3: x3,
       y3: y3,
-      anchor: sx > 0 ? "start" : "end",
+      anchor: anchor,
       box: box
     };
   }
@@ -1049,9 +1094,14 @@ function renderMapSequence() {
     };
   }
 
-  function pickCorners(placed) {
+  function pickCorners(placed, pinned) {
+    var lock = pinned || {};
     for (var round = 0; round < 3; round += 1) {
       placed.forEach(function (item, index) {
+        if (lock[item.key]) {
+          item.labelCorner = lock[item.key];
+          return;
+        }
         var corners = mapSquarePreferredCorners(item.key);
         var best = corners[0];
         var bestHits = Infinity;
@@ -1246,6 +1296,7 @@ function renderMapSequence() {
 
   var block = document.getElementById("map-seq-block");
   var comments = document.getElementById("map-seq-comments");
+  if (comments) comments.classList.toggle("is-rise", narrow);
   var askRail = document.getElementById("map-seq-rail-ask");
   var noteRail = document.getElementById("map-seq-rail-note");
   var askSlips = askRail
@@ -1260,8 +1311,9 @@ function renderMapSequence() {
   // Park first slips on the left, readable, before any exit motion.
   var PARK = 0.28;
   var STICKY_TOP = 12;
-  var progress = PARK;
-  var targetProgress = PARK;
+  // Narrow starts at 0, like Fig. 6, so the first pair rises in on scroll.
+  var progress = narrow ? 0 : PARK;
+  var targetProgress = progress;
   var progressVel = 0;
   var rafId = 0;
   var lastTs = 0;
@@ -1320,6 +1372,11 @@ function renderMapSequence() {
   }
 
   function measureRail() {
+    if (narrow) {
+      if (askRail) askRail.style.height = "";
+      if (noteRail) noteRail.style.height = "";
+      return;
+    }
     railWidth = comments ? Math.max(1, comments.clientWidth || comments.getBoundingClientRect().width) : 1;
     askWidths = askSlips.map(function (slip) {
       return slip.offsetWidth || Math.min(272, railWidth * 0.48);
@@ -1365,6 +1422,16 @@ function renderMapSequence() {
     return leftPark;
   }
 
+  // Fig. 6 windows: enter through 0.28, hold, leave from 0.55.
+  // The last pair leaves too. Nothing stays parked in the center.
+  function cardShiftY(t, travel) {
+    var enterEnd = 0.28;
+    var exitStart = 0.55;
+    if (t <= enterEnd) return travel + smootherstep(t / enterEnd) * -travel;
+    if (t >= exitStart) return smootherstep((t - exitStart) / (1 - exitStart)) * -travel;
+    return 0;
+  }
+
   function cardOpacity(t, stayRight) {
     if (t <= 0.22) return smootherstep(t / 0.22);
     if (stayRight) return 1;
@@ -1406,6 +1473,56 @@ function renderMapSequence() {
       slip.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
       slip.style.opacity = opacity.toFixed(3);
       slip.classList.toggle("is-live", opacity > 0.15 && (stayRight ? local >= 0 : local >= 0 && local <= 1));
+    });
+  }
+
+  // Narrow: the note is centered. The question sits above it, on the left.
+  // Both rise and both leave, including the last pair.
+  function paintRise(p) {
+    var travel = Math.max(160, comments ? comments.clientHeight : 0);
+    var gap = 8;
+    var askH = {};
+    var noteH = {};
+    askSlips.forEach(function (slip) {
+      askH[slip.getAttribute("data-step") || "1"] = slip.offsetHeight || 0;
+    });
+    noteSlips.forEach(function (slip) {
+      noteH[slip.getAttribute("data-step") || "1"] = slip.offsetHeight || 0;
+    });
+    function place(slip, bias, centered) {
+      var n = Number(slip.getAttribute("data-step")) || 1;
+      var local = slipLocal(p, n);
+      var shift;
+      var opacity;
+      if (local < 0) {
+        shift = travel;
+        opacity = 0;
+      } else if (local > 1) {
+        shift = -travel;
+        opacity = 0;
+      } else {
+        shift = cardShiftY(local, travel);
+        opacity = cardOpacity(local, false);
+      }
+      var y = (shift + bias).toFixed(2);
+      slip.style.transform = centered
+        ? "translate(-50%, -50%) translateY(" + y + "px)"
+        : "translateY(" + y + "px)";
+      slip.style.opacity = opacity.toFixed(3);
+      var live = opacity > 0.15 && local >= 0 && local <= 1;
+      slip.classList.toggle("is-live", live);
+      if (live) slip.removeAttribute("aria-hidden");
+      else slip.setAttribute("aria-hidden", "true");
+    }
+    askSlips.forEach(function (slip) {
+      var step = slip.getAttribute("data-step") || "1";
+      var note = noteH[step] || 0;
+      var ask = askH[step] || 0;
+      // Top edge of the question sits one gap above the centered note.
+      place(slip, -(note / 2 + gap + ask), false);
+    });
+    noteSlips.forEach(function (slip) {
+      place(slip, 0, true);
     });
   }
 
@@ -1571,7 +1688,7 @@ function renderMapSequence() {
 
   function updateScrubUi(p) {
     if (!scrubInput && !scrubEl) return;
-    var t = progressToT(p);
+    var t = narrow ? clamp(p, 0, PROGRESS_MAX) / PROGRESS_MAX : progressToT(p);
     var pct = Math.round(t * 1000);
     if (pct === lastScrubUi && !scrubbing) return;
     lastScrubUi = pct;
@@ -1581,7 +1698,7 @@ function renderMapSequence() {
 
   function scrollToT(t) {
     t = clamp(t, 0, 1);
-    var next = tToProgress(t);
+    var next = narrow ? t * PROGRESS_MAX : tToProgress(t);
     if (!useSticky || !block || !pin) {
       progress = targetProgress = next;
       progressVel = 0;
@@ -1612,9 +1729,12 @@ function renderMapSequence() {
     }
     updateScrubUi(progress);
 
-    // Two stacks: question on top, short note below - same progress, move together.
-    paintSlips(askSlips, askWidths, progress, Math.min(272, railWidth * 0.48));
-    paintSlips(noteSlips, noteWidths, progress, Math.min(260, railWidth * 0.46));
+    // Wide: two side rails. Narrow: one pair rising through the chart.
+    if (narrow) paintRise(progress);
+    else {
+      paintSlips(askSlips, askWidths, progress, Math.min(272, railWidth * 0.48));
+      paintSlips(noteSlips, noteWidths, progress, Math.min(260, railWidth * 0.46));
+    }
 
     // Morph on the exit tail of each story beat - same cadence, wider windows:
     // gather during late stage 1; Pravda flight during late stage 2.
@@ -1673,6 +1793,9 @@ function renderMapSequence() {
   }
 
   function progressFromScroll() {
+    // Narrow matches Fig. 6: the scroll fraction is the progress.
+    // Wide keeps the dwell so each rail stack can be read.
+    if (narrow) return clamp(scrollT(), 0, 1) * PROGRESS_MAX;
     return tToProgress(withDwell(scrollT()));
   }
 
@@ -1712,10 +1835,16 @@ function renderMapSequence() {
   function syncFromScroll() {
     if (scrubbing) return;
     targetProgress = progressFromScroll();
-    // Only hard-snap on huge jumps (anchor / layout), otherwise spring.
-    if (Math.abs(targetProgress - progress) > 0.9) {
+    // Narrow paints on the scroll event, like Fig. 6. Wide springs,
+    // and still snaps when an anchor jumps the target.
+    if (narrow || Math.abs(targetProgress - progress) > 0.9) {
       progress = targetProgress;
       progressVel = 0;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        if (block) block._mapSeqRaf = 0;
+      }
       paint(progress);
       return;
     }
@@ -1798,12 +1927,16 @@ function renderMapSequence() {
 function mapSeqSource() {
   var narrow = mapSeqNarrow();
   if (lang === "ru") {
-    return "Скролл по рис. 8 ведёт стопки слева направо, затем сменяет стадию. " +
+    return (narrow
+      ? "Скролл по рис. 8 поднимает подписи снизу вверх, затем сменяет стадию. "
+      : "Скролл по рис. 8 ведёт стопки слева направо, затем сменяет стадию. ") +
       "Состояния 1-2: координаты рождения и региональные бины. Состояние 3: страна из подписи «Правды». " +
       "Кто сменил регион, заливается красным. Проекция: " +
       (narrow ? "равнопромежуточная в овальных фреймах континентов." : "Меркатор.");
   }
-  return "Scrolling through Fig. 8 walks the stacks left→right, then changes stage. " +
+  return (narrow
+    ? "Scrolling through Fig. 8 lifts the notes up from below, then changes stage. "
+    : "Scrolling through Fig. 8 walks the stacks left→right, then changes stage. ") +
     "States 1-2: birth coordinates and regional bins. State 3: Pravda’s country line. Movers fill red. Projection: " +
     (narrow ? "equirectangular continent frames." : "Mercator.");
 }

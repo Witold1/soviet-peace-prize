@@ -27,6 +27,128 @@
   transition: height var(--hero-morph-ms, 1350ms) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Same bar as Fig. 2, 3, 4, 6 and 8. Hide later with `.hero-scrub { display: none; }`. */
+.hero-scrub {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 0.95rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.hero-scrub-bar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 26, 0.72);
+  background: rgba(26, 26, 26, 0.14);
+  pointer-events: none;
+}
+
+.hero-scrub-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--hero-t, 0%);
+  background: rgba(26, 26, 26, 0.82);
+  transition: width 90ms linear;
+}
+
+.hero-scrub.is-scrubbing .hero-scrub-fill {
+  transition: none;
+}
+
+.hero-scrub-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-scrub-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  margin-left: -3.5px;
+  box-sizing: border-box;
+  background: #fce5cd;
+  border-left: 1px solid rgba(26, 26, 26, 0.55);
+  border-right: 1px solid rgba(26, 26, 26, 0.55);
+}
+
+html[data-dev-plain] .hero-scrub-mark {
+  background: var(--bg);
+}
+
+.hero-scrub-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-scrub-input:focus-visible {
+  outline: 1px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.hero-scrub-input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.hero-scrub-input::-moz-range-track {
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.hero-scrub-input::-moz-range-progress {
+  background: transparent;
+}
+
+.hero-scrub-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1px;
+  height: 100%;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-scrub-input::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-display="phone"] .hero-scrub {
+  height: 0.75rem;
+}
+
+html[data-hero-mode="wall"] .hero-scrub {
+  display: none;
+}
+
 .hero-pin > .intro {
   margin: 28px 0 40px;
   flex: 0 0 auto;
@@ -59,6 +181,7 @@ html[data-hero-mode="wall"] .hero-count-stack {
   .hero-track { height: auto; }
   .hero-pin { position: relative; top: auto; }
   .hero-chart { height: auto !important; transition: none; }
+  .hero-scrub { display: none; }
 }
 
 .stage {

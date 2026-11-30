@@ -74,6 +74,27 @@ function announceDateYear(ms) {
   return dayToYear(ms) - 0.5;
 }
 
+function announceRibbonPathVertical(yTop, yBot, x0, yTip, x1) {
+  if (yBot < yTop) {
+    var swap = yTop;
+    yTop = yBot;
+    yBot = swap;
+  }
+  var run = x1 - x0;
+  if (Math.abs(run) < 1) run = run < 0 ? -1 : 1;
+  var c1 = x0 + run * 0.42;
+  var c2 = x0 + run * 0.78;
+  return "M" + x0.toFixed(2) + " " + yTop.toFixed(2) +
+    " L" + x0.toFixed(2) + " " + yBot.toFixed(2) +
+    " C" + c1.toFixed(2) + " " + yBot.toFixed(2) +
+    " " + c2.toFixed(2) + " " + yTip.toFixed(2) +
+    " " + x1.toFixed(2) + " " + yTip.toFixed(2) +
+    " C" + c2.toFixed(2) + " " + yTip.toFixed(2) +
+    " " + c1.toFixed(2) + " " + yTop.toFixed(2) +
+    " " + x0.toFixed(2) + " " + yTop.toFixed(2) +
+    " Z";
+}
+
 function announceRibbonPath(xLeft, xRight, y0, xTip, y1) {
   var h = y1 - y0;
   var c1 = y0 + h * 0.42;
@@ -336,9 +357,300 @@ function drawAnnounceYearTicks(svg, xYear, y, minYear, maxYear, side) {
   }
 }
 
+function mountYearAnnounce(svg, geom) {
+  if (!svg || !geom || !YEAR_ASM) return;
+  ANNOUNCE_EVENTS = announceEvents();
+  ANNOUNCE_MARKS = [];
+  YEAR_ASM.ribbons = [];
+  if (typeof syncAnnounceLegend === "function") syncAnnounceLegend();
+
+  var y0 = geom.yFlow;
+  var y1 = geom.yAnnounce;
+  var xYear = geom.xYear;
+  var size = geom.size;
+
+  var lower = svgEl("g");
+  lower.setAttribute("class", "announce-marks");
+  lower.style.opacity = "0";
+  lower.style.pointerEvents = "none";
+  lower.setAttribute("aria-hidden", "true");
+
+  var rail = svgEl("g");
+  rail.setAttribute("class", "year-announce-rail");
+  drawAnnounceRail(rail, geom.padL, geom.padL + geom.plotW, y1);
+  drawAnnounceYearTicks(rail, xYear, y1, geom.minYear, geom.maxYear, "below");
+
+  var ribbons = svgEl("g");
+  ribbons.setAttribute("class", "announce-ribbons");
+  var tips = svgEl("g");
+  tips.setAttribute("class", "announce-tips");
+  var notes = svgEl("g");
+  notes.setAttribute("class", "announce-notes");
+  notes.style.opacity = "0";
+  notes.style.pointerEvents = "none";
+
+  lower.appendChild(rail);
+  lower.appendChild(ribbons);
+  lower.appendChild(tips);
+  lower.appendChild(notes);
+  svg.appendChild(lower);
+
+  ANNOUNCE_EVENTS.forEach(function (ev, index) {
+    var bounds = cohortBounds(ev.year);
+    var mid = (bounds[0] + bounds[1]) / 2;
+    var xL0 = xYear(mid) - size / 2;
+    var xR0 = xL0 + size;
+    var xL1 = xYear(bounds[0]) - size / 2;
+    var xR1 = xYear(bounds[1]) + size / 2;
+    var announcedMs = parseIsoDay(ev.announced);
+    var missing = announcedMs == null;
+    var xTip = missing ? (xL1 + xR1) / 2 : xYear(announceDateYear(announcedMs));
+    var tipR = announceTipRadius(ev.n);
+    var wash = announceSeriesFill(ev.series);
+    var tipFill = announceSeriesTipFill(ev.series);
+
+    var ribbon = svgEl("path");
+    ribbon.setAttribute("class", "announce-link");
+    ribbon.setAttribute("data-announce", String(index));
+    ribbon.setAttribute("fill", wash);
+    ribbon.setAttribute("stroke", "none");
+    ribbon.setAttribute("aria-hidden", "true");
+    ribbons.appendChild(ribbon);
+
+    var prize = svgEl("rect");
+    prize.setAttribute("class", "announce-prize-mark");
+    prize.setAttribute("data-announce", String(index));
+    prize.setAttribute("x", xL0.toFixed(2));
+    prize.setAttribute("y", (y0 - 3.5).toFixed(2));
+    prize.setAttribute("width", Math.max(xR0 - xL0, 4).toFixed(2));
+    prize.setAttribute("height", "7");
+    prize.setAttribute("rx", "2");
+    prize.setAttribute("fill", tipFill);
+    prize.setAttribute("aria-hidden", "true");
+    ribbons.appendChild(prize);
+
+    var group = svgEl("g");
+    group.setAttribute("class", "announce-hit");
+    group.setAttribute("data-mark", "1");
+    group.setAttribute("data-kind", "announce");
+    group.setAttribute("data-announce", String(index));
+    group.setAttribute("tabindex", "0");
+    group.setAttribute("role", "img");
+    group.setAttribute("aria-label", announceAriaLabel(ev));
+
+    var hit = svgEl("rect");
+    hit.setAttribute("class", "announce-hit-area");
+    hit.setAttribute("fill", "transparent");
+    group.appendChild(hit);
+
+    var tip = svgEl("polygon");
+    tip.setAttribute("class", "announce-date-mark");
+    tip.setAttribute("aria-hidden", "true");
+    if (missing) {
+      tip.setAttribute("fill", "none");
+      tip.setAttribute("stroke", tipFill);
+      tip.setAttribute("stroke-width", "1.5");
+      tip.setAttribute("stroke-dasharray", "2 2");
+    } else {
+      tip.setAttribute("fill", tipFill);
+      tip.setAttribute("stroke", "#fff");
+      tip.setAttribute("stroke-width", "1");
+    }
+    group.appendChild(tip);
+    tips.appendChild(group);
+
+    YEAR_ASM.ribbons.push({
+      path: ribbon,
+      prize: prize,
+      tip: tip,
+      hit: hit,
+      xL0: xL0,
+      xR0: xR0,
+      xL1: xL1,
+      xR1: xR1,
+      xTip: xTip,
+      y0: y0,
+      y1: y1,
+      tipR: tipR
+    });
+    ANNOUNCE_MARKS.push({ group: group, ribbon: ribbon, tip: tip, prize: prize });
+  });
+
+  YEAR_ASM.lower = lower;
+  YEAR_ASM.notes = notes;
+  drawAnnounceNotes(notes, xYear, y0, y1);
+}
+
+function mountYearAnnounceVertical(svg, geom) {
+  if (!svg || !geom || !YEAR_ASM) return;
+  ANNOUNCE_EVENTS = announceEvents();
+  ANNOUNCE_MARKS = [];
+  YEAR_ASM.ribbons = [];
+  if (typeof syncAnnounceLegend === "function") syncAnnounceLegend();
+
+  var yYear = geom.yYear;
+  var size = geom.size;
+  var x0 = geom.xMouth;
+  var x1 = geom.xTipCol;
+
+  var lower = svgEl("g");
+  lower.setAttribute("class", "announce-marks");
+  lower.style.opacity = "0";
+  lower.style.pointerEvents = "none";
+  lower.setAttribute("aria-hidden", "true");
+
+  var rail = svgEl("g");
+  rail.setAttribute("class", "year-announce-rail");
+  var spine = svgEl("line");
+  spine.setAttribute("x1", x1);
+  spine.setAttribute("x2", x1);
+  spine.setAttribute("y1", yYear(geom.minYear));
+  spine.setAttribute("y2", yYear(geom.maxYear));
+  spine.setAttribute("class", "axis-line");
+  rail.appendChild(spine);
+  var tickStep = geom.tickStep || 5;
+  for (var tick = geom.minYear; tick <= geom.maxYear; tick += tickStep) {
+    var yTick = yYear(tick);
+    var tickLine = svgEl("line");
+    var pointingLeft = x1 < x0;
+    var tickDir = pointingLeft ? -5 : 5;
+    var labelX = geom.labelX != null ? geom.labelX : (pointingLeft ? x1 - 8 : x1 + 10);
+    tickLine.setAttribute("x1", x1);
+    tickLine.setAttribute("x2", x1 + tickDir);
+    tickLine.setAttribute("y1", yTick);
+    tickLine.setAttribute("y2", yTick);
+    tickLine.setAttribute("class", "axis-line");
+    rail.appendChild(tickLine);
+    var lab = svgEl("text");
+    lab.setAttribute("x", labelX);
+    lab.setAttribute("y", yTick);
+    lab.setAttribute("text-anchor", pointingLeft || geom.labelX != null ? "end" : "start");
+    lab.setAttribute("dominant-baseline", "middle");
+    lab.setAttribute("class", "axis");
+    lab.textContent = String(tick);
+    rail.appendChild(lab);
+  }
+
+  var ribbons = svgEl("g");
+  ribbons.setAttribute("class", "announce-ribbons");
+  var tips = svgEl("g");
+  tips.setAttribute("class", "announce-tips");
+  var notes = svgEl("g");
+  notes.setAttribute("class", "announce-notes");
+  notes.style.opacity = "0";
+  notes.style.pointerEvents = "none";
+
+  lower.appendChild(rail);
+  lower.appendChild(ribbons);
+  lower.appendChild(tips);
+  lower.appendChild(notes);
+  svg.appendChild(lower);
+
+  ANNOUNCE_EVENTS.forEach(function (ev, index) {
+    var bounds = cohortBounds(ev.year);
+    var mid = (bounds[0] + bounds[1]) / 2;
+    var yL0 = yYear(mid) - size / 2;
+    var yR0 = yL0 + size;
+    var yL1 = yYear(bounds[0]) - size / 2;
+    var yR1 = yYear(bounds[1]) + size / 2;
+    var announcedMs = parseIsoDay(ev.announced);
+    var missing = announcedMs == null;
+    var yTip = missing ? yYear(mid) : yYear(announceDateYear(announcedMs));
+    var tipR = announceTipRadius(ev.n);
+    var wash = announceSeriesFill(ev.series);
+    var tipFill = announceSeriesTipFill(ev.series);
+
+    var ribbon = svgEl("path");
+    ribbon.setAttribute("class", "announce-link");
+    ribbon.setAttribute("data-announce", String(index));
+    ribbon.setAttribute("fill", wash);
+    ribbon.setAttribute("stroke", "none");
+    ribbon.setAttribute("aria-hidden", "true");
+    ribbons.appendChild(ribbon);
+
+    var prize = svgEl("rect");
+    prize.setAttribute("class", "announce-prize-mark");
+    prize.setAttribute("data-announce", String(index));
+    prize.setAttribute("x", (x0 - 3.5).toFixed(2));
+    prize.setAttribute("y", yL0.toFixed(2));
+    prize.setAttribute("width", "7");
+    prize.setAttribute("height", Math.max(yR0 - yL0, 4).toFixed(2));
+    prize.setAttribute("rx", "2");
+    prize.setAttribute("fill", tipFill);
+    prize.setAttribute("aria-hidden", "true");
+    ribbons.appendChild(prize);
+
+    var group = svgEl("g");
+    group.setAttribute("class", "announce-hit");
+    group.setAttribute("data-mark", "1");
+    group.setAttribute("data-kind", "announce");
+    group.setAttribute("data-announce", String(index));
+    group.setAttribute("tabindex", "0");
+    group.setAttribute("role", "img");
+    group.setAttribute("aria-label", announceAriaLabel(ev));
+
+    var hit = svgEl("rect");
+    hit.setAttribute("class", "announce-hit-area");
+    hit.setAttribute("fill", "transparent");
+    group.appendChild(hit);
+
+    var tip = svgEl("polygon");
+    tip.setAttribute("class", "announce-date-mark");
+    tip.setAttribute("aria-hidden", "true");
+    if (missing) {
+      tip.setAttribute("fill", "none");
+      tip.setAttribute("stroke", tipFill);
+      tip.setAttribute("stroke-width", "1.5");
+      tip.setAttribute("stroke-dasharray", "2 2");
+    } else {
+      tip.setAttribute("fill", tipFill);
+      tip.setAttribute("stroke", "#fff");
+      tip.setAttribute("stroke-width", "1");
+    }
+    group.appendChild(tip);
+    tips.appendChild(group);
+
+    YEAR_ASM.ribbons.push({
+      vertical: true,
+      path: ribbon,
+      prize: prize,
+      tip: tip,
+      hit: hit,
+      yL0: yL0,
+      yR0: yR0,
+      yL1: yL1,
+      yR1: yR1,
+      x0: x0,
+      x1: x1,
+      yTip: yTip,
+      tipR: tipR
+    });
+    ANNOUNCE_MARKS.push({ group: group, ribbon: ribbon, tip: tip, prize: prize });
+  });
+
+  YEAR_ASM.lower = lower;
+  YEAR_ASM.notes = notes;
+  var noteX = x0 + (x1 - x0) * 0.46;
+  drawAnnounceNotes(notes, null, 0, 0, function (note) {
+    return { x: noteX, y: yYear(note.year) };
+  });
+}
+
 function renderAnnounceChart() {
+  if (typeof syncAnnounceLegend === "function") syncAnnounceLegend();
+  var source = document.getElementById("announce-source");
+  if (source) {
+    source.setAttribute("data-i18n", "srcAnnounce");
+    source.textContent = t("srcAnnounce");
+  }
+  var cap = document.getElementById("cap-announce");
+  if (cap) {
+    cap.setAttribute("data-i18n", "capAnnounce");
+    cap.textContent = t("capAnnounce");
+  }
+  if (document.querySelector("#year-chart .announce-marks")) return;
   var host = document.getElementById("announce-chart");
-  if (!host) return;
+  if (!host || host.namespaceURI === "http://www.w3.org/2000/svg") return;
   host.replaceChildren();
   ANNOUNCE_EVENTS = announceEvents();
   ANNOUNCE_MARKS = [];
@@ -422,11 +734,12 @@ function renderAnnounceChart() {
 }
 
 function centerAnnounceChartScroll() {
-  // Unlike the beeswarm, start at the left (1950) - title and timeline align.
-  var chart = document.getElementById("announce-chart");
+  // Wide chart starts at the left (1950). The narrow chart follows the step:
+  // columns on the right, announcement ribbons on the left.
+  var chart = document.getElementById("year-chart");
   if (!chart) return;
   requestAnimationFrame(function () {
-    chart.scrollLeft = 0;
+    if (!chart.querySelector("svg.is-vertical")) chart.scrollLeft = 0;
   });
 }
 
@@ -442,7 +755,7 @@ function fillAnnounceNoteTip(noteId) {
   panel.appendChild(body);
 }
 
-function drawAnnounceNotes(layer, xYear, yAward, yAnnounce) {
+function drawAnnounceNotes(layer, xYear, yAward, yAnnounce, at) {
   var yMid = (yAward + yAnnounce) / 2;
   // Centered short labels; full copy lives in the tip on click/hover.
   var notes = [
@@ -454,7 +767,9 @@ function drawAnnounceNotes(layer, xYear, yAward, yAnnounce) {
     { year: 1988.5, label: "announceNoteLabelPerestroika", detail: "announceNotePerestroika" }
   ];
   notes.forEach(function (note) {
-    var x = xYear(note.year);
+    var pos = at ? at(note) : null;
+    var x = pos ? pos.x : xYear(note.year);
+    var yNote = pos ? pos.y : yMid;
     var group = svgEl("g");
     group.setAttribute("class", "announce-note");
     group.setAttribute("data-mark", "1");
@@ -466,7 +781,11 @@ function drawAnnounceNotes(layer, xYear, yAward, yAnnounce) {
 
     var text = svgEl("text");
     text.setAttribute("x", x.toFixed(2));
-    text.setAttribute("y", yMid.toFixed(2));
+    text.setAttribute("y", yNote.toFixed(2));
+    if (at) {
+      text.style.fontSize = "11px";
+      group.setAttribute("transform", "rotate(90 " + x.toFixed(2) + " " + yNote.toFixed(2) + ")");
+    }
     text.setAttribute("text-anchor", "middle");
     text.setAttribute("dominant-baseline", "middle");
     text.setAttribute("class", "announce-note-label");

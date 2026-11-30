@@ -58,8 +58,16 @@ function setDisplay(next) {
   if (typeof renderMapSequence === "function" || viewNear(sectionEl("births"), 640)) {
     renderMap();
   }
-  if (typeof centerAgeChartScroll === "function") centerAgeChartScroll();
-  if (typeof centerAliveChartScroll === "function") centerAliveChartScroll();
+  // Wait a frame so the shell width has reflowed before the swarm measures itself.
+  if (typeof renderAges === "function") {
+    requestAnimationFrame(function () {
+      renderAges();
+      if (typeof agesLayoutKey === "function") ageLayoutKey = agesLayoutKey();
+      if (typeof layoutAgesSticky === "function") layoutAgesSticky();
+      if (typeof syncAges === "function") syncAges();
+      if (typeof centerAgeChartScroll === "function") centerAgeChartScroll();
+    });
+  }
   if (typeof centerAnnounceChartScroll === "function") centerAnnounceChartScroll();
   layoutPress();
   syncPress();
@@ -96,9 +104,6 @@ function setLang(next) {
   refreshNear("worlds", 480, renderWorldParkIfReady);
   if (typeof renderAnnounceChart === "function") renderAnnounceChart();
   renderAges();
-  if (typeof renderAliveChart === "function") renderAliveChart();
-  if (typeof renderPosthumousChart === "function") renderPosthumousChart();
-  if (typeof renderCenturyChart === "function") renderCenturyChart();
   if (typeof renderMapSequence === "function" || viewNear(sectionEl("births"), 640)) {
     renderMap();
   }
@@ -112,6 +117,7 @@ var scrollHeroEl = null;
 var scrollPrizeEl = null;
 var scrollYearsEl = null;
 var scrollOccEl = null;
+var scrollAgesEl = null;
 var scrollFadeSkip = 0;
 function runScrollSync() {
   scrollSyncQueued = false;
@@ -119,10 +125,12 @@ function runScrollSync() {
   if (!scrollPrizeEl) scrollPrizeEl = document.getElementById("prize");
   if (!scrollYearsEl) scrollYearsEl = document.getElementById("years");
   if (!scrollOccEl) scrollOccEl = document.getElementById("occupation");
+  if (!scrollAgesEl) scrollAgesEl = document.getElementById("ages");
   syncToc();
   if (viewNear(scrollPrizeEl, 240)) syncPress();
   if (viewNear(scrollOccEl, 240) && typeof syncOccupations === "function") syncOccupations();
   if (viewNear(scrollYearsEl, 240) && typeof syncYears === "function") syncYears();
+  if (viewNear(scrollAgesEl, 280) && typeof syncAges === "function") syncAges();
   if (
     (typeof heroMorphing !== "undefined" && heroMorphing) ||
     (typeof heroVisualT === "number" && heroVisualT > 0.01) ||
@@ -145,6 +153,7 @@ window.addEventListener("scroll", function () {
 var yearNarrowWas = null;
 var mapNarrowWas = null;
 var occNarrowWas = null;
+var ageLayoutKey = "";
 var resizeSyncQueued = false;
 var layoutWidthCached = 0;
 window.addEventListener("resize", function () {
@@ -157,13 +166,18 @@ window.addEventListener("resize", function () {
     // then rewrites sticky section heights and the page jumps a few lines
     // opposite the scroll. Ignore pure height resizes.
     if (width === layoutWidthCached) {
+      var ageKeyH = typeof agesLayoutKey === "function" ? agesLayoutKey() : "";
+      if (ageKeyH && ageKeyH !== ageLayoutKey) {
+        ageLayoutKey = ageKeyH;
+        if (typeof renderAges === "function") renderAges();
+      }
       syncDisplayControls();
       return;
     }
     layoutWidthCached = width;
     if (typeof refreshSectionFadeHeight === "function") refreshSectionFadeHeight();
     var narrow = typeof yearChartNarrow === "function" && yearChartNarrow();
-    if (narrow !== yearNarrowWas) {
+    if (narrow !== yearNarrowWas || (narrow && typeof yearsVerticalStale === "function" && yearsVerticalStale())) {
       yearNarrowWas = narrow;
       renderYears();
       refreshNear("worlds", 480, renderWorldParkIfReady);
@@ -181,8 +195,14 @@ window.addEventListener("resize", function () {
       renderOccupations();
       refreshNear("worlds", 480, renderWorldParkIfReady);
     }
+    var ageKey = typeof agesLayoutKey === "function" ? agesLayoutKey() : "";
+    if (ageKey && ageKey !== ageLayoutKey) {
+      ageLayoutKey = ageKey;
+      if (typeof renderAges === "function") renderAges();
+    }
+    if (typeof layoutAgesSticky === "function") layoutAgesSticky();
+    if (typeof syncAges === "function") syncAges();
     if (typeof centerAgeChartScroll === "function") centerAgeChartScroll();
-    if (typeof centerAliveChartScroll === "function") centerAliveChartScroll();
     if (typeof centerAnnounceChartScroll === "function") centerAnnounceChartScroll();
     layoutPress();
     syncPress();
@@ -201,6 +221,60 @@ window.addEventListener("resize", function () {
     syncDisplayControls();
   });
 });
+
+(function () {
+  var nav = document.getElementById("display-font");
+  if (!nav) return;
+  var key = "laureates-dev-display-font";
+  function currentFont() {
+    var font = document.documentElement.getAttribute("data-display-font");
+    return font === "pravda" ? "pravda" : "belozerov";
+  }
+  function syncDisplayFont() {
+    var font = currentFont();
+    nav.querySelectorAll("[data-header-font]").forEach(function (button) {
+      if (button.getAttribute("data-header-font") === font) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  function relayoutAfterFont() {
+    if (typeof layoutHero === "function") layoutHero(true);
+    if (typeof syncHero === "function") syncHero();
+    if (typeof layoutPress === "function") layoutPress();
+    if (typeof syncPress === "function") syncPress();
+    if (typeof layoutOccSticky === "function") layoutOccSticky();
+    if (typeof syncOccupations === "function") syncOccupations();
+    if (typeof layoutYears === "function") layoutYears();
+    if (typeof syncYears === "function") syncYears();
+    if (typeof layoutAgesSticky === "function") layoutAgesSticky();
+    if (typeof syncAges === "function") syncAges();
+    if (typeof layoutDestalin === "function") layoutDestalin();
+    if (typeof syncDestalin === "function") syncDestalin();
+    if (typeof layoutRename1989 === "function") layoutRename1989();
+    if (typeof syncRename1989 === "function") syncRename1989();
+  }
+  nav.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-header-font]");
+    if (!button || button.getAttribute("aria-current") === "true") return;
+    var font = button.getAttribute("data-header-font") === "pravda" ? "pravda" : "belozerov";
+    document.documentElement.setAttribute("data-display-font", font);
+    try { sessionStorage.setItem(key, font); } catch (err) {}
+    try {
+      var url = new URL(window.location.href);
+      if (font === "belozerov") url.searchParams.delete("font");
+      else url.searchParams.set("font", font);
+      history.replaceState(null, "", url);
+    } catch (err) {}
+    syncDisplayFont();
+    var family = font === "pravda" ? "Pravda Newspaper" : "Belozerov SP";
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("44px \"" + family + "\"").then(relayoutAfterFont).catch(relayoutAfterFont);
+    } else {
+      relayoutAfterFont();
+    }
+  });
+  syncDisplayFont();
+})();
 
 (function () {
   var button = document.getElementById("dev-plain-toggle");
@@ -304,6 +378,7 @@ window.addEventListener("pagehide", function () {
 
 setLang(initialLang());
 layoutWidthCached = window.innerWidth;
+if (typeof agesLayoutKey === "function") ageLayoutKey = agesLayoutKey();
 if (typeof refreshSectionFadeHeight === "function") refreshSectionFadeHeight();
 yearNarrowWas = typeof yearChartNarrow === "function" && yearChartNarrow();
 mapNarrowWas = typeof mapChartNarrow === "function" && mapChartNarrow();

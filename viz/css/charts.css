@@ -44,32 +44,16 @@ svg.wide {
   font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
-/* Map + years reflow in JS when narrow. Ages + announce keep a wide SVG and scroll. */
+/* Map + years reflow in JS when narrow. Announce keeps a wide SVG and scrolls. */
 @container page (max-width: 640px) {
   #year-chart {
     overflow-x: visible;
-  }
-
-  #age-chart svg.wide,
-  #alive-chart svg.wide,
-  #posthumous-chart svg.wide,
-  #century-chart svg.wide {
-    width: 920px;
-    max-width: none;
   }
 
   #announce-chart svg.wide {
     width: 996px;
     max-width: none;
   }
-}
-
-html[data-display="phone"] #age-chart svg.wide,
-html[data-display="phone"] #alive-chart svg.wide,
-html[data-display="phone"] #posthumous-chart svg.wide,
-html[data-display="phone"] #century-chart svg.wide {
-  width: 920px;
-  max-width: none;
 }
 
 html[data-display="phone"] #announce-chart svg.wide {

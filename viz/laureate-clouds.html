@@ -51,6 +51,16 @@
       } catch (err) {
         document.documentElement.setAttribute("data-dev-hide-tech", "");
       }
+      var displayFont = "belozerov";
+      try {
+        var fontQuery = new URLSearchParams(location.search).get("font");
+        if (fontQuery === "pravda" || fontQuery === "belozerov") displayFont = fontQuery;
+        else {
+          var fontSaved = sessionStorage.getItem("laureates-dev-display-font");
+          if (fontSaved === "pravda" || fontSaved === "belozerov") displayFont = fontSaved;
+        }
+      } catch (err) {}
+      document.documentElement.setAttribute("data-display-font", displayFont);
     })();
   </script>
   <title>From the Stalin Prize to the Lenin Prize: the Soviet international prize for strengthening peace among the peoples</title>
@@ -85,6 +95,7 @@
         <li><a href="#opening" data-i18n="tocOpening">Forty years of one prize</a></li>
         <li><a href="#all" data-i18n="hAll">Who received the prize</a></li>
         <li><a href="#prize" data-i18n="tocPrize">How the prize was founded</a></li>
+        <li><a href="#decree-1949" data-i18n="tocFounding">The founding decree</a></li>
         <li><a href="#occupation" data-i18n="hOcc">Who they were</a></li>
         <li><a href="#years" data-i18n="hYear">When it was awarded</a></li>
         <li><a href="#decree-1956" data-i18n="tocRename">From Stalin to Lenin</a></li>
@@ -134,9 +145,26 @@
             <header class="figcap">
               <h2><span class="fig-no" data-i18n="n1">Fig. 1.</span> <span data-i18n="capAll">Who received the prize</span></h2>
             </header>
+            <div class="hero-scrub" id="hero-scrub">
+              <div class="hero-scrub-bar" aria-hidden="true">
+                <div class="hero-scrub-fill"></div>
+                <div class="hero-scrub-marks" id="hero-scrub-marks"></div>
+              </div>
+              <input
+                class="hero-scrub-input"
+                id="hero-scrub-input"
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+                step="1"
+                data-i18n-aria="heroScrubAria"
+                aria-label="Fig. 1 scroll. The tick marks the shift from portraits to the dove."
+              >
+            </div>
             <div class="stage" id="hero"></div>
           </div>
-          <p class="intro" data-i18n="intro" data-i18n-html>Peace prizes are awarded by many kinds of institutions<sup class="fn"><button type="button" class="fn-ref" id="fnref-1" data-fn="1">1</button></sup>. Governments give them, and so do religious organizations, universities, and private foundations. Some are known around the world, and some are known mainly to the people who receive them. Some last only a few years and then disappear. Others are still awarded decades after they were founded. Each prize works from its own definition of peace and of peacebuilding, and each awarding committee judges by its own standards and its own biases<sup class="fn"><button type="button" class="fn-ref" id="fnref-2" data-fn="2">2</button></sup>. The story below is about one of the longest, most mass-scale, and most important peace prizes of the twentieth century.</p>
+          <p class="intro" data-i18n="intro" data-i18n-html>Peace prizes are awarded by <button type="button" class="fn-ref" id="fnref-1" data-fn="1">many kinds of institutions</button>. Governments give them, and so do religious organizations, universities, and private foundations. Some are known around the world, and some are known mainly to the people who receive them. Some last only a few years and then disappear. Others are still awarded decades after they were founded. Each prize works from its own definition of peace and of peacebuilding, and each awarding committee judges by its own standards and <button type="button" class="fn-ref" id="fnref-2" data-fn="2">its own biases</button>. The story below is about one of the longest, most mass-scale, and most important peace prizes of the twentieth century.</p>
         </div>
       </div>
     </section>
@@ -145,6 +173,23 @@
         <header class="figcap">
           <h2><span class="fig-no" data-i18n="n2">Fig. 2.</span> <span data-i18n="capPress">The (post)war world the prize was founded in</span></h2>
         </header>
+        <div class="press-scrub" id="press-scrub">
+          <div class="press-scrub-bar" aria-hidden="true">
+            <div class="press-scrub-fill"></div>
+            <div class="press-scrub-marks" id="press-scrub-marks"></div>
+          </div>
+          <input
+            class="press-scrub-input"
+            id="press-scrub-input"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            step="1"
+            data-i18n-aria="pressScrubAria"
+            aria-label="Fig. 2 scroll. Ticks mark each instability headline."
+          >
+        </div>
         <div class="press-band">
           <div class="press-frame" id="press-frame">
             <div class="press-rain" id="press-rain" aria-hidden="true"></div>
@@ -160,12 +205,20 @@
         </div>
       </div>
     </section>
-    <figure class="doc" id="decree-1949">
-      <blockquote class="ukaz is-open">
+    <section id="decree-1949">
+    <figure class="doc" id="founding-fig">
+      <header class="figcap">
+        <h2><span class="fig-no" data-i18n="n2a">Chronicle 1.</span> <span data-i18n="capFounding">The decree that established the prize</span></h2>
+      </header>
+      <div class="destalin founding" id="founding">
+        <div class="destalin-stage">
+          <article class="destalin-panel is-current">
+            <div class="destalin-page destalin-page-ukaz">
+      <blockquote class="ukaz is-open is-column">
         <div class="ukaz-text">
         <button type="button" class="ukaz-original" id="ukaz-original" aria-expanded="true" aria-controls="ukaz-scan"><svg class="ukaz-lines" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.15 3.7h11.7M2.15 8h11.7M2.15 12.3h7.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><svg class="ukaz-glass" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.35" y="2.15" width="9.1" height="6.35" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M9.15 7.7L13.15 12.55" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="ukaz-original-label">See the transcription</span></button>
-        <button type="button" class="ukaz-zoom" id="ukaz-zoom"><span class="ukaz-zoom-label">Whole page</span></button>
-        <div class="ukaz-loupe is-page" id="ukaz-loupe">
+        <button type="button" class="ukaz-zoom" id="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
+        <div class="ukaz-loupe is-page is-column" id="ukaz-loupe">
           <div class="ukaz-view">
             <div class="ukaz-sheet">
               <img class="ukaz-scan" id="ukaz-scan" src="../figures/pravda-1949-355.jpg" width="3680" height="5317" alt="Pravda, 21 December 1949, page 2, with the decree marked in the upper left column." data-i18n-alt="decreeScanAlt">
@@ -205,8 +258,13 @@
         </div>
         </div>
       </blockquote>
-      <figcaption data-i18n="decreeSource" data-i18n-html>The second page of <em>Pravda</em>, the official newspaper of the Soviet Communist Party - an issue devoted to the 70th anniversary of J. Stalin, with the printed decree establishing the Soviet peace prize.<sup class="fn"><button type="button" class="fn-ref" id="fnref-3" data-fn="3">3</button></sup></figcaption>
+            </div>
+          </article>
+        </div>
+      </div>
+      <figcaption data-i18n="decreeSource" data-i18n-html>The second page of <em>Pravda</em>, the official newspaper of the Soviet Communist Party - an issue devoted to the 70th anniversary of J. Stalin, with <button type="button" class="fn-ref" id="fnref-3" data-fn="3">the printed decree establishing the Soviet peace prize</button>.</figcaption>
     </figure>
+    </section>
     <div class="hook" data-draft data-i18n="hook" data-i18n-html>
       <p><strong>[черновик] Копипаста из немецкой википедии</strong> The International Lenin Prize for Strengthening Peace Among Peoples (until 1955: International Stalin Prize for Strengthening Peace Among Peoples) was established on December 20, 1949, by the Presidium of the Supreme Soviet of the USSR on the occasion of Joseph Stalin's seventieth birthday. It was awarded annually in Moscow to up to ten people.</p>
       <p>The award was considered the Soviet Union's answer to the Nobel Peace Prize and was bestowed by an international prize committee. Usually, several people were honored at a time. The chairman of the prize committee was the physicist Dmitri Skobelzyn from 1950 to 1973, followed by the oncologist Nikolai Blokhin until 1987, and finally, after the prize was restructured in 1989, the welding engineer Borys Paton.</p>
@@ -251,8 +309,8 @@
           <div class="occ-stage" id="occ-stage">
             <div class="occ-comments" id="occ-comments" aria-live="polite">
               <p class="occ-slip" data-step="1" data-i18n="occStackRain">The decrees were rather compact. “Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.”</p>
-              <p class="occ-slip" data-step="2" data-i18n="occStackClouds" data-i18n-html>Let’s try to classify them and show them in groups.<sup class="fn"><button type="button" class="fn-ref" id="fnref-4" data-fn="4">4</button></sup></p>
-              <p class="occ-slip" data-step="3" data-i18n="occStackChord" data-i18n-html>Still, for 41% of laureates one class is not enough.<sup class="fn"><button type="button" class="fn-ref" id="fnref-5" data-fn="5">5</button></sup></p>
+              <p class="occ-slip" data-step="2" data-i18n="occStackClouds" data-i18n-html>Let’s try to classify them and show them <button type="button" class="fn-ref" id="fnref-4" data-fn="4">in groups</button>.</p>
+              <p class="occ-slip" data-step="3" data-i18n="occStackChord" data-i18n-html>Still, for 41% of laureates <button type="button" class="fn-ref" id="fnref-5" data-fn="5">one class is not enough</button>.</p>
               <p class="occ-slip" data-step="4" data-i18n="occStackTriple">Two laureates have three classes at once. That is hard to show visually, but they are scientists, state, public, and cultural figures.</p>
               <p class="occ-slip" data-step="5" data-i18n="occStackCivic">At the same time, 61 of those 66 multi-class people are also “civic leaders” - the label added most often. Bureaucratic decree language probably cannot hold a life story.</p>
             </div>
@@ -294,28 +352,48 @@
       </div>
       <div class="years-scrolly" id="years-scrolly">
         <div class="years-pin" id="years-pin">
-          <p class="tally" id="year-tally"></p>
-          <p class="lead" id="year-lead"></p>
-          <header class="figcap">
-            <h2><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span id="cap-year" data-i18n="capYear">In which years were they awarded?</span></h2>
+          <a id="fnref-6" class="years-fn-anchor"></a>
+          <header class="figcap years-stack" id="year-captions">
+            <h2 class="is-on" data-year-step="prize"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span id="cap-year" data-i18n="capYear">In which years were they awarded?</span></h2>
+            <h2 data-year-step="span"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span data-i18n="capYearSpan">One year, or a span of years?</span></h2>
+            <h2 data-year-step="announce"><span class="fig-no" data-i18n="n4a">Fig. 4a.</span> <button type="button" class="fn-ref" id="fnref-7" data-fn="7"><span id="cap-announce" data-i18n="capAnnounce">When was each prize announced?</span></button></h2>
           </header>
-          <div class="legend" id="year-legend"></div>
-          <div class="chart" id="year-chart"></div>
-          <p class="source chart-tech" id="year-source" data-i18n="srcYearSpan">Multi-year cohorts stretch across the years named in the decree; the hatch marks those spans. Single-year prizes stay one square. Women stay at the foot of the stack. Source: laureates.csv.</p>
+          <div class="years-scrub" id="years-scrub">
+            <div class="years-scrub-bar" aria-hidden="true">
+              <div class="years-scrub-fill"></div>
+              <div class="years-scrub-marks" id="years-scrub-marks"></div>
+            </div>
+            <input
+              class="years-scrub-input"
+              id="years-scrub-input"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              data-i18n-aria="yearScrubAria"
+              aria-label="Fig. 4 scroll. Ticks mark each change."
+            >
+          </div>
+          <div class="years-stage">
+            <div class="chart" id="year-chart"></div>
+            <div class="years-overlay" id="year-comments">
+              <p class="years-slip" data-step="2" aria-hidden="true" data-i18n="yearSlipSpan"></p>
+              <p class="years-slip" data-step="3" aria-hidden="true" data-i18n="yearSlipAnnounce"></p>
+            </div>
+          </div>
+          <div class="years-stack" id="year-sources">
+            <p class="source chart-tech is-on" data-year-step="prize" id="year-source" data-i18n="srcYear">Each column is one prize cohort, placed at the middle of the year or span in the decree. Women are drawn at the foot of the column. The Stalin Prize runs through 1955; from 1956 the prize is the Lenin Prize, and 1990 is the single Lenin Peace Prize. Source: laureates.csv.</p>
+            <p class="source chart-tech" data-year-step="span" data-i18n="srcYearSpan">Multi-year cohorts stretch across the years named in the decree; the hatch marks those spans. Single-year prizes stay one square. Women stay at the foot of the stack. Source: laureates.csv.</p>
+            <p class="source chart-tech" data-year-step="announce" id="announce-source" data-i18n="srcAnnounce">Squares above are laureates on the years named in the decree. Ribbons fall from those years to the announcement day; diamond size is the number of people in that announcement. Short notes open explanations: the annual rhythm, the pause after Stalin’s death, two- and three-year cohorts, and the long gap into the last prize. Source: laureates.csv.</p>
+          </div>
         </div>
         <div class="years-steps" id="years-steps" aria-hidden="true">
-          <div class="years-step" data-step="mid"></div>
+          <div class="years-step" data-step="columns"></div>
           <div class="years-step" data-step="span"></div>
+          <div class="years-step" data-step="announce"></div>
         </div>
       </div>
-      <figure id="announce">
-        <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n4a">Fig. 4a.</span> <span id="cap-announce" data-i18n="capAnnounce">When was each prize announced?</span><sup class="fn"><button type="button" class="fn-ref" id="fnref-7" data-fn="7">7</button></sup></h2>
-        </header>
-        <div class="legend" id="announce-legend"></div>
-        <div class="chart" id="announce-chart"></div>
-        <p class="source chart-tech" id="announce-source" data-i18n="srcAnnounce">Top rail: year or span named in the decree. Bottom rail: announcement day. A ribbon joins the two; diamond size is the number of people in that announcement. Source: laureates.csv.</p>
-      </figure>
     </section>
 
     <section id="decree-1956">
@@ -325,7 +403,7 @@
       </div>
       <figure class="doc" id="destalin-fig">
         <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n5">Fig. 5.</span> <span data-i18n="capDestalin">From the Stalin Prize to the Lenin Prize in Pravda</span></h2>
+          <h2><span class="fig-no" data-i18n="n5">Chronicle 2.</span> <span data-i18n="capDestalin">From the Stalin Prize to the Lenin Prize in Pravda</span></h2>
         </header>
         <div class="destalin" id="destalin" data-i18n-aria="destalinLabel" aria-label="De-Stalinization in Pravda, 1953-1956">
           <div class="destalin-stage" id="destalin-stage">
@@ -460,7 +538,7 @@
                     </div>
                   </blockquote>
                 </div>
-                <p class="source" data-i18n="renameSource" data-i18n-html>The picture is a page of <em>Pravda</em> with the printed decree renaming the prize.<sup class="fn"><button type="button" class="fn-ref" id="fnref-8" data-fn="8">8</button></sup> <a href="https://archive.org/details/1956252_3945" title="Pravda, 8 September 1956, no. 252 (13915), page 1">Scan of the issue</a>.</p>
+                <p class="source" data-i18n="renameSource" data-i18n-html>The picture is a page of <em>Pravda</em> with the printed decree <button type="button" class="fn-ref" id="fnref-8" data-fn="8">renaming the prize</button>. <a href="https://archive.org/details/1956252_3945" title="Pravda, 8 September 1956, no. 252 (13915), page 1">Scan of the issue</a>.</p>
               </article>
             </div>
             <div class="destalin-nav" id="destalin-nav">
@@ -480,53 +558,69 @@
         <p><strong>[нейрослоп] средний ~60; мало молодых; премия = уже состоявшиеся биографии.</strong> The decree speaks of outstanding service. On the age chart that service belongs to a long public life. The mean sits near sixty, and the dashed line stands about there. Only eight people were under forty. Eighteen were seventy-five or older. The mass of the list lies between those edges: 73 people from 40 to 59, and 62 from 60 to 74.</p>
         <p>The women are a little younger than the men on average, about 57 against about 61. The gap is small. In this too the prize reads as a list of public lives already made. The youngest and the oldest are named in the line under this paragraph. The empty left end of the scale matters more than the extreme.</p>
       </div>
-      <p class="lead" id="age-lead"></p>
-      <figure class="viz">
-        <figcaption class="figcap">
-          <h2><span class="fig-no" data-i18n="n6">Fig. 6.</span> <span data-i18n="capAge">How old were they when they received it?</span></h2>
-        </figcaption>
-      <div class="legend">
-        <span><i class="swatch dot female"></i> <span data-i18n="female">Female</span></span>
-        <span><i class="swatch dot male"></i> <span data-i18n="male">Male</span></span>
+      <div class="ages-scrolly is-sticky" id="ages-scrolly" data-step="age">
+        <div class="ages-pin viz" id="ages-pin">
+          <header class="figcap ages-stack">
+            <h2 class="is-on" data-age-step="age"><span class="fig-no" data-i18n="n6">Fig. 6.</span> <span data-i18n="capAge">How old were they when they received it?</span></h2>
+            <h2 data-age-step="band"><span class="fig-no" data-i18n="n6a">Fig. 6a.</span> <span data-i18n="capBand">Two in three</span></h2>
+            <h2 data-age-step="young"><span class="fig-no" data-i18n="n6b">Fig. 6b.</span> <span data-i18n="capYoung">35 or under</span></h2>
+            <h2 data-age-step="old"><span class="fig-no" data-i18n="n6c">Fig. 6c.</span> <span data-i18n="capOld">85 or older</span></h2>
+            <h2 data-age-step="posthumous"><span class="fig-no" data-i18n="n6d">Fig. 6d.</span> <span data-i18n="capPosthumous">Who was awarded posthumously?</span></h2>
+            <h2 data-age-step="century"><span class="fig-no" data-i18n="n6e">Fig. 6e.</span> <span data-i18n="capCentury">Who was born in the 19th century?</span></h2>
+            <h2 data-age-step="died21"><span class="fig-no" data-i18n="n6f">Fig. 6f.</span> <span data-i18n="capDied21">Who died in the 21st century?</span></h2>
+            <h2 data-age-step="alive"><span class="fig-no" data-i18n="n6g">Fig. 6g.</span> <span data-i18n="capAlive">And how many of them are alive today?</span></h2>
+          </header>
+          <div class="ages-scrub" id="ages-scrub">
+            <div class="ages-scrub-bar" aria-hidden="true">
+              <div class="ages-scrub-fill"></div>
+              <div class="ages-scrub-marks" id="ages-scrub-marks"></div>
+            </div>
+            <input
+              class="ages-scrub-input"
+              id="ages-scrub-input"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              data-i18n-aria="agesScrubAria"
+              aria-label="Fig. 6 scroll. Ticks mark each focus change."
+            >
+          </div>
+          <div class="ages-stage">
+            <div class="chart" id="age-chart"></div>
+            <div class="ages-overlay" id="age-comments">
+              <p class="ages-slip" id="band-lead" data-step="2"></p>
+              <p class="ages-slip" id="young-lead" data-step="3"></p>
+              <p class="ages-slip" id="old-lead" data-step="4"></p>
+              <p class="ages-slip" id="posthumous-lead" data-step="5"></p>
+              <p class="ages-slip" id="century-lead" data-step="6"></p>
+              <p class="ages-slip" id="died21-lead" data-step="7"></p>
+              <p class="ages-slip" id="alive-lead" data-step="8"></p>
+            </div>
+          </div>
+          <div class="ages-stack" id="age-sources">
+            <p class="source chart-tech is-on" data-age-step="age" data-i18n="srcAge">Each dot is one laureate, placed at the exact age on the announcement day, not rounded to a whole year. If the birth day is unknown, the dot stays on the whole year. Color is gender. Source: laureates.csv.</p>
+            <p class="source chart-tech" data-age-step="band" data-i18n="srcBand">Same age beeswarm as Fig. 6. The middle two-thirds stay in color with a ring; the tails fade. Dashed lines mark the mean and the edges of that band (about the 16.7th and 83.3rd percentiles). Color is gender. Source: laureates.csv.</p>
+            <p class="source chart-tech" data-age-step="young" data-i18n="srcYoung">Same age beeswarm as Fig. 6. Ages are rounded to whole years for the cutoff: 35 or under stay in color with a ring; the rest fade. Source: laureates.csv.</p>
+            <p class="source chart-tech" data-age-step="old" data-i18n="srcOld">Same age beeswarm as Fig. 6. Ages are rounded to whole years for the cutoff: 85 or older stay in color with a ring; the rest fade. Source: laureates.csv.</p>
+            <p class="source chart-tech" data-age-step="posthumous" data-i18n="srcPosthumous">Same age beeswarm as Fig. 6. A mark is posthumous when the decree says so, or when the recorded death year falls before the announcement year. Source: laureates.csv; decree wording in pravda_occupations.js.</p>
+            <p class="source chart-tech" data-age-step="century" data-i18n="srcCentury">Same age beeswarm as Fig. 6. Marks with birth year before 1900 stay in color; the rest fade. Source: laureates.csv (WINNER_BIRTH_year).</p>
+            <p class="source chart-tech" data-age-step="died21" data-i18n="srcDied21">Same age beeswarm as Fig. 6. Marks with death year 2000 or later stay in color; the rest fade. Source: laureates.csv (WINNER_DEATH_year).</p>
+            <p class="source chart-tech" data-age-step="alive" data-i18n="srcAlive">Same age beeswarm as Fig. 6. Marks without a recorded death date stay in color; the rest fade. Living status is WINNER_BIO_living from laureates.csv (no death date on Wikidata). Source: laureates.csv.</p>
+          </div>
+        </div>
+        <div class="ages-steps" id="ages-steps" aria-hidden="true">
+          <div class="ages-step" data-step="age"></div>
+          <div class="ages-step" data-step="band"></div>
+          <div class="ages-step" data-step="young"></div>
+          <div class="ages-step" data-step="old"></div>
+          <div class="ages-step" data-step="posthumous"></div>
+          <div class="ages-step" data-step="century"></div>
+          <div class="ages-step" data-step="died21"></div>
+          <div class="ages-step" data-step="alive"></div>
+        </div>
       </div>
-      <div class="chart" id="age-chart"></div>
-      </figure>
-      <figure id="alive">
-        <figcaption class="figcap">
-          <h2><span class="fig-no" data-i18n="n6a">Fig. 6a.</span> <span data-i18n="capAlive">And how many of them are alive today?</span></h2>
-        </figcaption>
-        <p class="lead" id="alive-lead"></p>
-        <div class="legend" id="alive-legend">
-          <span><i class="swatch dot alive"></i> <span data-i18n="aliveYes">Alive today</span></span>
-          <span><i class="swatch dot dead"></i> <span data-i18n="aliveNo">Deceased</span></span>
-        </div>
-        <div class="chart" id="alive-chart"></div>
-        <p class="source chart-tech" id="alive-source" data-i18n="srcAlive">Same age beeswarm as Fig. 6. Marks without a recorded death date stay in color; the rest fade. Living status is WINNER_BIO_living from laureates.csv (no death date on Wikidata). Source: laureates.csv.</p>
-      </figure>
-      <figure id="posthumous">
-        <figcaption class="figcap">
-          <h2><span class="fig-no" data-i18n="n6b">Fig. 6b.</span> <span data-i18n="capPosthumous">Who was awarded posthumously?</span></h2>
-        </figcaption>
-        <p class="lead" id="posthumous-lead"></p>
-        <div class="legend" id="posthumous-legend">
-          <span><i class="swatch dot posthumous"></i> <span data-i18n="posthumousYes">Posthumous</span></span>
-          <span><i class="swatch dot dead"></i> <span data-i18n="posthumousNo">Awarded in life</span></span>
-        </div>
-        <div class="chart" id="posthumous-chart"></div>
-        <p class="source chart-tech" id="posthumous-source" data-i18n="srcPosthumous">Same age beeswarm as Fig. 6. A mark is posthumous when the decree says so, or when the recorded death year falls before the announcement year. Source: laureates.csv; decree wording in pravda_occupations.js.</p>
-      </figure>
-      <figure id="century">
-        <figcaption class="figcap">
-          <h2><span class="fig-no" data-i18n="n6c">Fig. 6c.</span> <span data-i18n="capCentury">Who was born in the 19th century?</span></h2>
-        </figcaption>
-        <p class="lead" id="century-lead"></p>
-        <div class="legend" id="century-legend">
-          <span><i class="swatch dot century"></i> <span data-i18n="centuryYes">Born in the 19th century</span></span>
-          <span><i class="swatch dot dead"></i> <span data-i18n="centuryNo">Born in the 20th century</span></span>
-        </div>
-        <div class="chart" id="century-chart"></div>
-        <p class="source chart-tech" id="century-source" data-i18n="srcCentury">Same age beeswarm as Fig. 6. Marks with birth year before 1900 stay in color; the rest fade. Source: laureates.csv (WINNER_BIRTH_year).</p>
-      </figure>
     </section>
 
     <section id="decree-1989">
@@ -536,7 +630,7 @@
       </div>
       <figure class="doc" id="rename-1989-fig">
         <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n7">Fig. 7.</span> <span data-i18n="capRename1989">From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika</span></h2>
+          <h2><span class="fig-no" data-i18n="n7">Chronicle 3.</span> <span data-i18n="capRename1989">From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika</span></h2>
         </header>
         <div class="destalin rename-1989" id="rename-1989" data-i18n-aria="rename1989Label" aria-label="The 1989 rewriting of the prize">
           <div class="destalin-stage rename-1989-stage" id="rename-1989-stage">
@@ -577,7 +671,7 @@
                     </div>
                   </blockquote>
                 </div>
-                <p class="source" data-i18n="rename1989UkazSource" data-i18n-html>Resolution on the last change to the prize.<sup class="fn"><button type="button" class="fn-ref" id="fnref-9" data-fn="9">9</button></sup> <a href="http://pravo.levonevsky.org/baza/soviet/sssr1118.htm">Full text</a>.</p>
+                <p class="source" data-i18n="rename1989UkazSource" data-i18n-html>Resolution on the <button type="button" class="fn-ref" id="fnref-9" data-fn="9">last change to the prize</button>. <a href="http://pravo.levonevsky.org/baza/soviet/sssr1118.htm">Full text</a>.</p>
               </article>
               <article class="destalin-panel is-stop" id="rename-1989-statute" data-rename1989="statute">
                 <div class="destalin-page destalin-page-ukaz">
@@ -646,13 +740,13 @@
               <div class="map-seq-comments" id="map-seq-comments" aria-live="polite">
                 <div class="map-seq-rail map-seq-rail-ask" id="map-seq-rail-ask">
                   <p class="map-seq-slip" data-step="1" data-i18n="mapSeqCard1Title">Where were they born?</p>
-                  <p class="map-seq-slip" data-step="2" data-i18n="mapSeqCard2Title" data-i18n-html>In which "regions" of the world?<sup class="fn"><button type="button" class="fn-ref" id="fnref-10" data-fn="10">10</button></sup></p>
+                  <p class="map-seq-slip" data-step="2" data-i18n="mapSeqCard2Title" data-i18n-html>In which <button type="button" class="fn-ref" id="fnref-10" data-fn="10">"regions" of the world</button>?</p>
                   <p class="map-seq-slip" data-step="3" data-i18n="mapSeqCard3Title">And what did Pravda write?</p>
                 </div>
                 <div class="map-seq-rail map-seq-rail-note" id="map-seq-rail-note">
                   <p class="map-seq-slip" data-step="1" data-i18n="mapSeqCard1Body">Each open circle is a birthplace.</p>
                   <p class="map-seq-slip" data-step="2" data-i18n="mapSeqCard2Body">Country borders change; "region" borders hold steadier.</p>
-                  <p class="map-seq-slip" data-step="3" data-i18n="mapSeqCard3Body">The decree named a country. Sometimes it differed from the birth "region".</p>
+                  <p class="map-seq-slip" data-step="3" data-i18n="mapSeqCard3Body" data-i18n-html>The decree named a country. Sometimes it <span class="map-seq-differed">differed</span> from the country and the "region" of birth.</p>
                 </div>
               </div>
             </div>
@@ -721,16 +815,19 @@
           <li>Parked for later: <a href="https://cyberleninka.ru/article/n/holodnaya-voyna-s-modernizmom-mezhdunarodnaya-stalinskaya-premiya-v-kontekste-zapadno-sovetskih-literaturnyh-vzaimodeystviy-perioda/viewer">Holodnaya voyna s modernizmom… (CyberLeninka)</a> - it has several examples of data from the Russian archive.</li>
         </ul>
       </div>
-      <div class="draft-stamps">
-        <figure>
-          <img src="../figures/stamp-stalin-1953.jpg" width="800" height="1100" alt="USSR postage stamp showing the International Stalin Peace Prize medal." data-i18n-alt="draftStampStalinAlt" loading="lazy">
-          <figcaption data-i18n="draftStampStalinCap">Medal of the International Stalin Prize “For Strengthening Peace Among Peoples” (stamp, CPA 1717).</figcaption>
-        </figure>
-        <figure>
-          <img src="../figures/stamp-lenin-1976.jpg" width="800" height="1100" alt="USSR postage stamp showing the International Lenin Peace Prize medal." data-i18n-alt="draftStampLeninAlt" loading="lazy">
-          <figcaption data-i18n="draftStampLeninCap">Lenin Peace Prize medal on a 1976 USSR stamp (CPA 4606), with the slogan «Миру — мир!».</figcaption>
-        </figure>
-      </div>
+      <figure class="medal-ba">
+        <div class="medal-ba-stage">
+          <img class="medal-ba-img" src="../figures/stamp-lenin-1976.jpg" width="736" height="1024" alt="USSR postage stamp showing the International Lenin Peace Prize medal." data-i18n-alt="draftStampLeninAlt" style="--iw:736;--ir:218;--icx:338;--icy:434" loading="lazy">
+          <div class="medal-ba-fore">
+            <img class="medal-ba-img" src="../figures/stamp-stalin-1953.jpg" width="546" height="924" alt="USSR postage stamp showing the International Stalin Peace Prize medal." data-i18n-alt="draftStampStalinAlt" style="--iw:546;--ir:147;--icx:261;--icy:575" loading="lazy">
+          </div>
+          <div class="medal-ba-rule" aria-hidden="true"></div>
+          <span class="medal-ba-tag is-before" data-i18n="draftMedalBaBefore">Stalin, 1953</span>
+          <span class="medal-ba-tag is-after" data-i18n="draftMedalBaAfter">Lenin, 1976</span>
+          <input class="medal-ba-range" type="range" min="0" max="1000" value="500" data-i18n-aria="draftMedalBaAria" aria-label="Compare the Stalin medal and the Lenin medal. Drag to wipe between them.">
+        </div>
+        <figcaption data-i18n="draftMedalBaCap">Medals aligned: the Stalin Prize on a 1953 stamp (CPA 1717) and the Lenin Prize on a 1976 stamp (CPA 4606). Drag across the portrait. The 1956 decree is what changes the face on the medal.</figcaption>
+      </figure>
     </section>
 
     <section class="footnotes" id="footnotes" data-draft aria-labelledby="fn-list-title">
@@ -776,6 +873,10 @@
           <span data-i18n="fn10" data-i18n-html>The 19th and 20th centuries were a time of active, documented border change. States and polities appeared and vanished. Millions of people moved - by choice or against their will. So we first geocoded the laureates’ birthplaces on the basis of Wikidata to show the overall scatter, then aggregated them into “birthplace regions” that are easier to compare by eye. From the prize decrees we then took, for each laureate, the country as whose representative they were named (their affiliation) and likewise sorted those into “regions of activity” at the time of the prize. After that we compared these “regions” with each other.</span>
           <a class="footnotes-back" href="#fnref-10" data-i18n="fnBackLink">To the text</a>
         </li>
+        <li id="fn-11">
+          <span data-i18n="fn11" data-i18n-html>“2 in 3” is the middle two-thirds of the list by age on the announcement day: from the 16.7th percentile (one-sixth from the young end) to the 83.3rd (one-sixth from the old end). The dashed marks on the chart are those percentile ages; the middle dashed line is the mean.</span>
+          <a class="footnotes-back" href="#fnref-11" data-i18n="fnBackLink">To the text</a>
+        </li>
       </ol>
     </section>
     <footer class="methodology" id="method" data-draft>
@@ -787,7 +888,7 @@
         <li data-i18n="meth4">Stalin prizes for 1951-1955 were announced in December of that year. The 1950 prize was announced on 6 April 1951. Lenin prizes were usually announced around 1 May and named the previous year, or a span such as 1968-1969.</li>
         <li data-i18n="meth5">Stalin laureates who later exchanged the medal for a Lenin medal are one row, under the Stalin prize.</li>
         <li data-i18n="meth6">Occupation is the text before the first semicolon in the Wikidata list. Near-synonyms are not merged.</li>
-        <li data-i18n="meth7">Age is the first year of the prize minus the birth year, the age turned during that calendar year.</li>
+        <li data-i18n="meth7">Age is the exact fraction of a year between the birth date and the announcement date, not rounded to a whole year. If only the birth year is known, the mark stays on that whole year.</li>
         <li data-i18n="meth8">The map places each person at the recorded birth coordinates. Shared points are drawn as a small ring. People with no coordinates are left off.</li>
         <li data-i18n="meth9">Halldór Laxness, Martin Andersen Nexø, and names found only on incomplete lists are held for the ghost section. Laxness's 1952 Soviet prize was the World Peace Council literary prize. Nexø sat on the committee and is not in a decree.</li>
         <li data-i18n="meth10">Biography, occupation, and coordinates come from Wikidata. Arthur Moulton's birth place follows his English Wikipedia infobox. John Hanly Morgan has no Wikidata item; his dates and New Albany birthplace come from a Unitarian Universalist Ministers Association obituary. A few other birth places without Wikidata coordinates (Thakin Kodaw Hmaing, Ragnar Forbech, Udakendawala Siri Saranankara Thero, Peter Ayodele Curtis Joseph, Hikmat Abu Zayd, Gordon Schaffer) are filled from Wikipedia or local gazetteers. Schaffer's place is Clapham, South London, where Wikipedia says he grew up.</li>
@@ -800,6 +901,10 @@
       <button type="button" class="dev-plain-toggle" id="dev-plain-toggle" aria-pressed="false">dev: drop section colors</button>
       <button type="button" class="dev-plain-toggle" id="dev-tech-toggle" aria-pressed="false">dev: drop chart tech notes</button>
       <button type="button" class="dev-plain-toggle" id="dev-press-click-toggle" aria-pressed="false">dev: press titles clickable</button>
+      <nav class="dev-hero-mode" id="display-font" aria-label="Header font">
+        <button type="button" class="dev-plain-toggle" data-header-font="belozerov">header: Belozerov SP</button>
+        <button type="button" class="dev-plain-toggle" data-header-font="pravda">header: Pravda Newspaper</button>
+      </nav>
       <nav class="dev-hero-mode" id="hero-mode" aria-label="Hero mode">
         <button type="button" class="dev-plain-toggle" data-hero-mode="wall">hero: wall</button>
         <button type="button" class="dev-plain-toggle" data-hero-mode="hex">hero: hex</button>
@@ -854,10 +959,13 @@
   <script src="sections/ages/ages-alive.js"></script>
   <script src="sections/ages/ages-posthumous.js"></script>
   <script src="sections/ages/ages-century.js"></script>
+  <script src="sections/ages/ages-died21.js"></script>
+  <script src="sections/ages/ages-extremes.js"></script>
   <script src="sections/ghosts/ghosts.js"></script>
   <script src="sections/tip/tip.js"></script>
   <script src="sections/decree/decree.js"></script>
   <script src="sections/footnotes/footnotes.js"></script>
+  <script src="sections/drafts/drafts.js"></script>
   <script src="sections/method/method.js"></script>
   <script src="sections/press/press.js"></script>
   <script src="sections/toc/toc.js"></script>

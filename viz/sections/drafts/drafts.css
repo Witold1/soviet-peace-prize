@@ -23,36 +23,138 @@
   margin-bottom: 0;
 }
 
-.draft-stamps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
+/* Before/after of the two medal stamps. Both discs share one circle.
+   Crop, in medal radii: x −1.50…1.75, y −1.90…2.20.
+   Circle centers were measured on the source scans. */
+.medal-ba {
   margin: 1.35rem 0 0;
-  max-width: 36rem;
+  max-width: 26rem;
 }
 
-.draft-stamps figure {
-  margin: 0;
-  min-width: 0;
-}
-
-.draft-stamps img {
-  display: block;
+.medal-ba-stage {
+  --ba: 50%;
+  --mx: 46.15cqw;
+  --my: 46.34cqh;
+  --mr: 30.769cqw;
+  position: relative;
   width: 100%;
-  height: auto;
-  background: #f3f0ea;
+  aspect-ratio: 325 / 410;
+  overflow: hidden;
+  background: #e6e2da;
+  container-type: size;
+  touch-action: none;
+  user-select: none;
 }
 
-.draft-stamps figcaption {
+.medal-ba-img {
+  position: absolute;
+  width: calc(var(--iw) / var(--ir) * var(--mr));
+  height: auto;
+  max-width: none;
+  left: calc(var(--mx) - var(--icx) / var(--ir) * var(--mr));
+  top: calc(var(--my) - var(--icy) / var(--ir) * var(--mr));
+  pointer-events: none;
+}
+
+.medal-ba-fore {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 calc(100% - var(--ba)) 0 0);
+  pointer-events: none;
+}
+
+.medal-ba-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba);
+  width: 1px;
+  margin-left: -0.5px;
+  background: #111;
+  box-shadow: 1px 0 0 #fff, -1px 0 0 #fff;
+  pointer-events: none;
+}
+
+.medal-ba-rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.45rem;
+  height: 1.45rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid #111;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.2 3.6 2.6 8l3.6 4.4M9.8 3.6 13.4 8l-3.6 4.4' fill='none' stroke='%23111' stroke-width='1.2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / 0.85rem no-repeat,
+    #fff;
+}
+
+.medal-ba-tag {
+  position: absolute;
+  z-index: 1;
+  top: 0.4rem;
+  padding: 0.08rem 0.35rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.medal-ba-tag.is-before { left: 0.4rem; }
+.medal-ba-tag.is-after { right: 0.4rem; }
+
+.medal-ba-range {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.medal-ba-range:focus-visible {
+  outline: 1px solid #111;
+  outline-offset: 2px;
+}
+
+.medal-ba-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.medal-ba-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.medal-ba-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.medal-ba-range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.medal-ba figcaption {
   margin-top: 0.4rem;
   font-size: 0.78rem;
   line-height: 1.35;
   color: #555;
-}
-
-@container page (max-width: 520px) {
-  .draft-stamps {
-    grid-template-columns: 1fr;
-    max-width: 18rem;
-  }
 }

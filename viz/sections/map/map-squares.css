@@ -159,15 +159,8 @@ html[data-dev-plain] .map-seq-block.is-sticky .map-seq-pin {
 }
 
 .map-seq-step {
-  height: 58vh;
-  height: 58svh;
-  min-height: 240px;
-}
-
-html[data-display="phone"] .map-seq-step {
-  height: 42vh;
-  height: 42svh;
-  min-height: 180px;
+  height: var(--sticky-step);
+  min-height: var(--sticky-step-min);
 }
 
 html[data-display="phone"] .map-seq-block.is-sticky .map-seq-pin {
@@ -418,6 +411,17 @@ html[data-display="phone"] .map-seq-block.is-sticky .map-seq-pin {
   font-weight: 400;
 }
 
+.map-seq-differed {
+  background: #c43c3c;
+  color: #fff;
+  /* Padding paints the chip; the matching negative margin keeps the line breaks. */
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .map-seq-dot.is-moved {
   fill: #c43c3c;
   stroke: #8f1f1f;
@@ -426,25 +430,7 @@ html[data-display="phone"] .map-seq-block.is-sticky .map-seq-pin {
 
 /* No opacity transition here - scroll scrub drives opacity every frame. */
 
-/* Phone: stacks sit under the map so they don't cover the chart. */
-html[data-display="phone"] .map-seq-comments {
-  position: relative;
-  top: auto;
-  left: auto;
-  right: auto;
-  z-index: 1;
-  margin-top: 0.4rem;
-  gap: 0.32rem;
-}
-
-html[data-display="phone"] .map-seq-rail {
-  height: 2.6rem;
-}
-
-html[data-display="phone"] .map-seq-rail-note {
-  height: 2.5rem;
-}
-
+/* Phone type size. Motion is the vertical rise (.is-rise), not the side rail. */
 html[data-display="phone"] .map-seq-slip {
   max-width: 100%;
   width: auto;
@@ -480,24 +466,6 @@ html[data-display="phone"] .map-seq-block .figcap {
    data-display is not "phone" (manual display / resize). Keep in sync
    with the html[data-display="phone"] rules above. */
 @container page (max-width: 640px) {
-  .map-seq-comments {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    z-index: 1;
-    margin-top: 0.4rem;
-    gap: 0.32rem;
-  }
-
-  .map-seq-rail {
-    height: 2.6rem;
-  }
-
-  .map-seq-rail-note {
-    height: 2.5rem;
-  }
-
   .map-seq-slip {
     max-width: 100%;
     width: auto;
@@ -528,11 +496,53 @@ html[data-display="phone"] .map-seq-block .figcap {
     margin-bottom: 0.28rem;
   }
 
-  .map-seq-step {
-    height: 42vh;
-    height: 42svh;
-    min-height: 180px;
-  }
+}
+
+/* Narrow Fig. 8: drop the side rails and lift the pair through the chart,
+   same bottom → park → top path as the Fig. 6 slips. */
+html[data-display="phone"] .map-seq-comments.is-rise,
+.map-seq-comments.is-rise {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  gap: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-display="phone"] .map-seq-comments.is-rise .map-seq-rail,
+.map-seq-comments.is-rise .map-seq-rail,
+html[data-display="phone"] .map-seq-comments.is-rise .map-seq-rail-note,
+.map-seq-comments.is-rise .map-seq-rail-note {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+html[data-display="phone"] .map-seq-comments.is-rise .map-seq-slip,
+.map-seq-comments.is-rise .map-seq-slip {
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  max-width: min(20rem, 90%);
+  transform: translate(-50%, -50%);
+}
+
+/* Question stays on the left. Only the note is centered. */
+html[data-display="phone"] .map-seq-comments.is-rise .map-seq-rail-ask .map-seq-slip,
+.map-seq-comments.is-rise .map-seq-rail-ask .map-seq-slip {
+  left: 0;
+  right: auto;
+  transform: none;
 }
 
 .map-squares {

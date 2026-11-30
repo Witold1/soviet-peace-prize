@@ -15,21 +15,56 @@ section { margin: 0 0 40px; }
 
 section > .viz:first-child { margin-top: 0; }
 
-.figcap { margin: 0 0 8px; }
+.figcap {
+  margin: 0 0 8px;
+  min-width: 0;
+  max-width: 100%;
+}
 
 .figcap h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   font: inherit;
-  letter-spacing: 0;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.figcap h2 > .fig-no {
+  flex: none;
+}
+
+.figcap h2 > :not(.fig-no) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+figcaption {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 h2 {
   margin: 0 0 10px;
-  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-family: var(--font-display);
   font-size: 30px;
   font-weight: normal;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
 }
 
 .essay {
@@ -80,11 +115,13 @@ h2 {
 .swatch.male { background: var(--male); }
 
 @media (max-width: 640px) {
-  h2 { font-size: 26px; }
+  h2,
+  .figcap h2 { font-size: 26px; }
 }
 
 @container page (max-width: 640px) {
-  h2 { font-size: 26px; }
+  h2,
+  .figcap h2 { font-size: 26px; }
 }
 
 /* TEMP section bounds. Remove before production. */

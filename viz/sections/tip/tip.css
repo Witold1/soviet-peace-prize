@@ -93,6 +93,26 @@
   margin-top: 4px;
 }
 
+#tip.has-faces {
+  max-width: 292px;
+}
+
+#tip .faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 256px;
+  margin-top: 8px;
+}
+
+#tip .faces .face {
+  grid-column: auto;
+  grid-row: auto;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+}
+
 #tip .linkhint {
   display: inline-block;
   margin-top: 6px;

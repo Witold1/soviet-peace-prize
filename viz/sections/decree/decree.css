@@ -218,7 +218,8 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
 }
 
 #destalin-fig > .figcap,
-#rename-1989-fig > .figcap {
+#rename-1989-fig > .figcap,
+#founding-fig > .figcap {
   margin: 0 0 0.65rem;
 }
 
@@ -300,6 +301,11 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
 
 .destalin-page-ukaz .ukaz-loupe.is-page {
   width: 100%;
+}
+
+/* Chronicle 1 keeps a transcription, but the open page uses the same crop chrome. */
+#founding .ukaz.is-open.is-column .ukaz-text {
+  padding-top: 0;
 }
 
 .destalin-panel > .source {

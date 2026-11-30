@@ -16,6 +16,10 @@ var occFlipArmTimer = 0;
 var occStackRaf = 0;
 var occStackLive = Object.create(null);
 var occStageLockH = 0;
+var occStageCap = 0;
+var occStageCapVh = 0;
+var occChordFitKey = "";
+var occSizingStage = false;
 var occGatesCache = null;
 var occScrubbing = false;
 var occScrubLastUi = -1;
@@ -37,14 +41,14 @@ function occDisarmFlip(ms) {
 }
 
 function occStickyTop() {
-  return 16; // match CSS .occ-pin top - never live innerHeight
+  // Match CSS .occ-pin top - never live innerHeight (mobile chrome resizes it).
+  if (typeof occChartNarrow === "function" && occChartNarrow()) return 8;
+  return 16;
 }
 
 function occUseSticky() {
-  return !(
-    (typeof occCloudReduced === "function" && occCloudReduced()) ||
-    (typeof occChartNarrow === "function" && occChartNarrow())
-  );
+  // Narrow keeps the same pinned story. Reduced motion is the stacked fallback.
+  return !(typeof occCloudReduced === "function" && occCloudReduced());
 }
 
 function occEl(id) {
@@ -495,6 +499,34 @@ function clearOccCloudFit() {
   clouds.style.transformOrigin = "";
 }
 
+function fitOccChordToStage() {
+  var stage = occEl("occ-stage");
+  var wrap = document.querySelector("#occ-chord .occ-compound-union-wrap");
+  if (!wrap) return;
+  wrap.style.transform = "";
+  wrap.style.transformOrigin = "";
+  if (wrap.classList.contains("is-scroll")) return;
+  if (!stage || typeof occChartNarrow !== "function" || !occChartNarrow() || !occUseSticky()) return;
+  var svg = wrap.querySelector("svg");
+  if (!svg) return;
+  var h = svg.getBoundingClientRect().height;
+  var room = (stage.clientHeight || 0) * 0.98;
+  if (!(h > 8) || !(room > 8) || h <= room) return;
+  wrap.style.transformOrigin = "center center";
+  wrap.style.transform = "scale(" + (room / h).toFixed(4) + ")";
+}
+
+function occFitStageContents() {
+  var clouds = occEl("clouds");
+  var prev = clouds ? clouds.style.transform : "";
+  fitOccCloudsToStage();
+  fitOccChordToStage();
+  if (!clouds || clouds.style.transform === prev) return;
+  if (occCloudEntering || occCloudSeen) return;
+  if (!clouds.classList.contains("is-pending")) return;
+  if (typeof armOccCloudEntrance === "function") armOccCloudEntrance();
+}
+
 function fitOccCloudsToStage() {
   var stage = occEl("occ-stage");
   var clouds = occEl("clouds");
@@ -506,8 +538,13 @@ function fitOccCloudsToStage() {
   var naturalH = clouds.offsetHeight || 0;
   var naturalW = clouds.offsetWidth || 0;
   if (naturalH < 8 || naturalW < 8) return;
+  var widthRoom = stage.clientWidth || naturalW;
+  if (typeof occChartNarrow === "function" && occChartNarrow()) {
+    var shell = document.querySelector(".shell");
+    if (shell && shell.clientWidth > widthRoom) widthRoom = shell.clientWidth;
+  }
   var scale = Math.min(
-    (stage.clientWidth || naturalW) / naturalW,
+    widthRoom / naturalW,
     ((stage.clientHeight || occStageLockH || naturalH) * 0.98) / naturalH
   );
   if (!(scale > 0) || !isFinite(scale)) return;
@@ -532,6 +569,59 @@ function fitOccRainNarrow() {
   rain.style.height = h + "px";
 }
 
+function occOuterHeight(el) {
+  if (!el) return 0;
+  var cs = window.getComputedStyle(el);
+  if (cs.display === "none") return 0;
+  return (el.offsetHeight || 0) + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+}
+
+// Room left for the shared frame once the pinned caption, scrub, legend, and source are in.
+function occStageBudget() {
+  var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  var pin = occEl("occ-pin");
+  var stage = occEl("occ-stage");
+  var chrome = occStickyTop() + 4;
+  if (pin) {
+    var pcs = window.getComputedStyle(pin);
+    chrome += (parseFloat(pcs.paddingTop) || 0) + (parseFloat(pcs.paddingBottom) || 0);
+    Array.prototype.forEach.call(pin.children, function (child) {
+      if (stage && child === stage) return;
+      chrome += occOuterHeight(child);
+    });
+  }
+  if (chrome < 48) chrome = 148;
+  return Math.max(160, Math.floor(vh - chrome));
+}
+
+// Budget math misses a margin sometimes. If the pin still sticks out of the
+// viewport, shrink the frame and remember that cap until the window changes.
+function occClampPinToViewport() {
+  if (typeof occChartNarrow !== "function" || !occChartNarrow() || !occUseSticky()) return;
+  var pin = occEl("occ-pin");
+  var stage = occEl("occ-stage");
+  if (!pin || !stage) return;
+  var vh = window.innerHeight || 0;
+  if (vh < 200) return;
+  var rect = pin.getBoundingClientRect();
+  // Below the fold the pin is not stuck, so its bottom is not an overflow.
+  if (Math.abs(rect.top - occStickyTop()) > 2) return;
+  var overflow = rect.bottom - (vh - 2);
+  if (overflow <= 1) return;
+  var cur = parseFloat(stage.style.height) || stage.clientHeight || 0;
+  var next = Math.max(160, Math.round(cur - overflow));
+  if (next >= cur - 0.5) return;
+  occStageCap = next;
+  occStageCapVh = vh;
+  occStageLockH = next;
+  stage.style.height = next + "px";
+  stage.style.minHeight = next + "px";
+  occFitStageContents();
+  if (typeof occRainResize === "function" && occRainResize(true) && typeof occRainDrawFrame === "function") {
+    occRainDrawFrame();
+  }
+}
+
 function occSizeStage() {
   var stage = occEl("occ-stage");
   var rain = occEl("occ-rain-block");
@@ -540,7 +630,11 @@ function occSizeStage() {
   var pin = occEl("occ-pin");
   if (!stage || !fig3 || !chord || !occUseSticky()) {
     occStageLockH = 0;
+    occStageCap = 0;
+    occStageCapVh = 0;
+    occChordFitKey = "";
     clearOccCloudFit();
+    fitOccChordToStage();
     if (stage) {
       stage.style.minHeight = "";
       stage.style.height = "";
@@ -551,24 +645,50 @@ function occSizeStage() {
   clearOccCloudFit();
   var rainHost = occEl("occ-rain");
   if (rainHost) rainHost.style.height = "";
+  var narrow = typeof occChartNarrow === "function" && occChartNarrow();
+  var budget = narrow ? occStageBudget() : Infinity;
+  if (narrow && !occMorphing && typeof renderOccChord === "function") {
+    var w = stage.clientWidth || (pin && pin.clientWidth) || 0;
+    if (w > 8) {
+      var fitKey = budget + "x" + Math.round(w);
+      if (fitKey !== occChordFitKey) {
+        occChordFitKey = fitKey;
+        occSizingStage = true;
+        try { renderOccChord(); }
+        finally { occSizingStage = false; }
+      }
+    }
+  }
   var h = Math.max(
     occLayerNaturalHeight(rain),
     occLayerNaturalHeight(fig3),
     occLayerNaturalHeight(chord),
     1
   );
+  // Lock only stops the frame from shrinking mid-story. Narrow also caps it
+  // to the viewport so the whole pin stays on screen.
+  var vhNow = window.innerHeight || 0;
+  if (narrow && occStageCapVh && Math.abs(vhNow - occStageCapVh) > 60) {
+    occStageCap = 0;
+    occStageCapVh = 0;
+  }
+  if (narrow && occStageLockH > budget) occStageLockH = 0;
   if (occStageLockH > 0) h = Math.max(h, occStageLockH);
+  if (narrow) h = Math.min(Math.max(h, 160), budget);
+  if (narrow && occStageCap > 0) h = Math.min(h, occStageCap);
   var prev = parseFloat(stage.style.height) || parseFloat(stage.style.minHeight) || 0;
   if (Math.abs(prev - h) <= 1) {
     occStageLockH = Math.max(occStageLockH, prev);
-    fitOccCloudsToStage();
+    occFitStageContents();
+    occClampPinToViewport();
     return;
   }
   var pinTop = prev > 0 && pin ? pin.getBoundingClientRect().top : null;
   occStageLockH = h;
   stage.style.minHeight = h + "px";
   stage.style.height = h + "px";
-  fitOccCloudsToStage();
+  occFitStageContents();
+  occClampPinToViewport();
   if (pinTop != null && pin) {
     var dy = pin.getBoundingClientRect().top - pinTop;
     if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);

@@ -48,7 +48,7 @@ var DECREE_MALENKOV_ANNOTS = [
 ];
 
 var UKAZ_ANNOT_SETS = [
-  { rootId: "ukaz-annots", loupeId: "ukaz-loupe", items: DECREE_1949_ANNOTS, pressDriven: true },
+  { rootId: "ukaz-annots", loupeId: "ukaz-loupe", items: DECREE_1949_ANNOTS },
   { rootId: "ukaz-annots-death", loupeId: "ukaz-loupe-death", items: DECREE_DEATH_ANNOTS },
   { rootId: "ukaz-annots-beria", loupeId: "ukaz-loupe-beria", items: DECREE_BERIA_ANNOTS },
   { rootId: "ukaz-annots-malenkov", loupeId: "ukaz-loupe-malenkov", items: DECREE_MALENKOV_ANNOTS },
@@ -192,7 +192,6 @@ function loupeZoomProgress(loupe) {
 
 function syncUkazAnnotVisibility() {
   UKAZ_ANNOT_SETS.forEach(function (set) {
-    if (set.pressDriven) return;
     var root = document.getElementById(set.rootId);
     var loupe = document.getElementById(set.loupeId);
     if (!root || !loupe) return;
@@ -653,3 +652,15 @@ function syncRename1989() {
 
 layoutRename1989();
 syncRename1989();
+
+function layoutFounding() {
+  var loupe = document.getElementById("ukaz-loupe");
+  var quote = loupe && loupe.closest(".ukaz");
+  if (!loupe || !quote || loupe.closest(".press-stage")) return;
+  loupe.classList.add("is-column");
+  quote.classList.add("is-column");
+  syncPageZoom();
+  syncUkazAnnotVisibility();
+}
+
+layoutFounding();

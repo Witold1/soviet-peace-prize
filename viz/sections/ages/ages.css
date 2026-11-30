@@ -14,14 +14,337 @@
   background: #c5c1b8;
 }
 
-.alive-ring,
-.posthumous-ring,
-.century-ring {
-  opacity: 0.9;
-}
-
 .swatch.dot.posthumous,
-.swatch.dot.century {
+.swatch.dot.century,
+.swatch.dot.died21 {
   background: #ee8eaa;
   box-shadow: 0 0 0 2px #c45d7e;
+}
+
+.age-track {
+  stroke: #9a9590;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.age-face {
+  transition: none;
+}
+
+.ages-ref-q .avg-line {
+  stroke: #7a7570;
+  stroke-dasharray: 1.5 3.5;
+}
+
+.ages-ref-q .age-tick {
+  fill: #5c5854;
+}
+
+.age-tick {
+  fill: #5c5854;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+}
+
+.age-tick-mark {
+  stroke: #9a9590;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ages-scrolly {
+  position: relative;
+}
+
+.ages-stack {
+  display: grid;
+  position: relative;
+}
+
+.ages-stack > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Only the visible caption sets the stack height. Hidden lines stay
+   overlaid, so a short title does not keep the tallest one's gap. */
+.ages-stack > :not(.is-on) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.ages-stack > .is-on {
+  position: relative;
+  min-width: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tuning aid. Same bar as Fig. 3 and Fig. 8. Hide later with `.ages-scrub { display: none; }`. */
+.ages-scrub {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 0.95rem;
+  margin: 0.2rem 0 0.12rem;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.ages-scrub-bar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 26, 0.72);
+  background: rgba(26, 26, 26, 0.14);
+  pointer-events: none;
+}
+
+.ages-scrub-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--ages-t, 0%);
+  background: rgba(26, 26, 26, 0.82);
+  transition: width 90ms linear;
+}
+
+.ages-scrub.is-scrubbing .ages-scrub-fill {
+  transition: none;
+}
+
+.ages-scrub-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ages-scrub-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  margin-left: -3.5px;
+  box-sizing: border-box;
+  background: #fce5cd;
+  border-left: 1px solid rgba(26, 26, 26, 0.55);
+  border-right: 1px solid rgba(26, 26, 26, 0.55);
+}
+
+html[data-dev-plain] .ages-scrub-mark {
+  background: var(--bg);
+}
+
+.ages-scrub-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ages-scrub-input:focus-visible {
+  outline: 1px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.ages-scrub-input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.ages-scrub-input::-moz-range-track {
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.ages-scrub-input::-moz-range-progress {
+  background: transparent;
+}
+
+.ages-scrub-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1px;
+  height: 100%;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ages-scrub-input::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-display="phone"] .ages-scrub {
+  height: 0.75rem;
+}
+
+.ages-stage {
+  position: relative;
+}
+
+/* Column wrap is as wide as the chart, and as tall as its viewBox.
+   On a narrow page the chart uses the side padding, so the columns
+   reach closer to the edges. */
+#age-chart[data-bleed="1"] {
+  width: calc(100% + 2 * var(--pad));
+  max-width: none;
+  margin-left: calc(var(--pad) * -1);
+  margin-right: calc(var(--pad) * -1);
+}
+
+#age-chart svg.ages-wrap-vertical {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.ages-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ages-slip {
+  box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  max-width: min(36rem, 88%);
+  margin: 0;
+  padding: 0.48rem 0.78rem;
+  border: 1px solid rgba(26, 26, 26, 0.62);
+  background: rgba(255, 255, 255, 0.94);
+  opacity: 0;
+  transform: translate(-50%, 40%);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.ages-people {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+  margin-top: 0.42em;
+}
+
+.ages-person {
+  display: block;
+}
+
+.ages-key {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 650;
+}
+
+.ages-key-f {
+  background: #ee8eaa;
+  color: #1a1a1a;
+}
+
+.ages-key-m {
+  background: #157e88;
+  color: #fff;
+}
+
+/* Focus phrases in slips — ink, not the female swatch. */
+.ages-key-on {
+  background: #1a1a1a;
+  color: #f7f2ea;
+}
+
+button.fn-ref.ages-key-on {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 2px;
+  text-decoration-color: rgba(247, 242, 234, 0.75);
+}
+
+button.fn-ref.ages-key-on.is-open {
+  text-decoration-style: solid;
+  text-decoration-color: #f7f2ea;
+}
+
+.ages-key-off {
+  background: #c5c1b8;
+  color: #1a1a1a;
+}
+
+.ages-slip.is-live {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+html[data-display="phone"] .ages-slip {
+  max-width: 92%;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.ages-scrolly.is-sticky .ages-pin {
+  position: sticky;
+  top: 16px;
+  z-index: 1;
+  padding-bottom: 8px;
+  background: #fce5cd;
+}
+
+html[data-dev-plain] .ages-scrolly.is-sticky .ages-pin {
+  background: var(--bg);
+}
+
+.ages-steps {
+  pointer-events: none;
+}
+
+.ages-step {
+  height: var(--sticky-step);
+  min-height: var(--sticky-step-min);
+}
+
+html[data-display="phone"] .ages-scrolly.is-sticky .ages-pin {
+  top: 8px;
+  max-height: calc(100svh - 16px);
+  overflow: auto;
+  overscroll-behavior: auto;
+}
+
+.ages-scrolly:not(.is-sticky) .ages-steps {
+  display: none;
 }

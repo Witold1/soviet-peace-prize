@@ -1,6 +1,23 @@
+@font-face {
+  font-family: "Belozerov SP";
+  src: url("../fonts/BelozerovSP.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pravda Newspaper";
+  src: url("../fonts/PravdaNewspaperCYR-ENG.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --ink: #000;
   --line: #e4e4e4;
+  --font-display: "Belozerov SP", Georgia, "Palatino Linotype", Palatino, serif;
   --gold: #e2a320;
   --gold-hot: #a87410;
   --cloud: #3c3c3c;
@@ -10,6 +27,32 @@
   --male: #157e88;
   --male-hot: #0d545b;
   --bg: #fff;
+  /* One sticky focus ≈ one viewport. Shared by Figs. 3, 4, 6, 8. */
+  --sticky-step: 100vh;
+  --sticky-step: 100svh;
+  --sticky-step-min: 400px;
+}
+
+html[data-display-font="pravda"] {
+  --font-display: "Pravda Newspaper", Georgia, "Palatino Linotype", Palatino, serif;
+}
+
+html[data-display="phone"] {
+  --sticky-step: 85vh;
+  --sticky-step: 85svh;
+  --sticky-step-min: 320px;
+}
+
+/* Narrow page shell without data-display=phone still uses the phone step. */
+@container page (max-width: 640px) {
+  .ages-steps,
+  .occ-steps,
+  .map-seq-steps,
+  .years-steps {
+    --sticky-step: 85vh;
+    --sticky-step: 85svh;
+    --sticky-step-min: 320px;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -54,8 +97,10 @@ html[data-display="tablet"] .shell {
 html[data-display="phone"] .shell {
   width: 390px;
   max-width: 100%;
-  /* Wide chart SVGs scroll inside their hosts; don't let them shift the shell. */
-  overflow-x: hidden;
+  /* Wide chart SVGs scroll inside their hosts. clip keeps the shell
+     from growing sideways without turning it into a scroll container,
+     which would stop position:sticky on the figures. */
+  overflow-x: clip;
 }
 
 html[data-display="tablet"] .shell {

@@ -1,17 +1,10 @@
 var pressRows = [];
 var pressEvents = [];
 var pressTravel = 0;
-var pressStory = 0;
-var pressEventTravel = 0;
-var pressContentTravel = 0;
-var pressLift = 0;
 var pressStep = 96;
-var pressSlack = 0;
 var pressCurrent = null;
-var pressZoomLast = "";
-var pressRevealQ = -1;
-var pressShiftLast = "";
 var pressRainColsLast = 0;
+var pressScrubbing = false;
 
 function pressReduced() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,15 +54,26 @@ function syncIssue(iso) {
   issue.appendChild(document.createTextNode(parts.after));
 }
 
-function placeDecree() {
-  var stage = document.querySelector("#prize .press-stage");
-  // Founding decree is the default/core Pravda under the titles;
-  // per-title scans can later replace or join this slot.
+function releaseDecree() {
+  // The founding decree is the next figure, not a fade inside this one.
   var decree = document.getElementById("decree-1949");
-  if (!stage || !decree) return;
-  if (decree.parentElement !== stage) stage.appendChild(decree);
-  decree.dataset.pressCore = "1949";
+  var section = document.getElementById("prize");
+  if (!decree || !section) return;
+  decree.classList.remove("is-awaiting", "is-front");
   decree.style.transform = "";
+  decree.style.pointerEvents = "";
+  var loupe = decree.querySelector(".ukaz-loupe");
+  var quote = decree.querySelector(".ukaz");
+  if (loupe) {
+    loupe.classList.remove("is-scrub");
+    loupe.style.removeProperty("--zoom");
+  }
+  if (quote) quote.classList.remove("is-zoomed");
+  // The decree lives in its own section. Only put it back if an older
+  // layout had parked the node inside the Fig. 2 stage.
+  if (section && decree.closest(".press-stage")) {
+    section.insertAdjacentElement("afterend", decree);
+  }
 }
 
 function pressLineText(item) {
@@ -277,7 +281,7 @@ function pressJumpToTitle(ru, iso) {
 }
 
 function renderPress() {
-  placeDecree();
+  releaseDecree();
   var list = document.getElementById("press-list");
   var frame = document.getElementById("press-frame");
   if (!list || !frame || typeof buildPressSample !== "function") return;
@@ -305,22 +309,19 @@ function renderPress() {
   renderPressRain(rainPool);
   pressEvents = redEvents();
   pressCurrent = null;
-  pressZoomLast = "";
-  pressRevealQ = -1;
-  pressShiftLast = "";
-  bindDecreeLayout();
   layoutPress();
   syncPress();
 }
 
-function bindDecreeLayout() {
-  var scan = document.getElementById("ukaz-scan");
-  if (!scan || scan.dataset.pressBound) return;
-  scan.dataset.pressBound = "1";
-  scan.addEventListener("load", function () {
-    layoutPress();
-    syncPress();
-  });
+function pressStepSize() {
+  // One instability headline per slice, long enough to land on with a scroll.
+  var view = window.innerHeight || 800;
+  return Math.max(96, Math.round(view * 0.28));
+}
+
+function pressTail() {
+  // Hold the last instability line so it can be read before the decree figure.
+  return pressStep;
 }
 
 function layoutPress() {
@@ -329,37 +330,23 @@ function layoutPress() {
   var reel = document.getElementById("press-reel");
   var frame = document.getElementById("press-frame");
   if (!section || !pin || !reel || !frame) return;
-  placeDecree();
-  pressLift = 0;
-  var decree = document.getElementById("decree-1949");
-  if (decree) {
-    decree.classList.remove("is-awaiting", "is-front");
-    decree.style.transform = "";
-  }
-  setFade(frame, 0);
+  releaseDecree();
+  clearFade(frame);
   var cols = pressRainColumnCount();
   if (cols !== pressRainColsLast && typeof buildPressSample === "function") {
     renderPressRain(pressRainByYear(buildPressSample()));
   }
   if (pressReduced()) {
-    if (decree) decree.classList.remove("is-awaiting");
     section.style.height = "";
     reel.style.transform = "";
     return;
   }
   reel.style.transform = "none";
   pressEvents = redEvents();
-  pressEventTravel = pressEvents.length * pressStep;
-  pressSlack = frame.clientHeight - reel.scrollHeight;
-  pressContentTravel = Math.max(0, -pressSlack);
-  pressStory = Math.max(pressEventTravel, pressContentTravel, pressFadeStart() + pressFadeDistance());
-  pressTravel = pressStory + pressPageHold() + pressZoomDistance() + pressZoomHold();
-  var pinH = pin.offsetHeight;
-  pressZoomLast = "";
-  pressRevealQ = -1;
-  pressShiftLast = "";
-  awaitDecree(0);
-  section.style.height = (pinH + pressTravel) + "px";
+  pressStep = pressStepSize();
+  pressTravel = pressEvents.length * pressStep + (pressEvents.length ? pressTail() : 0);
+  buildPressScrub();
+  section.style.height = (pin.offsetHeight + pressTravel) + "px";
 }
 
 function redEvents() {
@@ -378,117 +365,98 @@ function syncPress() {
     var resting = pressEvents[0];
     markInstability(resting);
     syncIssue(resting ? resting.dataset.iso : pressRows[0].dataset.iso);
-    setFade(frame, 0);
-    syncDecreeZoom(0, false);
-    if (typeof syncDecreeAnnotProgress === "function") syncDecreeAnnotProgress(1, true);
     return;
   }
   var passed = Math.min(pressTravel, Math.max(0, 16 - section.getBoundingClientRect().top));
-  var base = pressSlack > 0 ? pressSlack / 2 : 0;
-  var storyPassed = Math.min(pressStory, passed);
-  var revealStart = pressFadeStart();
-  var span = Math.max(pressFadeDistance(), pressStory - revealStart);
-  var reveal = Math.min(1, Math.max(0, (storyPassed - revealStart) / span));
-  var shift = base - pressContentTravel * reveal;
-  var shiftCss = shift ? "translateY(" + shift.toFixed(2) + "px)" : "none";
-  var shiftChanged = shiftCss !== pressShiftLast;
-  if (shiftChanged) {
-    pressShiftLast = shiftCss;
-    reel.style.transform = shiftCss;
-  }
   var index = 0;
   if (pressEvents.length) {
-    index = passed >= pressTravel ? pressEvents.length - 1 : Math.min(pressEvents.length - 1, Math.floor(passed / pressStep));
+    index = Math.min(pressEvents.length - 1, Math.floor(passed / pressStep));
   }
   var currentEvent = pressEvents[index] || null;
   markInstability(currentEvent);
   syncIssue(currentEvent ? currentEvent.dataset.iso : pressRows[0].dataset.iso);
-  clearAroundPrize(frame, reel, reveal);
-  awaitDecree(reveal);
-  var zoomStart = pressStory + pressPageHold();
-  var zoom = Math.min(1, Math.max(0, (passed - zoomStart) / pressZoomDistance()));
-  syncDecreeZoom(zoom, true);
+  paintPressScrub(pressTravel ? passed / pressTravel : 0);
 }
 
-function pressFadeStart() {
-  return pressEventTravel * 0.62;
+function pressSegments() {
+  if (!pressEvents.length) return 0;
+  return pressEvents.length + (pressTail() ? 1 : 0);
 }
 
-function pressFadeDistance() {
-  return pressEventTravel * 0.62;
-}
-
-function pressPageHold() {
-  return Math.round(window.innerHeight * 0.28);
-}
-
-function pressZoomDistance() {
-  return Math.round(window.innerHeight * 0.52);
-}
-
-function pressZoomHold() {
-  return Math.round(window.innerHeight * 0.4);
-}
-
-var PRESS_DECREE_ZOOM = 0;
-
-function syncDecreeZoom(zoom, scrub) {
-  var loupe = document.getElementById("ukaz-loupe");
-  var quote = loupe && loupe.closest(".ukaz");
-  if (!loupe) return;
-  if (!scrub) {
-    pressZoomLast = "";
-    PRESS_DECREE_ZOOM = 0;
-    loupe.style.removeProperty("--zoom");
-    loupe.classList.remove("is-scrub");
-    if (quote) quote.classList.remove("is-zoomed");
-    if (typeof syncDecreeAnnotProgress === "function") syncDecreeAnnotProgress(0, false);
-    return;
+function buildPressScrub() {
+  var host = document.getElementById("press-scrub-marks");
+  var scrub = document.getElementById("press-scrub");
+  if (!host || !scrub) return;
+  var segments = pressSegments();
+  if (host.dataset.segments !== String(segments)) {
+    host.dataset.segments = String(segments);
+    host.replaceChildren();
+    var i;
+    for (i = 0; i <= segments; i++) {
+      var mark = document.createElement("span");
+      mark.className = "press-scrub-mark";
+      mark.style.left = (segments ? (i / segments) * 100 : 0).toFixed(2) + "%";
+      host.appendChild(mark);
+    }
   }
-  PRESS_DECREE_ZOOM = zoom;
-  var value = zoom.toFixed(3);
-  var zoomed = zoom >= 0.84 ? "1" : "0";
-  var key = value + ":" + zoomed;
-  if (key === pressZoomLast) return;
-  pressZoomLast = key;
-  loupe.classList.add("is-scrub");
-  loupe.style.setProperty("--zoom", value);
-  if (quote) quote.classList.toggle("is-zoomed", zoom >= 0.84);
-  var decree = document.getElementById("decree-1949");
-  if (typeof syncDecreeAnnotProgress === "function") {
-    syncDecreeAnnotProgress(zoom, !!(decree && decree.classList.contains("is-front")));
+  var input = document.getElementById("press-scrub-input");
+  if (input && !input.dataset.bound) {
+    input.dataset.bound = "1";
+    input.addEventListener("pointerdown", function () { pressScrubbing = true; });
+    input.addEventListener("input", onPressScrubInput);
+    input.addEventListener("change", onPressScrubEnd);
+    input.addEventListener("pointerup", onPressScrubEnd);
+    input.addEventListener("keyup", onPressScrubEnd);
   }
 }
 
-function setFade(frame, fade) {
-  var value = fade.toFixed(3);
-  if (frame.dataset.fade === value) return;
-  frame.dataset.fade = value;
-  frame.style.setProperty("--fade", value);
-  if (frame.parentElement) frame.parentElement.style.setProperty("--fade", value);
+function pressScrollToProgress(p) {
+  var section = document.getElementById("prize");
+  if (!section || !pressTravel) return;
+  p = Math.max(0, Math.min(1, p));
+  var wantTop = 16 - p * pressTravel;
+  var dy = section.getBoundingClientRect().top - wantTop;
+  if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+  syncPress();
 }
 
-function awaitDecree(fade) {
-  var decree = document.getElementById("decree-1949");
-  if (!decree) return;
-  // Full page stays visible; only unlock interaction as the story opens.
-  decree.classList.toggle("is-awaiting", fade < 0.12);
-  // Once the scan is clearly forward, retire the title card so the decree reads as main.
-  decree.classList.toggle("is-front", fade >= 0.42);
-  if (typeof syncDecreeAnnotProgress === "function") {
-    syncDecreeAnnotProgress(PRESS_DECREE_ZOOM, fade >= 0.42);
-  }
+function onPressScrubInput() {
+  var input = document.getElementById("press-scrub-input");
+  var scrub = document.getElementById("press-scrub");
+  if (!input) return;
+  pressScrubbing = true;
+  if (scrub) scrub.classList.add("is-scrubbing");
+  var p = Math.max(0, Math.min(1, Number(input.value) / 1000));
+  if (scrub) scrub.style.setProperty("--press-t", (p * 100).toFixed(2) + "%");
+  pressScrollToProgress(p);
 }
 
-function clearAroundPrize(frame, reel, reveal) {
-  var decree = document.getElementById("decree-1949");
-  pressLift = 0;
-  pressRevealQ = Math.round(reveal * 100) / 100;
-  if (decree) {
-    decree.style.transform = "";
-    decree.style.pointerEvents = reveal < 0.12 ? "none" : "";
+function onPressScrubEnd() {
+  var scrub = document.getElementById("press-scrub");
+  pressScrubbing = false;
+  if (scrub) scrub.classList.remove("is-scrubbing");
+  paintPressScrub();
+}
+
+function paintPressScrub(p) {
+  var scrub = document.getElementById("press-scrub");
+  var input = document.getElementById("press-scrub-input");
+  if (!scrub) return;
+  if (p == null) {
+    var section = document.getElementById("prize");
+    var passed = section && pressTravel ? Math.min(pressTravel, Math.max(0, 16 - section.getBoundingClientRect().top)) : 0;
+    p = pressTravel ? passed / pressTravel : 0;
   }
-  setFade(frame, reveal);
+  p = Math.max(0, Math.min(1, p));
+  scrub.style.setProperty("--press-t", (p * 100).toFixed(2) + "%");
+  if (input && !pressScrubbing) input.value = String(Math.round(p * 1000));
+}
+
+function clearFade(frame) {
+  if (!frame) return;
+  if (frame.dataset.fade) delete frame.dataset.fade;
+  frame.style.removeProperty("--fade");
+  if (frame.parentElement) frame.parentElement.style.removeProperty("--fade");
 }
 
 function markInstability(current) {
