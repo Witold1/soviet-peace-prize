@@ -4,7 +4,7 @@ var YEARS_MODE_KEY = "laureates-years-mode";
 
 // Fig. 4 scrolly: squares, stretched spans, then the announcement chart.
 // The later announce steps keep that chart and swap the former 4a tooltips as slips.
-var YEAR_ORDER = ["columns", "span", "announce", "announce", "announce", "announce", "announce", "announce", "announce"];
+var YEAR_ORDER = ["award", "columns", "span", "announce", "announce", "announce", "announce", "announce", "announce", "announce"];
 var YEAR_ASM = null;
 function syncYearsModeControls() {
   document.documentElement.setAttribute("data-years-mode", "stretched");
@@ -58,7 +58,7 @@ function yearsScrollProgress() {
 }
 
 function yearPhase(progress) {
-  if (yearReduced()) return { step: "announce", spanT: 1, lowerT: 1, noteT: 1 };
+  if (yearReduced()) return { step: "announce", spanT: 1, lowerT: 1, noteT: 1, chartT: 1, lead: false };
   var n = YEAR_ORDER.length;
   var x = Math.max(0, Math.min(0.9999, progress)) * n;
   var i = Math.floor(x);
@@ -66,20 +66,36 @@ function yearPhase(progress) {
   var spanT = 0;
   var lowerT = 0;
   var noteT = 0;
-  if (i <= 0) {
+  var chartT = 0;
+  if (i === 0) {
     spanT = 0;
+    chartT = 0;
   } else if (i === 1) {
-    spanT = local < 0.42 ? yearSmooth(local / 0.42) : 1;
+    // Second subsection: chart rises in the way 4a’s lower rail does.
+    spanT = 0;
+    chartT = local < 0.58 ? yearSmooth(local / 0.58) : 1;
   } else if (i === 2) {
+    spanT = local < 0.42 ? yearSmooth(local / 0.42) : 1;
+    chartT = 1;
+  } else if (i === 3) {
     spanT = 1;
+    chartT = 1;
     lowerT = local < 0.55 ? yearSmooth(local / 0.55) : 1;
     noteT = 1;
   } else {
     spanT = 1;
+    chartT = 1;
     lowerT = 1;
     noteT = 1;
   }
-  return { step: YEAR_ORDER[i] || "announce", spanT: spanT, lowerT: lowerT, noteT: noteT };
+  return {
+    step: YEAR_ORDER[i] || "announce",
+    spanT: spanT,
+    lowerT: lowerT,
+    noteT: noteT,
+    chartT: chartT,
+    lead: i === 0
+  };
 }
 
 function layoutYears() {
@@ -176,11 +192,98 @@ function paintYearFrame(step) {
   Array.prototype.forEach.call(document.querySelectorAll("[data-year-step]"), function (el) {
     el.classList.toggle("is-on", el.getAttribute("data-year-step") === mode);
   });
+  var stage = document.querySelector("#years .years-stage");
+  var lead = step === "award";
+  var wasLead = !!(stage && stage.classList.contains("is-lead"));
+  if (stage) stage.classList.toggle("is-lead", lead);
+  if (wasLead !== lead) measureYearSlips();
+}
+
+function yearEnterLocal(c, along, stack) {
+  if (c >= 1) return 1;
+  if (c <= 0) return 0;
+  var start = 0.16 + along * 0.5 + Math.min(stack || 0, 8) * 0.03;
+  return yearSmooth(Math.max(0, Math.min(1, (c - start) / 0.24)));
+}
+
+function paintYearAxisEntrance(c) {
+  var axis = YEAR_AXIS;
+  if (!axis || !axis.baseline) return;
+  var line = axis.baseline;
+  var len = axis.baseLen;
+  if (!len) {
+    len = Math.hypot(
+      (+line.getAttribute("x2") || 0) - (+line.getAttribute("x1") || 0),
+      (+line.getAttribute("y2") || 0) - (+line.getAttribute("y1") || 0)
+    ) || 1;
+    axis.baseLen = len;
+  }
+  if (c >= 1) {
+    line.removeAttribute("stroke-dasharray");
+    line.removeAttribute("stroke-dashoffset");
+  } else {
+    var drawn = c <= 0 ? 0 : c >= 0.42 ? 1 : yearSmooth(c / 0.42);
+    line.setAttribute("stroke-dasharray", len.toFixed(2));
+    line.setAttribute("stroke-dashoffset", (len * (1 - drawn)).toFixed(2));
+  }
+  var ticks = axis.ticks || [];
+  ticks.forEach(function (tick, index) {
+    var along = ticks.length > 1 ? index / (ticks.length - 1) : 0;
+    tick.setAttribute("opacity", yearEnterLocal(Math.min(1, c / 0.72), along, 0).toFixed(3));
+  });
+  YEAR_AXIS_LABELS.forEach(function (lab, index) {
+    var n = YEAR_AXIS_LABELS.length;
+    var along = n > 1 ? index / (n - 1) : 0;
+    lab.el.setAttribute("opacity", yearEnterLocal(Math.min(1, c / 0.78), along, 0).toFixed(3));
+  });
+}
+
+function paintYearMarkEntrance(c) {
+  var asm = YEAR_ASM;
+  if (!asm || !asm.marks) return;
+  asm.marks.forEach(function (mark) {
+    var t = yearEnterLocal(c, mark.yearT || 0, mark.stack || 0);
+    if (mark.vertical) {
+      if (mark.w == null) return;
+      var w = mark.w * t;
+      mark.el.setAttribute("width", (t > 0.03 ? Math.max(w, 0.6) : 0).toFixed(2));
+      if (mark.hatch) {
+        mark.hatch.setAttribute("width", Math.max(w, 0).toFixed(2));
+        mark.hatch.setAttribute("opacity", (t * (mark.span ? 1 : 0)).toFixed(3));
+      }
+      return;
+    }
+    if (mark.h == null) return;
+    var h = mark.h * t;
+    var y = mark.y + mark.h - h;
+    mark.el.setAttribute("y", y.toFixed(2));
+    mark.el.setAttribute("height", (t > 0.03 ? Math.max(h, 0.5) : 0).toFixed(2));
+    if (mark.hatch) {
+      mark.hatch.setAttribute("y", y.toFixed(2));
+      mark.hatch.setAttribute("height", Math.max(h, 0).toFixed(2));
+    }
+  });
+}
+
+function applyYearChartEntrance(phase) {
+  var chart = document.getElementById("year-chart");
+  if (!chart) return;
+  var c = phase && phase.chartT != null ? phase.chartT : 1;
+  if (yearReduced()) c = 1;
+  var lead = !!(phase && phase.lead);
+  chart.hidden = false;
+  chart.style.opacity = "";
+  chart.style.transform = "";
+  chart.style.pointerEvents = !lead && c > 0.45 ? "" : "none";
+  chart.setAttribute("aria-hidden", lead || c < 0.12 ? "true" : "false");
+  paintYearAxisEntrance(lead ? 0 : c);
+  paintYearMarkEntrance(lead ? 0 : c);
 }
 
 function applyYearAssembly(phase) {
   var asm = YEAR_ASM;
   if (!asm) return;
+  applyYearChartEntrance(phase);
   var g = phase.lowerT;
   asm.marks.forEach(function (mark) {
     if (mark.vertical) return;
@@ -277,7 +380,7 @@ function paintYearNotes() {
   if (!asm || !asm.noteList) return;
   var p = yearSlipProgress();
   asm.noteList.forEach(function (group, index) {
-    var local = yearSlipLocal(p, index + 4);
+    var local = yearSlipLocal(p, index + 5);
     var opacity = local >= 0.22 ? 1 : local <= 0 ? 0 : yearSmooth(local / 0.22);
     group.style.opacity = opacity.toFixed(3);
     var frame = group.querySelector(".announce-note-frame");
@@ -293,7 +396,13 @@ function paintYearNotes() {
 }
 
 function yearSlipLocal(p, n) {
-  if (n <= 1) return p;
+  if (n <= 1) {
+    // Rise from below across the award step, hold, then exit as the chart arrives.
+    if (p <= 0) return 0;
+    if (p < 0.42) return yearSmooth(p / 0.42) * 0.4;
+    if (p < 1) return 0.4;
+    return 0.4 + (p - 1) * 0.75;
+  }
   return YEAR_PARK + (p - (n - 1)) * (1 - YEAR_PARK);
 }
 
@@ -509,7 +618,11 @@ function renderYearsTimeline(cohorts) {
           x0: x0,
           w0: w0,
           x1: x1,
-          w1: w1
+          w1: w1,
+          y: y,
+          h: size,
+          yearT: (mid - minYear) / (maxYear - minYear),
+          stack: index
         });
       }
     });
@@ -625,7 +738,6 @@ function renderYearsVertical(cohorts) {
   svg.style.maxWidth = "100%";
   svg.style.maxHeight = "none";
   svg.appendChild(yearHatchDefs());
-  YEAR_AXIS = { svg: svg };
 
   var stalinGroup = svgEl("g");
   stalinGroup.setAttribute("class", "era-stalin");
@@ -643,6 +755,7 @@ function renderYearsVertical(cohorts) {
   axis.setAttribute("y1", yYear(minYear));
   axis.setAttribute("y2", yYear(maxYear));
   axis.setAttribute("class", "axis-line");
+  YEAR_AXIS = { svg: svg, baseline: axis, ticks: [], baseLen: 0 };
   yearAxis.appendChild(axis);
 
   for (var tick = minYear; tick <= maxYear; tick += tickStep) {
@@ -654,6 +767,7 @@ function renderYearsVertical(cohorts) {
     tickLine.setAttribute("y2", y);
     tickLine.setAttribute("class", "axis-line");
     yearAxis.appendChild(tickLine);
+    YEAR_AXIS.ticks.push(tickLine);
     var label = svgEl("text");
     label.setAttribute("x", axisX - 8);
     label.setAttribute("y", y);
@@ -662,6 +776,7 @@ function renderYearsVertical(cohorts) {
     label.setAttribute("class", "axis year-axis-label");
     label.textContent = String(tick);
     yearAxis.appendChild(label);
+    YEAR_AXIS_LABELS.push({ el: label, y0: y, y1: y });
   }
 
   cohorts.forEach(function (entry) {
@@ -695,7 +810,13 @@ function renderYearsVertical(cohorts) {
         el: rect,
         hatch: hatchRect,
         span: isSpan,
-        vertical: true
+        vertical: true,
+        x: x,
+        y: y,
+        w: cellW,
+        h: Math.max(h, 1),
+        yearT: (bounds[0] - minYear) / Math.max(1, maxYear - minYear),
+        stack: index
       });
     });
   });

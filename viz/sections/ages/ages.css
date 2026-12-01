@@ -136,7 +136,7 @@
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .ages-scrub-mark {
+html[data-debug-plain] .ages-scrub-mark {
   background: var(--bg);
 }
 
@@ -325,7 +325,7 @@ html[data-display="phone"] .ages-slip {
   background: #fce5cd;
 }
 
-html[data-dev-plain] .ages-scrolly.is-sticky .ages-pin {
+html[data-debug-plain] .ages-scrolly.is-sticky .ages-pin {
   background: var(--bg);
 }
 

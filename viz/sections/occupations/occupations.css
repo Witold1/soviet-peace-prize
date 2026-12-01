@@ -167,7 +167,7 @@ polygon.no-link { cursor: default; }
   overflow-anchor: none;
 }
 
-html[data-dev-plain] .occ-scrolly.is-sticky .occ-pin {
+html[data-debug-plain] .occ-scrolly.is-sticky .occ-pin {
   background: var(--bg);
 }
 
@@ -251,7 +251,7 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-pin {
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .occ-scrub-marks span {
+html[data-debug-plain] .occ-scrub-marks span {
   background: var(--bg);
 }
 
@@ -590,7 +590,7 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
   cursor: default;
 }
 
-html[data-dev-plain] .occ-rain {
+html[data-debug-plain] .occ-rain {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 244, 244, 0.85) 45%, rgba(255, 255, 255, 0.98));

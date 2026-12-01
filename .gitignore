@@ -3,7 +3,6 @@ tools/
 
 # Tool workspaces (raw PDFs, annotations, models)
 tools/portrait-annotator/data/
-tools/title-annotator/data/
 scripts/
 
 # Other data workspaces / intermediates (not needed for the viz)

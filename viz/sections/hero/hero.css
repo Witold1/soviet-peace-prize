@@ -79,7 +79,7 @@
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .hero-scrub-mark {
+html[data-debug-plain] .hero-scrub-mark {
   background: var(--bg);
 }
 

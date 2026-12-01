@@ -126,18 +126,29 @@ function formatAnnounceDay(iso) {
   return y + "-" + m + "-" + d;
 }
 
+function announcePressSentence(ev) {
+  var announced = ev.announced ? formatAnnounceDay(ev.announced) : "";
+  var press = ev.pravda ? formatAnnounceDay(ev.pravda) : "";
+  var showPress = !!(announced && press && press !== announced);
+  if (lang === "ru") {
+    if (!announced) return "Дата объявления не записана";
+    if (showPress) {
+      return "Была объявлена " + announced + " и опубликована в газетах " + press;
+    }
+    return "Была объявлена " + announced;
+  }
+  if (!announced) return "Announcement date not recorded";
+  if (showPress) {
+    return "It was announced on " + announced + " and published in the newspapers on " + press;
+  }
+  return "It was announced on " + announced;
+}
+
 function announceAriaLabel(ev) {
   var prize = shortYear(ev.year);
-  var parts;
-  if (lang === "ru") {
-    parts = ["Премия за " + prize, announceSeriesLabel(ev.series)];
-    if (ev.announced) parts.push("объявлена " + formatAnnounceDay(ev.announced));
-    else parts.push("дата объявления не записана");
-  } else {
-    parts = ["Prize year " + prize, announceSeriesLabel(ev.series)];
-    if (ev.announced) parts.push("announced " + formatAnnounceDay(ev.announced));
-    else parts.push("announcement date not recorded");
-  }
+  var parts = lang === "ru"
+    ? ["Премия за " + prize, announceSeriesLabel(ev.series), announcePressSentence(ev)]
+    : ["Prize year " + prize, announceSeriesLabel(ev.series), announcePressSentence(ev)];
   parts.push(countNoun(ev.n, "person", "people", "человек", "человека", "человек"));
   return parts.join(" · ");
 }
@@ -162,25 +173,8 @@ function fillAnnounceTip(ev) {
 
   var announced = document.createElement("div");
   announced.className = "meta";
-  if (ev.announced) {
-    announced.textContent = lang === "ru"
-      ? ("Объявлена " + formatAnnounceDay(ev.announced))
-      : ("Announced " + formatAnnounceDay(ev.announced));
-  } else {
-    announced.textContent = lang === "ru"
-      ? "Дата объявления не записана"
-      : "Announcement date not recorded";
-  }
+  announced.textContent = announcePressSentence(ev);
   panel.appendChild(announced);
-
-  if (ev.pravda) {
-    var pravda = document.createElement("div");
-    pravda.className = "meta";
-    pravda.textContent = lang === "ru"
-      ? ("«Правда» " + formatAnnounceDay(ev.pravda))
-      : ("Pravda " + formatAnnounceDay(ev.pravda));
-    panel.appendChild(pravda);
-  }
 
   var count = document.createElement("div");
   count.className = "work";
@@ -472,10 +466,15 @@ function mountYearAnnounce(svg, geom) {
   });
 
   YEAR_ASM.lower = lower;
+  var periodY = (y0 + y1) / 2 + 18;
+  var gapY = y1 - 36;
   mountYearNotes(svg, function (note) {
+    var y = periodY;
+    if (note.gap) y = gapY;
+    else if (note.below) y = periodY + (gapY - periodY) * 0.58;
     return {
       x: xYear(note.year),
-      y: note.gap ? y1 - 36 : (y0 + y1) / 2 + 18
+      y: y
     };
   });
 }
@@ -635,10 +634,14 @@ function mountYearAnnounceVertical(svg, geom) {
     if (r > maxR) maxR = r;
   });
   var gapX = x1 + maxR + 18;
+  var belowX = noteX + (gapX - noteX) * 0.58;
   mountYearNotes(svg, function (note) {
+    var x = noteX;
+    if (note.gap) x = gapX;
+    else if (note.below) x = belowX;
     return {
-      x: note.gap ? gapX : noteX,
-      y: yYear(note.year) + (note.gap ? 4 : 18),
+      x: x,
+      y: yYear(note.year) + (note.gap ? 4 : note.below ? 12 : 18),
       rotate: true
     };
   });
@@ -650,7 +653,7 @@ function announceNoteDefs() {
     { year: 1956.8, label: "announceNoteLabelRename", gap: true },
     { year: 1963.5, label: "announceNoteLabelAnnual" },
     { year: 1974.0, label: "announceNoteLabelBiennial" },
-    { year: 1981.0, label: "announceNoteLabelGap3", gap: true },
+    { year: 1981.0, label: "announceNoteLabelGap3", below: true },
     { year: 1988.5, label: "announceNoteLabelPerestroika", gap: true }
   ];
 }

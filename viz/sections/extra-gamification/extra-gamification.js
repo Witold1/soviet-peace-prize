@@ -369,7 +369,7 @@ document.addEventListener("keydown", function (event) {
 function initExtra() {
   extraDropLegacy();
   extraLoad();
-  var reset = document.getElementById("dev-extra-reset");
+  var reset = document.getElementById("debug-extra-reset");
   if (reset) reset.addEventListener("click", resetExtra);
   watchExtraSections();
   syncExtra();

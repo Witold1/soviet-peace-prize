@@ -3,4 +3,4 @@
 
 .lake { fill: var(--bg); }
 
-html:not([data-dev-plain]) #births .lake { fill: #d9ead3; }
+html:not([data-debug-plain]) #births .lake { fill: #d9ead3; }

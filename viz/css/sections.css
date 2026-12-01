@@ -128,35 +128,35 @@ h2 {
 }
 
 /* TEMP section bounds. Remove before production. */
-html:not([data-dev-plain]) #all,
-html:not([data-dev-plain]) #prize,
-html:not([data-dev-plain]) #occupation,
-html:not([data-dev-plain]) #decree-1956,
-html:not([data-dev-plain]) #decree-1989,
-html:not([data-dev-plain]) #births,
-html:not([data-dev-plain]) #footnotes {
+html:not([data-debug-plain]) #all,
+html:not([data-debug-plain]) #prize,
+html:not([data-debug-plain]) #occupation,
+html:not([data-debug-plain]) #decree-1956,
+html:not([data-debug-plain]) #decree-1989,
+html:not([data-debug-plain]) #births,
+html:not([data-debug-plain]) #footnotes {
   background: #d9ead3;
 }
 
-html:not([data-dev-plain]) .intro,
-html:not([data-dev-plain]) #years,
-html:not([data-dev-plain]) #ages,
-html:not([data-dev-plain]) #data {
+html:not([data-debug-plain]) .intro,
+html:not([data-debug-plain]) #years,
+html:not([data-debug-plain]) #ages,
+html:not([data-debug-plain]) #data {
   background: #fce5cd;
 }
 
-html:not([data-dev-plain]) #all,
-html:not([data-dev-plain]) .intro,
-html:not([data-dev-plain]) #prize,
-html:not([data-dev-plain]) #occupation,
-html:not([data-dev-plain]) #years,
-html:not([data-dev-plain]) #ages,
-html:not([data-dev-plain]) #births,
-html:not([data-dev-plain]) #data,
-html:not([data-dev-plain]) #footnotes,
-html:not([data-dev-plain]) #decree-1949,
-html:not([data-dev-plain]) #decree-1956,
-html:not([data-dev-plain]) #decree-1989 {
+html:not([data-debug-plain]) #all,
+html:not([data-debug-plain]) .intro,
+html:not([data-debug-plain]) #prize,
+html:not([data-debug-plain]) #occupation,
+html:not([data-debug-plain]) #years,
+html:not([data-debug-plain]) #ages,
+html:not([data-debug-plain]) #births,
+html:not([data-debug-plain]) #data,
+html:not([data-debug-plain]) #footnotes,
+html:not([data-debug-plain]) #decree-1949,
+html:not([data-debug-plain]) #decree-1956,
+html:not([data-debug-plain]) #decree-1989 {
   outline: 1px dashed rgba(0, 0, 0, 0.45);
   outline-offset: -1px;
 }
@@ -174,11 +174,16 @@ html:not([data-dev-plain]) #decree-1989 {
   border: 0;
 }
 
-.dev-controls {
+/* Fig numbers are injected only with ?debug=true + the fig-number toggle. */
+.fig-no {
+  display: inline;
+}
+
+.debug-controls {
   margin: 28px 0 0;
 }
 
-.dev-controls > summary {
+.debug-controls > summary {
   display: list-item;
   width: fit-content;
   padding: 8px 12px;
@@ -190,12 +195,12 @@ html:not([data-dev-plain]) #decree-1989 {
   cursor: pointer;
 }
 
-.dev-controls > summary:focus-visible {
+.debug-controls > summary:focus-visible {
   outline: 1px solid #000;
   outline-offset: 3px;
 }
 
-.dev-plain-toggle {
+.debug-toggle {
   display: block;
   margin: 10px 0 0;
   padding: 8px 12px;
@@ -207,29 +212,29 @@ html:not([data-dev-plain]) #decree-1989 {
   cursor: pointer;
 }
 
-.dev-plain-toggle + .dev-plain-toggle {
+.debug-toggle + .debug-toggle {
   margin-top: 10px;
 }
 
-.dev-hero-mode {
+.debug-hero-mode {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 10px 0 0;
 }
 
-.dev-hero-mode .dev-plain-toggle {
+.debug-hero-mode .debug-toggle {
   margin: 0;
 }
 
-.dev-hero-mode .dev-plain-toggle[aria-current="true"] {
+.debug-hero-mode .debug-toggle[aria-current="true"] {
   border-style: solid;
   border-color: #000;
   background: #ececec;
   color: #000;
 }
 
-.dev-plain-toggle:focus-visible {
+.debug-toggle:focus-visible {
   outline: 1px solid #000;
   outline-offset: 3px;
 }

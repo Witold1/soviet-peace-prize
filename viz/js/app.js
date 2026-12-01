@@ -105,6 +105,7 @@ function setLang(next) {
     renderMap();
   }
   if (typeof renderGhosts === "function") renderGhosts();
+  if (typeof syncDebugFigNos === "function") syncDebugFigNos();
   syncSectionFade();
   syncToc();
 }
@@ -224,90 +225,107 @@ window.addEventListener("resize", function () {
 });
 
 (function () {
-  var nav = document.getElementById("display-font");
-  if (!nav) return;
-  var key = "laureates-dev-display-font";
-  function currentFont() {
-    var font = document.documentElement.getAttribute("data-display-font");
-    return font === "belozerov" ? "belozerov" : "pravda";
-  }
-  function syncDisplayFont() {
-    var font = currentFont();
-    nav.querySelectorAll("[data-header-font]").forEach(function (button) {
-      if (button.getAttribute("data-header-font") === font) button.setAttribute("aria-current", "true");
-      else button.removeAttribute("aria-current");
-    });
-  }
-  function relayoutAfterFont() {
-    if (typeof layoutHero === "function") layoutHero(true);
-    if (typeof syncHero === "function") syncHero();
-    if (typeof layoutPress === "function") layoutPress();
-    if (typeof syncPress === "function") syncPress();
-    if (typeof layoutOccSticky === "function") layoutOccSticky();
-    if (typeof syncOccupations === "function") syncOccupations();
-    if (typeof layoutYears === "function") layoutYears();
-    if (typeof syncYears === "function") syncYears();
-    if (typeof layoutFounding === "function") layoutFounding();
-    if (typeof syncFounding === "function") syncFounding();
-  if (typeof layoutDocChronicles === "function") layoutDocChronicles();
-  if (typeof syncDocChronicles === "function") syncDocChronicles();
-    if (typeof layoutAgesSticky === "function") layoutAgesSticky();
-    if (typeof syncAges === "function") syncAges();
-    if (typeof layoutDestalin === "function") layoutDestalin();
-    if (typeof syncDestalin === "function") syncDestalin();
-    if (typeof layoutRename1989 === "function") layoutRename1989();
-    if (typeof syncRename1989 === "function") syncRename1989();
-  }
-  nav.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-header-font]");
-    if (!button || button.getAttribute("aria-current") === "true") return;
-    var font = button.getAttribute("data-header-font") === "pravda" ? "pravda" : "belozerov";
-    document.documentElement.setAttribute("data-display-font", font);
-    try { sessionStorage.setItem(key, font); } catch (err) {}
-    try {
-      var url = new URL(window.location.href);
-      if (font === "pravda") url.searchParams.delete("font");
-      else url.searchParams.set("font", font);
-      history.replaceState(null, "", url);
-    } catch (err) {}
-    syncDisplayFont();
-    var family = font === "pravda" ? "Pravda Newspaper" : "Belozerov SP";
-    if (document.fonts && document.fonts.load) {
-      document.fonts.load("44px \"" + family + "\"").then(relayoutAfterFont).catch(relayoutAfterFont);
-    } else {
-      relayoutAfterFont();
-    }
-  });
-  syncDisplayFont();
-})();
+  if (!document.documentElement.hasAttribute("data-debug")) return;
+  var panel = document.getElementById("debug-controls");
+  if (panel) panel.hidden = false;
 
-(function () {
-  var button = document.getElementById("dev-plain-toggle");
-  if (!button) return;
-  var key = "laureates-dev-plain";
-  function syncDevPlain() {
-    var plain = document.documentElement.hasAttribute("data-dev-plain");
-    button.setAttribute("aria-pressed", plain ? "true" : "false");
-    button.textContent = plain ? "dev: show section colors" : "dev: drop section colors";
-  }
-  // Default: section colors dropped. sessionStorage "0" keeps them on for this tab.
-  try {
-    if (sessionStorage.getItem(key) !== "0") {
-      document.documentElement.setAttribute("data-dev-plain", "");
+  var nav = document.getElementById("display-font");
+  if (nav) {
+    var fontKey = "laureates-debug-display-font";
+    function currentFont() {
+      var font = document.documentElement.getAttribute("data-display-font");
+      return font === "belozerov" ? "belozerov" : "pravda";
     }
-  } catch (err) {
-    document.documentElement.setAttribute("data-dev-plain", "");
+    function syncDisplayFont() {
+      var font = currentFont();
+      nav.querySelectorAll("[data-header-font]").forEach(function (button) {
+        if (button.getAttribute("data-header-font") === font) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+    }
+    function relayoutAfterFont() {
+      if (typeof layoutHero === "function") layoutHero(true);
+      if (typeof syncHero === "function") syncHero();
+      if (typeof layoutPress === "function") layoutPress();
+      if (typeof syncPress === "function") syncPress();
+      if (typeof layoutOccSticky === "function") layoutOccSticky();
+      if (typeof syncOccupations === "function") syncOccupations();
+      if (typeof layoutYears === "function") layoutYears();
+      if (typeof syncYears === "function") syncYears();
+      if (typeof layoutFounding === "function") layoutFounding();
+      if (typeof syncFounding === "function") syncFounding();
+      if (typeof layoutDocChronicles === "function") layoutDocChronicles();
+      if (typeof syncDocChronicles === "function") syncDocChronicles();
+      if (typeof layoutAgesSticky === "function") layoutAgesSticky();
+      if (typeof syncAges === "function") syncAges();
+      if (typeof layoutDestalin === "function") layoutDestalin();
+      if (typeof syncDestalin === "function") syncDestalin();
+      if (typeof layoutRename1989 === "function") layoutRename1989();
+      if (typeof syncRename1989 === "function") syncRename1989();
+    }
+    nav.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-header-font]");
+      if (!button || button.getAttribute("aria-current") === "true") return;
+      var font = button.getAttribute("data-header-font") === "pravda" ? "pravda" : "belozerov";
+      document.documentElement.setAttribute("data-display-font", font);
+      try { sessionStorage.setItem(fontKey, font); } catch (err) {}
+      try {
+        var url = new URL(window.location.href);
+        if (font === "pravda") url.searchParams.delete("font");
+        else url.searchParams.set("font", font);
+        history.replaceState(null, "", url);
+      } catch (err) {}
+      syncDisplayFont();
+      var family = font === "pravda" ? "Pravda Newspaper" : "Belozerov SP";
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load("44px \"" + family + "\"").then(relayoutAfterFont).catch(relayoutAfterFont);
+      } else {
+        relayoutAfterFont();
+      }
+    });
+    syncDisplayFont();
   }
-  button.addEventListener("click", function () {
-    document.documentElement.toggleAttribute("data-dev-plain");
-    var plain = document.documentElement.hasAttribute("data-dev-plain");
-    try {
-      if (plain) sessionStorage.removeItem(key);
-      else sessionStorage.setItem(key, "0");
-    } catch (err) {}
-    syncDevPlain();
-  });
-  syncDevPlain();
+
+  var plainButton = document.getElementById("debug-plain-toggle");
+  if (plainButton) {
+    var plainKey = "laureates-debug-plain";
+    function syncDebugPlain() {
+      var plain = document.documentElement.hasAttribute("data-debug-plain");
+      plainButton.setAttribute("aria-pressed", plain ? "true" : "false");
+      plainButton.textContent = plain ? "debug: show section colors" : "debug: drop section colors";
+    }
+    plainButton.addEventListener("click", function () {
+      document.documentElement.toggleAttribute("data-debug-plain");
+      var plain = document.documentElement.hasAttribute("data-debug-plain");
+      try {
+        if (plain) sessionStorage.removeItem(plainKey);
+        else sessionStorage.setItem(plainKey, "0");
+      } catch (err) {}
+      syncDebugPlain();
+    });
+    syncDebugPlain();
+  }
+
+  var figButton = document.getElementById("debug-fig-no-toggle");
+  if (figButton) {
+    var figKey = "laureates-debug-fig-no";
+    function syncDebugFigNoButton() {
+      var on = document.documentElement.hasAttribute("data-debug-fig-no");
+      figButton.setAttribute("aria-pressed", on ? "true" : "false");
+      figButton.textContent = on ? "debug: hide fig numbers" : "debug: show fig numbers";
+    }
+    figButton.addEventListener("click", function () {
+      document.documentElement.toggleAttribute("data-debug-fig-no");
+      var on = document.documentElement.hasAttribute("data-debug-fig-no");
+      try {
+        if (on) sessionStorage.setItem(figKey, "1");
+        else sessionStorage.removeItem(figKey);
+      } catch (err) {}
+      syncDebugFigNoButton();
+      if (typeof syncDebugFigNos === "function") syncDebugFigNos();
+    });
+    syncDebugFigNoButton();
+  }
 })();
 
 // Only take over scroll when we have a Fig. 3/3a sticky anchor to revive.
@@ -325,14 +343,37 @@ window.addEventListener("pagehide", function () {
   if (typeof saveOccScrollAnchor === "function") saveOccScrollAnchor();
 });
 
-setLang(initialLang());
-layoutWidthCached = window.innerWidth;
-if (typeof agesLayoutKey === "function") ageLayoutKey = agesLayoutKey();
-if (typeof refreshSectionFadeHeight === "function") refreshSectionFadeHeight();
-yearNarrowWas = typeof yearChartNarrow === "function" && yearChartNarrow();
-mapNarrowWas = typeof mapChartNarrow === "function" && mapChartNarrow();
-occNarrowWas = typeof occChartNarrow === "function" && occChartNarrow();
-if (typeof bootLazySections === "function") bootLazySections();
+function bootApp() {
+  setLang(initialLang());
+  layoutWidthCached = window.innerWidth;
+  if (typeof agesLayoutKey === "function") ageLayoutKey = agesLayoutKey();
+  if (typeof refreshSectionFadeHeight === "function") refreshSectionFadeHeight();
+  yearNarrowWas = typeof yearChartNarrow === "function" && yearChartNarrow();
+  mapNarrowWas = typeof mapChartNarrow === "function" && mapChartNarrow();
+  occNarrowWas = typeof occChartNarrow === "function" && occChartNarrow();
+  if (typeof bootLazySections === "function") bootLazySections();
+}
+
+function afterDebugPark(loaded) {
+  if (!loaded) return;
+  if (typeof applyChrome === "function") applyChrome();
+  if (typeof renderGhosts === "function") renderGhosts();
+  if (typeof syncDebugFigNos === "function") syncDebugFigNos();
+  if (typeof syncToc === "function") syncToc();
+  if (typeof syncSectionFade === "function") syncSectionFade();
+}
+
+if (typeof loadDebugPark === "function") {
+  loadDebugPark().then(function (loaded) {
+    bootApp();
+    afterDebugPark(loaded);
+  }).catch(function () {
+    bootApp();
+  });
+} else {
+  bootApp();
+}
+
 window.addEventListener("load", function () {
   if (typeof occDisarmFlip === "function") occDisarmFlip(220);
   var progress = null;

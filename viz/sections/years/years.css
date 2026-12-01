@@ -112,6 +112,12 @@
 
 .years-stage {
   position: relative;
+  min-height: 12rem;
+}
+
+.years-stage.is-lead #year-chart {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .years-overlay {
@@ -144,6 +150,41 @@
   font-weight: 600;
 }
 
+.years-slip mark {
+  color: inherit;
+  padding: 0 0.14em;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(0, 0, 0, 0.22) 0 1.6px,
+    transparent 1.6px 5px
+  );
+}
+
+.years-slip mark.is-stalin {
+  background-image: none;
+  background-color: #c9a56e;
+}
+
+.years-slip mark.is-lenin {
+  background-image: none;
+  background-color: #6d8fb5;
+}
+
+.years-key {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 650;
+}
+
+.years-key-on {
+  background: #1a1a1a;
+  color: #f7f2ea;
+}
+
 .years-slip.is-live {
   z-index: 2;
   pointer-events: auto;
@@ -164,7 +205,7 @@ html[data-display="phone"] .years-slip {
   background: #fce5cd;
 }
 
-html[data-dev-plain] .years-scrolly.is-sticky .years-pin {
+html[data-debug-plain] .years-scrolly.is-sticky .years-pin {
   background: var(--bg);
 }
 
@@ -234,7 +275,7 @@ html[data-display="phone"] .years-scrolly.is-sticky .years-pin {
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .years-scrub-mark {
+html[data-debug-plain] .years-scrub-mark {
   background: var(--bg);
 }
 

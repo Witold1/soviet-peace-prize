@@ -28,19 +28,30 @@
           history.replaceState(null, "", yearsUrl);
         }
       } catch (err) {}
+      var debugOn = false;
       try {
-        if (sessionStorage.getItem("laureates-dev-plain") !== "0") {
-          document.documentElement.setAttribute("data-dev-plain", "");
+        debugOn = new URLSearchParams(location.search).get("debug") === "true";
+      } catch (err) {}
+      if (debugOn) document.documentElement.setAttribute("data-debug", "");
+      // Readers stay plain. Debug mode can restore section colors via sessionStorage.
+      try {
+        if (!debugOn || sessionStorage.getItem("laureates-debug-plain") !== "0") {
+          document.documentElement.setAttribute("data-debug-plain", "");
         }
       } catch (err) {
-        document.documentElement.setAttribute("data-dev-plain", "");
+        document.documentElement.setAttribute("data-debug-plain", "");
       }
+      try {
+        if (debugOn && sessionStorage.getItem("laureates-debug-fig-no") === "1") {
+          document.documentElement.setAttribute("data-debug-fig-no", "");
+        }
+      } catch (err) {}
       var displayFont = "pravda";
       try {
         var fontQuery = new URLSearchParams(location.search).get("font");
         if (fontQuery === "pravda" || fontQuery === "belozerov") displayFont = fontQuery;
-        else {
-          var fontSaved = sessionStorage.getItem("laureates-dev-display-font");
+        else if (debugOn) {
+          var fontSaved = sessionStorage.getItem("laureates-debug-display-font");
           if (fontSaved === "pravda" || fontSaved === "belozerov") displayFont = fontSaved;
         }
       } catch (err) {}
@@ -64,8 +75,6 @@
   <link rel="stylesheet" href="sections/map/map.css">
   <link rel="stylesheet" href="sections/map/map-squares.css">
   <link rel="stylesheet" href="sections/tip/tip.css">
-  <link rel="stylesheet" href="sections/ghosts/ghosts.css">
-  <link rel="stylesheet" href="sections/drafts/drafts.css">
   <link rel="stylesheet" href="sections/data/data.css">
   <link rel="stylesheet" href="sections/toc/toc.css">
 </head>
@@ -85,7 +94,6 @@
         <li><a href="#decree-1989" data-i18n="tocRename1989">The 1989 statute</a></li>
         <li><a href="#ages" data-i18n="hAge">Their ages</a></li>
         <li><a href="#births" data-i18n="hMap">Their geography</a></li>
-        <li hidden><a href="#ghosts" data-i18n="tocGhost">Ghost winners (draft)</a></li>
         <li><a href="#data" data-i18n="hData">The data</a></li>
         <li><a href="#extra-gamification" data-i18n="tocExtra">Keepsakes</a></li>
         <li><a href="#footnotes" data-i18n="fnListTitle">Footnotes</a></li>
@@ -127,7 +135,7 @@
         <div class="hero-pin" id="hero-pin">
           <div class="hero-chart" id="hero-chart">
             <header class="figcap">
-              <h2><span class="fig-no" data-i18n="n1">Fig. 1.</span> <span data-i18n="capAll">The laureates</span></h2>
+              <h2 data-fig="n1"><span data-i18n="capAll">The laureates</span></h2>
             </header>
             <div class="hero-scrub" id="hero-scrub">
               <div class="hero-scrub-bar" aria-hidden="true">
@@ -160,7 +168,7 @@
     <section class="press-scroll" id="prize">
       <div class="press-pin" id="press-pin">
         <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n2">Fig. 2.</span> <span data-i18n="capPress">The (post)war world the prize was founded in</span></h2>
+          <h2 data-fig="n2"><span data-i18n="capPress">The (post)war world the prize was founded in</span></h2>
         </header>
         <div class="press-scrub" id="press-scrub">
           <div class="press-scrub-bar" aria-hidden="true">
@@ -199,7 +207,7 @@
       <div class="chronicle-scrolly" id="founding-scrolly">
         <div class="chronicle-pin" id="founding-pin">
       <header class="figcap">
-        <h2><span class="fig-no" data-i18n="n2a">Chronicle 1.</span> <span data-i18n="capFounding">The decree that established the prize</span></h2>
+        <h2 data-fig="n2a"><span data-i18n="capFounding">The decree that established the prize</span></h2>
       </header>
       <div class="chronicle-scrub" id="founding-scrub">
         <div class="chronicle-scrub-bar" aria-hidden="true">
@@ -267,7 +275,7 @@
       <div class="occ-scrolly" id="occ-scrolly">
         <div class="occ-pin viz" id="occ-pin">
           <header class="figcap" id="occ-main-cap">
-            <h2><span class="fig-no" id="occ-fig-no" data-i18n="n3">Fig. 3.</span> <span id="cap-occ" data-i18n="capOccRain">How the award decree introduced them</span></h2>
+            <h2 data-fig="n3" data-fig-id="occ-fig-no"><span id="cap-occ" data-i18n="capOccRain">How the award decree introduced them</span></h2>
           </header>
           <div class="occ-scrub" id="occ-scrub" hidden>
             <div class="occ-scrub-bar" aria-hidden="true">
@@ -297,7 +305,7 @@
             </div>
             <div class="occ-rain-block" id="occ-rain-block">
               <header class="figcap" id="occ-rain-cap">
-                <h2><span class="fig-no" data-i18n="n3">Fig. 3.</span> <span data-i18n="capOccRain">How the award decree introduced them</span></h2>
+                <h2 data-fig="n3"><span data-i18n="capOccRain">How the award decree introduced them</span></h2>
               </header>
               <div class="occ-rain" id="occ-rain" aria-hidden="true"></div>
             </div>
@@ -309,7 +317,7 @@
             </div>
             <div class="occ-chord-block" id="occ-chord-block">
               <header class="figcap" id="occ-chord-cap">
-                <h2><span class="fig-no" data-i18n="n3b">Fig. 3b.</span> <span data-i18n="capOccChord">Winners are many-sided</span></h2>
+                <h2 data-fig="n3b"><span data-i18n="capOccChord">Winners are many-sided</span></h2>
               </header>
               <div id="occ-chord"></div>
             </div>
@@ -332,7 +340,7 @@
         <div class="chronicle-scrolly" id="destalin-scrolly">
           <div class="chronicle-pin" id="destalin-pin">
         <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n5">Chronicle 2.</span> <span data-i18n="capDestalin">From the Stalin Prize to the Lenin Prize in Pravda</span></h2>
+          <h2 data-fig="n5"><span data-i18n="capDestalin">From the Stalin Prize to the Lenin Prize in Pravda</span></h2>
         </header>
         <div class="chronicle-scrub" id="destalin-scrub">
           <div class="chronicle-scrub-bar" aria-hidden="true">
@@ -500,9 +508,10 @@
         <div class="years-pin" id="years-pin">
           <a id="fnref-6" class="years-fn-anchor"></a>
           <header class="figcap years-stack" id="year-captions">
-            <h2 class="is-on" data-year-step="prize"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span id="cap-year" data-i18n="capYear">In which years were they awarded?</span></h2>
-            <h2 data-year-step="span"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span data-i18n="capYearSpan">One year, or a span of years?</span></h2>
-            <h2 data-year-step="announce"><span class="fig-no" data-i18n="n4a">Fig. 4a.</span> <button type="button" class="fn-ref" id="fnref-7" data-fn="7"><span id="cap-announce" data-i18n="capAnnounce">When was each prize announced?</span></button></h2>
+            <h2 class="is-on" data-year-step="award" data-fig="n4"><span data-i18n="capYearAward">Award and handover?</span></h2>
+            <h2 data-year-step="prize" data-fig="n4"><span id="cap-year" data-i18n="capYear">In which years were they awarded?</span></h2>
+            <h2 data-year-step="span" data-fig="n4"><span data-i18n="capYearSpan">For a year, or several</span></h2>
+            <h2 data-year-step="announce" data-fig="n4a"><span id="cap-announce" data-i18n="capAnnounce">When was each prize announced?</span></h2>
           </header>
           <div class="years-scrub" id="years-scrub">
             <div class="years-scrub-bar" aria-hidden="true">
@@ -521,21 +530,23 @@
               aria-label="Fig. 4 scroll. Ticks mark each change."
             >
           </div>
-          <div class="years-stage">
-            <div class="chart" id="year-chart"></div>
+          <div class="years-stage is-lead">
+            <div class="chart" id="year-chart" aria-hidden="true"></div>
             <div class="years-overlay" id="year-comments">
-              <p class="years-slip" data-step="2" aria-hidden="true" data-i18n="yearSlipSpan"></p>
-              <p class="years-slip" data-step="3" aria-hidden="true" data-i18n="yearSlipAnnounce"></p>
-              <p class="years-slip" data-step="4" aria-hidden="true" data-i18n="announceNoteAnnualStalin"></p>
-              <p class="years-slip" data-step="5" aria-hidden="true" data-i18n="announceNoteRename"></p>
-              <p class="years-slip" data-step="6" aria-hidden="true" data-i18n="announceNoteAnnualLenin"></p>
-              <p class="years-slip" data-step="7" aria-hidden="true" data-i18n="announceNoteBiennial"></p>
-              <p class="years-slip" data-step="8" aria-hidden="true" data-i18n="announceNoteGap3"></p>
-              <p class="years-slip" data-step="9" aria-hidden="true" data-i18n="announceNotePerestroika"></p>
+              <p class="years-slip" id="fnref-7" data-step="1" aria-hidden="true" data-i18n="yearSlipAward" data-i18n-html></p>
+              <p class="years-slip" data-step="3" aria-hidden="true" data-i18n="yearSlipSpan" data-i18n-html></p>
+              <p class="years-slip" data-step="4" aria-hidden="true" data-i18n="yearSlipAnnounce" data-i18n-html></p>
+              <p class="years-slip" data-step="5" aria-hidden="true" data-i18n="announceNoteAnnualStalin" data-i18n-html></p>
+              <p class="years-slip" data-step="6" aria-hidden="true" data-i18n="announceNoteRename"></p>
+              <p class="years-slip" data-step="7" aria-hidden="true" data-i18n="announceNoteAnnualLenin" data-i18n-html></p>
+              <p class="years-slip" data-step="8" aria-hidden="true" data-i18n="announceNoteBiennial"></p>
+              <p class="years-slip" data-step="9" aria-hidden="true" data-i18n="announceNoteGap3"></p>
+              <p class="years-slip" data-step="10" aria-hidden="true" data-i18n="announceNotePerestroika"></p>
             </div>
           </div>
         </div>
         <div class="years-steps" id="years-steps" aria-hidden="true">
+          <div class="years-step" data-step="award"></div>
           <div class="years-step" data-step="columns"></div>
           <div class="years-step" data-step="span"></div>
           <div class="years-step" data-step="announce"></div>
@@ -554,7 +565,7 @@
         <div class="chronicle-scrolly" id="rename-scrolly">
           <div class="chronicle-pin" id="rename-pin">
         <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n7">Chronicle 3.</span> <span data-i18n="capRename1989">From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika</span></h2>
+          <h2 data-fig="n7"><span data-i18n="capRename1989">From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika</span></h2>
         </header>
         <div class="chronicle-scrub" id="rename-scrub">
           <div class="chronicle-scrub-bar" aria-hidden="true">
@@ -646,14 +657,14 @@
       <div class="ages-scrolly is-sticky" id="ages-scrolly" data-step="age">
         <div class="ages-pin viz" id="ages-pin">
           <header class="figcap ages-stack">
-            <h2 class="is-on" data-age-step="age"><span class="fig-no" data-i18n="n6">Fig. 6.</span> <span data-i18n="capAge">How old were they when they received it?</span></h2>
-            <h2 data-age-step="band"><span class="fig-no" data-i18n="n6a">Fig. 6a.</span> <span data-i18n="capBand">The majority</span></h2>
-            <h2 data-age-step="young"><span class="fig-no" data-i18n="n6b">Fig. 6b.</span> <span data-i18n="capYoung">35 or under</span></h2>
-            <h2 data-age-step="old"><span class="fig-no" data-i18n="n6c">Fig. 6c.</span> <span data-i18n="capOld">85 or older</span></h2>
-            <h2 data-age-step="posthumous"><span class="fig-no" data-i18n="n6d">Fig. 6d.</span> <span data-i18n="capPosthumous">Who was awarded posthumously?</span></h2>
-            <h2 data-age-step="century"><span class="fig-no" data-i18n="n6e">Fig. 6e.</span> <span data-i18n="capCentury">Who was born in the 19th century?</span></h2>
-            <h2 data-age-step="died21"><span class="fig-no" data-i18n="n6f">Fig. 6f.</span> <span data-i18n="capDied21">Who died in the 21st century?</span></h2>
-            <h2 data-age-step="alive"><span class="fig-no" data-i18n="n6g">Fig. 6g.</span> <span data-i18n="capAlive">And how many of them are alive today?</span></h2>
+            <h2 class="is-on" data-age-step="age" data-fig="n6"><span data-i18n="capAge">How old were they when they received it?</span></h2>
+            <h2 data-age-step="band" data-fig="n6a"><span data-i18n="capBand">The majority</span></h2>
+            <h2 data-age-step="young" data-fig="n6b"><span data-i18n="capYoung">35 or under</span></h2>
+            <h2 data-age-step="old" data-fig="n6c"><span data-i18n="capOld">85 or older</span></h2>
+            <h2 data-age-step="posthumous" data-fig="n6d"><span data-i18n="capPosthumous">Who was awarded posthumously?</span></h2>
+            <h2 data-age-step="century" data-fig="n6e"><span data-i18n="capCentury">Who was born in the 19th century?</span></h2>
+            <h2 data-age-step="died21" data-fig="n6f"><span data-i18n="capDied21">Who died in the 21st century?</span></h2>
+            <h2 data-age-step="alive" data-fig="n6g"><span data-i18n="capAlive">And how many of them are alive today?</span></h2>
           </header>
           <div class="ages-scrub" id="ages-scrub">
             <div class="ages-scrub-bar" aria-hidden="true">
@@ -703,7 +714,7 @@
         <div class="map-seq-pin" id="map-seq-pin">
           <figure class="viz">
             <figcaption class="figcap">
-              <h2><span class="fig-no" data-i18n="n8">Fig. 8.</span> <span data-i18n="capMapSeq">Where are they from?</span></h2>
+              <h2 data-fig="n8"><span data-i18n="capMapSeq">Where are they from?</span></h2>
             </figcaption>
             <div class="map-seq-scrub" id="map-seq-scrub">
               <div class="map-seq-scrub-bar" aria-hidden="true">
@@ -749,51 +760,7 @@
       </div>
     </section>
 
-    <section id="ghosts" hidden>
-      <h2 data-i18n="hGhost">Ghost winners (draft)</h2>
-      <div class="essay" data-slop data-i18n="ghostEssay" data-i18n-html>
-        <p><strong>[нейрослоп] 8 спорных имён вне 161; почему не в основных графиках; архив R-9522.</strong> Eight names sit outside the portrait charts above. Louis Aragon, Funmilayo Ransome-Kuti, Hikmat Abu Zayd, Sam Nujoma, Charilaos Florakis, and Abdul Sattar Edhi appear on secondary lists, but this telling does not count them with the 161 until the paper trail is settled. Halldór Laxness is named for 1952 on some prize pages, though his Soviet award that year was the World Peace Council literary prize. Martin Andersen Nexø appears on incomplete lists and sat on the prize committee, but is not in a decree.</p>
-        <p>Online pages, language Wikipedias, and even the Yearbook of the Great Soviet Encyclopedia do not always agree. Other Soviet orders and medals, and other international prizes, can pull a name into an encyclopedia entry or a web list without proving a Lenin Peace Prize decree in <em>Pravda</em>. The decisive holding would be fond R-9522 in the State Archive of the Russian Federation - read in person, not only through a database record.</p>
-        <p>The wall below holds those eight. Sample scans, neighboring awards, and pictures of where they came from will join them here. Until the paper trail is settled, the charts above stay with faces we can show.</p>
-      </div>
-      <div class="viz">
-        <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n9">Fig. 9.</span> <span data-i18n="capGhost">Not on this list?</span></h2>
-        </header>
-        <div class="ghost-wall" id="ghost-wall"></div>
-      </div>
-      <div class="ghost-archive" id="ghost-archive"></div>
-    </section>
-
-    <!-- Scratch pad: ideas and reference images not yet in the main telling. -->
-    <section id="drafts" class="drafts-park" data-draft hidden>
-      <h2 data-i18n="hDrafts">Draft ideas</h2>
-      <p class="lead" data-i18n="draftsParkNote">Parked here while we decide what belongs in the main telling.</p>
-      <div class="essay" data-i18n="draftsList" data-i18n-html>
-        <ul>
-          <li>Illustrate the data we already have - a grid of Pravda scans.</li>
-          <li>Two people refused the cash award.</li>
-          <li>Dynamics and total prize fund in dollars, or in today’s dollars (decrees name a money prize; also the 1961 Soviet monetary reform and redenomination).</li>
-          <li>Composition or geography of the international committee that chose laureates - full data for roughly 5–15 of about 30 members; the chair is probably known for every year.</li>
-          <li>Something about the headlines of the longer newspaper pieces that introduce all laureates: «ЛАУРЕАТЫ МЕЖДУНАРОДНЫХ СТАЛИНСКИХ ПРЕМИЙ МИРА», «ВЫДАЮЩИЕСЯ БОРЦЫ ЗА МИР», «В АВАНГАРДЕ БОРЦОВ ЗА МИР», «В ПЕРВЫХ РЯДАХ БОРЦОВ ЗА МИР», «СЛАВНЫЕ БОРЦЫ ЗА МИР И ДРУЖБУ МЕЖДУ НАРОДАМИ», «РАДИ МИРА И ЖИЗНИ НА ЗЕМЛЕ», «Люди с пламенными сердцами», and so on.</li>
-          <li>For the ghosts: briefly note that there was also a World Peace Council / World Peace Congress prize, that that committee awarded its own medals, and that state awards given to foreigners - such as the <a href="https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D0%B4%D0%B5%D0%BD_%D0%94%D1%80%D1%83%D0%B6%D0%B1%D1%8B_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BE%D0%B2">Order of Friendship of Peoples</a> - can pull a name into secondary lists without a Lenin Peace Prize decree.</li>
-          <li>Parked for later: <a href="https://cyberleninka.ru/article/n/holodnaya-voyna-s-modernizmom-mezhdunarodnaya-stalinskaya-premiya-v-kontekste-zapadno-sovetskih-literaturnyh-vzaimodeystviy-perioda/viewer">Holodnaya voyna s modernizmom… (CyberLeninka)</a> - it has several examples of data from the Russian archive.</li>
-        </ul>
-      </div>
-      <figure class="medal-ba">
-        <div class="medal-ba-stage">
-          <img class="medal-ba-img" src="../figures/postage-stamp-lenin-1976.jpg" width="736" height="1024" alt="USSR postage stamp showing the International Lenin Peace Prize medal." data-i18n-alt="draftStampLeninAlt" style="--iw:736;--ir:218;--icx:338;--icy:434" loading="lazy">
-          <div class="medal-ba-fore">
-            <img class="medal-ba-img" src="../figures/postage-stamp-stalin-1953.jpg" width="546" height="924" alt="USSR postage stamp showing the International Stalin Peace Prize medal." data-i18n-alt="draftStampStalinAlt" style="--iw:546;--ir:147;--icx:261;--icy:575" loading="lazy">
-          </div>
-          <div class="medal-ba-rule" aria-hidden="true"></div>
-          <span class="medal-ba-tag is-before" data-i18n="draftMedalBaBefore">Stalin, 1953</span>
-          <span class="medal-ba-tag is-after" data-i18n="draftMedalBaAfter">Lenin, 1976</span>
-          <input class="medal-ba-range" type="range" min="0" max="1000" value="500" data-i18n-aria="draftMedalBaAria" aria-label="Compare the Stalin medal and the Lenin medal. Drag to wipe between them.">
-        </div>
-        <figcaption data-i18n="draftMedalBaCap">Medals aligned: the Stalin Prize on a 1953 stamp (CPA 1717) and the Lenin Prize on a 1976 stamp (CPA 4606). Drag across the portrait. The 1956 decree is what changes the face on the medal.</figcaption>
-      </figure>
-    </section>
+    <div id="debug-park-slot" hidden></div>
 
     <section id="data">
       <h2 data-i18n="hData">The data</h2>
@@ -944,13 +911,14 @@
       <p>Thank you for visiting. Even if you're made of tokens.</p>
     </aside>
 
-    <details class="dev-controls">
-      <summary>dev controls</summary>
-      <button type="button" class="dev-plain-toggle" id="dev-plain-toggle" aria-pressed="false">dev: drop section colors</button>
-      <button type="button" class="dev-plain-toggle" id="dev-extra-reset">dev: reset extra gamification</button>
-      <nav class="dev-hero-mode" id="display-font" aria-label="Header font">
-        <button type="button" class="dev-plain-toggle" data-header-font="belozerov">header: Belozerov SP</button>
-        <button type="button" class="dev-plain-toggle" data-header-font="pravda">header: Pravda Newspaper</button>
+    <details class="debug-controls" id="debug-controls" hidden>
+      <summary>debug controls</summary>
+      <button type="button" class="debug-toggle" id="debug-plain-toggle" aria-pressed="false">debug: drop section colors</button>
+      <button type="button" class="debug-toggle" id="debug-fig-no-toggle" aria-pressed="false">debug: show fig numbers</button>
+      <button type="button" class="debug-toggle" id="debug-extra-reset">debug: reset extra gamification</button>
+      <nav class="debug-hero-mode" id="display-font" aria-label="Header font">
+        <button type="button" class="debug-toggle" data-header-font="belozerov">header: Belozerov SP</button>
+        <button type="button" class="debug-toggle" data-header-font="pravda">header: Pravda Newspaper</button>
       </nav>
     </details>
   </div>
@@ -1003,12 +971,11 @@
   <script src="sections/ages/ages-century.js"></script>
   <script src="sections/ages/ages-died21.js"></script>
   <script src="sections/ages/ages-extremes.js"></script>
-  <script src="sections/ghosts/ghosts.js"></script>
+  <script src="sections/debug/debug-park.js"></script>
   <script src="sections/tip/tip.js"></script>
   <script src="sections/decree/decree.js"></script>
   <script src="sections/extra-gamification/extra-gamification.js"></script>
   <script src="sections/footnotes/footnotes.js"></script>
-  <script src="sections/drafts/drafts.js"></script>
   <script src="sections/press/press.js"></script>
   <script src="sections/toc/toc.js"></script>
   <script src="js/shared/figcap-pan.js"></script>

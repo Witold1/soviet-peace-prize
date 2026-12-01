@@ -67,7 +67,7 @@
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .map-seq-scrub-marks span {
+html[data-debug-plain] .map-seq-scrub-marks span {
   background: var(--bg);
 }
 
@@ -150,7 +150,7 @@ html[data-dev-plain] .map-seq-scrub-marks span {
   margin-right: auto;
 }
 
-html[data-dev-plain] .map-seq-block.is-sticky .map-seq-pin {
+html[data-debug-plain] .map-seq-block.is-sticky .map-seq-pin {
   background: var(--bg);
 }
 

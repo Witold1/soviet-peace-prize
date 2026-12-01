@@ -69,7 +69,7 @@
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .press-scrub-mark {
+html[data-debug-plain] .press-scrub-mark {
   background: var(--bg);
 }
 

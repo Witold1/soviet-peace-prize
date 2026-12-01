@@ -797,7 +797,7 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
   border-right: 1px solid rgba(26, 26, 26, 0.55);
 }
 
-html[data-dev-plain] .chronicle-scrub-mark {
+html[data-debug-plain] .chronicle-scrub-mark {
   background: var(--bg);
 }
 
