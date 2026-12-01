@@ -18,16 +18,7 @@
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("js-enter");
       }
-      var hero = "dove";
-      try {
-        var heroQuery = new URLSearchParams(location.search).get("hero");
-        if (heroQuery === "wall" || heroQuery === "hex" || heroQuery === "dove") hero = heroQuery;
-        else {
-          var heroSaved = localStorage.getItem("laureates-hero-mode");
-          if (heroSaved === "wall" || heroSaved === "hex" || heroSaved === "dove") hero = heroSaved;
-        }
-      } catch (err) {}
-      document.documentElement.setAttribute("data-hero-mode", hero);
+      document.documentElement.setAttribute("data-hero-mode", "dove");
       document.documentElement.setAttribute("data-years-mode", "stretched");
       try {
         localStorage.setItem("laureates-years-mode", "stretched");
@@ -43,13 +34,6 @@
         }
       } catch (err) {
         document.documentElement.setAttribute("data-dev-plain", "");
-      }
-      try {
-        if (sessionStorage.getItem("laureates-dev-hide-tech") !== "0") {
-          document.documentElement.setAttribute("data-dev-hide-tech", "");
-        }
-      } catch (err) {
-        document.documentElement.setAttribute("data-dev-hide-tech", "");
       }
       var displayFont = "belozerov";
       try {
@@ -75,7 +59,6 @@
   <link rel="stylesheet" href="sections/occupations/occupations.css">
   <link rel="stylesheet" href="sections/occupations/occupations-chord.css">
   <link rel="stylesheet" href="sections/years/years.css">
-  <link rel="stylesheet" href="css/world.css">
   <link rel="stylesheet" href="css/charts.css">
   <link rel="stylesheet" href="sections/ages/ages.css">
   <link rel="stylesheet" href="sections/map/map.css">
@@ -83,12 +66,11 @@
   <link rel="stylesheet" href="sections/tip/tip.css">
   <link rel="stylesheet" href="sections/ghosts/ghosts.css">
   <link rel="stylesheet" href="sections/drafts/drafts.css">
-  <link rel="stylesheet" href="sections/method/method.css">
+  <link rel="stylesheet" href="sections/data/data.css">
   <link rel="stylesheet" href="sections/toc/toc.css">
 </head>
 <body>
   <div class="layout">
-  <p class="section-mark" id="section-mark" aria-hidden="true"></p>
   <div class="toc-rail">
     <nav class="toc" id="toc" aria-labelledby="toc-label">
       <p class="toc-label" id="toc-label" data-i18n="tocLabel">Contents</p>
@@ -98,15 +80,15 @@
         <li><a href="#prize" data-i18n="tocPrize">How the prize was founded</a></li>
         <li><a href="#decree-1949" data-i18n="tocFounding">The founding decree</a></li>
         <li><a href="#occupation" data-i18n="hOcc">Who they were</a></li>
-        <li><a href="#years" data-i18n="hYear">When it was awarded</a></li>
         <li><a href="#decree-1956" data-i18n="tocRename">From Stalin to Lenin</a></li>
-        <li><a href="#ages" data-i18n="hAge">How old they were</a></li>
+        <li><a href="#years" data-i18n="hYear">When it was awarded</a></li>
         <li><a href="#decree-1989" data-i18n="tocRename1989">The Lenin Peace Prize</a></li>
+        <li><a href="#ages" data-i18n="hAge">How old they were</a></li>
         <li><a href="#births" data-i18n="hMap">Where they came from</a></li>
-        <li><a href="#ghosts" data-i18n="tocGhost">Ghost winners (draft)</a></li>
+        <li hidden><a href="#ghosts" data-i18n="tocGhost">Ghost winners (draft)</a></li>
         <li><a href="#extra-gamification" data-i18n="tocExtra">Achievements</a></li>
+        <li><a href="#data" data-i18n="hData">The data</a></li>
         <li><a href="#footnotes" data-i18n="fnListTitle">Footnotes</a></li>
-        <li><a href="#method" data-i18n="methTitle">Methodology</a></li>
       </ol>
     </nav>
   </div>
@@ -164,7 +146,12 @@
                 aria-label="Fig. 1 scroll. The tick marks the shift from portraits to the dove."
               >
             </div>
-            <div class="stage" id="hero"></div>
+            <div class="hero-stage-wrap">
+              <div class="stage" id="hero"></div>
+              <div class="chronicle-slips hero-slips" id="hero-slips" aria-live="polite">
+                <p class="chronicle-slip" data-step="1" data-i18n="heroFameSlip">Not all of them are known today, but each of them definitely contributed to history.</p>
+              </div>
+            </div>
           </div>
           <p class="intro" data-i18n="intro" data-i18n-html>Peace prizes are awarded by <button type="button" class="fn-ref" id="fnref-1" data-fn="1">many kinds of institutions</button>. Governments give them, and so do religious organizations, universities, and private foundations. Some are known around the world, and some are known mainly to the people who receive them. Some last only a few years and then disappear. Others are still awarded decades after they were founded. Each prize works from its own definition of peace and of peacebuilding, and each awarding committee judges by its own standards and <button type="button" class="fn-ref" id="fnref-2" data-fn="2">its own biases</button>. The story below is about one of the longest, most mass-scale, and most important peace prizes of the twentieth century.</p>
         </div>
@@ -207,29 +194,42 @@
         </div>
       </div>
     </section>
-    <div class="hook" data-draft data-i18n="hook" data-i18n-html>
-      <p><strong>[черновик] Копипаста из немецкой википедии</strong> The International Lenin Prize for Strengthening Peace Among Peoples (until 1955: International Stalin Prize for Strengthening Peace Among Peoples) was established on December 20, 1949, by the Presidium of the Supreme Soviet of the USSR on the occasion of Joseph Stalin's seventieth birthday. It was awarded annually in Moscow to up to ten people.</p>
-      <p>The award was considered the Soviet Union's answer to the Nobel Peace Prize and was bestowed by an international prize committee. Usually, several people were honored at a time. The chairman of the prize committee was the physicist Dmitri Skobelzyn from 1950 to 1973, followed by the oncologist Nikolai Blokhin until 1987, and finally, after the prize was restructured in 1989, the welding engineer Borys Paton.</p>
-      <p>In the course of de-Stalinization, the name was changed by decree of the Presidium of the Supreme Soviet on September 6, 1956, to the International Lenin Prize for Strengthening Peace Among Peoples (Russian: Международная Ленинская премия «За укрепление мира между народами»). All previous laureates were asked to return their medals for exchange. Subsequently, the announcement of the laureates no longer took place on Stalin's birthday in December, but usually on May 1.</p>
-      <p>On December 11, 1989, the Supreme Soviet reorganized the awarding of the prize. It was to be awarded every two years; the recipient(s) were to be announced on Lenin's birthday, April 22. Only one more prize was awarded under the new rules until the dissolution of the Soviet Union in 1991.</p>
-    </div>
     <section id="decree-1949">
     <figure class="doc" id="founding-fig">
+      <div class="chronicle-scrolly" id="founding-scrolly">
+        <div class="chronicle-pin" id="founding-pin">
       <header class="figcap">
         <h2><span class="fig-no" data-i18n="n2a">Chronicle 1.</span> <span data-i18n="capFounding">The decree that established the prize</span></h2>
       </header>
+      <div class="chronicle-scrub" id="founding-scrub">
+        <div class="chronicle-scrub-bar" aria-hidden="true">
+          <div class="chronicle-scrub-fill"></div>
+          <div class="chronicle-scrub-marks" id="founding-scrub-marks"></div>
+        </div>
+        <input
+          class="chronicle-scrub-input"
+          id="founding-scrub-input"
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          step="1"
+          data-i18n-aria="foundingScrubAria"
+          aria-label="Chronicle 1 scroll. Ticks mark each change."
+        >
+      </div>
+      <div class="chronicle-frame">
       <div class="destalin founding" id="founding">
         <div class="destalin-stage">
           <article class="destalin-panel is-current">
             <div class="destalin-page destalin-page-ukaz">
       <blockquote class="ukaz is-open is-column">
         <div class="ukaz-text">
-        <button type="button" class="ukaz-original" id="ukaz-original" aria-expanded="true" aria-controls="ukaz-scan"><svg class="ukaz-lines" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.15 3.7h11.7M2.15 8h11.7M2.15 12.3h7.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><svg class="ukaz-glass" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.35" y="2.15" width="9.1" height="6.35" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M9.15 7.7L13.15 12.55" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span class="ukaz-original-label">See the transcription</span></button>
         <button type="button" class="ukaz-zoom" id="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
         <div class="ukaz-loupe is-page is-column" id="ukaz-loupe">
           <div class="ukaz-view">
             <div class="ukaz-sheet">
-              <img class="ukaz-scan" id="ukaz-scan" src="../figures/pravda-1949-355.jpg" width="3680" height="5317" alt="Pravda, 21 December 1949, page 2, with the decree marked in the upper left column." data-i18n-alt="decreeScanAlt">
+              <img class="ukaz-scan" id="ukaz-scan" src="../figures/chronicles/pravda-1949-355-2.jpg" width="3680" height="5317" alt="Pravda, 21 December 1949, page 2, with the decree marked in the upper left column." data-i18n-alt="decreeScanAlt">
               <div class="ukaz-annots" id="ukaz-annots" hidden></div>
             </div>
             <button type="button" class="ukaz-side" id="ukaz-side" aria-pressed="false" aria-label="Enlarge the decree"></button>
@@ -237,51 +237,33 @@
           <div class="ukaz-mark" id="ukaz-mark" aria-hidden="true"></div>
           <div class="ukaz-lens" id="ukaz-lens" aria-hidden="true"></div>
         </div>
-        <div class="ukaz-copy" data-i18n="decree" data-i18n-html>
-        <header class="ukaz-head">
-          <p class="ukaz-kicker">Decree</p>
-          <p>of the Presidium of the Supreme Soviet of the USSR</p>
-          <p>On the establishment of the international</p>
-          <p>Stalin Prizes</p>
-          <p>"For strengthening peace among the peoples"</p>
-        </header>
-        <div class="ukaz-body">
-          <p>1. Establish the international Stalin Prizes "For strengthening peace among the peoples."</p>
-          <p>The prizes are awarded to citizens of any country in the world, regardless of political, religious, and racial differences, for outstanding service in the struggle against the instigators of war and for the strengthening of peace.</p>
-          <p>2. Establish that persons awarded the international Stalin Prize receive:</p>
-          <ul class="ukaz-items">
-            <li>a) a diploma of laureate of the international Stalin Prize;</li>
-            <li>b) a gold breast medal with a portrait of J. V. Stalin;</li>
-            <li>c) a cash prize of 100,000 rubles.</li>
-          </ul>
-          <p>3. Establish that the international Stalin Prizes "For strengthening peace among the peoples" are awarded each year, from 5 to 10 prizes, by a special Committee for the International Stalin Prizes, formed by the Presidium of the Supreme Soviet of the USSR from representatives of the democratic forces of various countries of the world.</p>
-          <p>4. Award the prizes on the birthday of Joseph Vissarionovich Stalin - 21 December of each year.</p>
-          <p>Award the first prizes in 1950.</p>
-        </div>
-        <footer class="ukaz-signoff">
-          <p class="ukaz-sign">Chairman of the Presidium of the Supreme Soviet of the USSR <span class="ukaz-who">N. SHVERNIK.</span></p>
-          <p class="ukaz-sign">Secretary of the Presidium of the Supreme Soviet of the USSR <span class="ukaz-who">A. GORKIN.</span></p>
-          <p class="ukaz-place">Moscow, the Kremlin. 20 December 1949.</p>
-        </footer>
-        </div>
         </div>
       </blockquote>
             </div>
           </article>
         </div>
       </div>
-      <figcaption data-i18n="decreeSource" data-i18n-html>The second page of <em>Pravda</em>, the official newspaper of the Soviet Communist Party - an issue devoted to the 70th anniversary of J. Stalin, with <button type="button" class="fn-ref" id="fnref-3" data-fn="3">the printed decree establishing the Soviet peace prize</button>.</figcaption>
+      <div class="chronicle-slips" id="founding-slips" aria-live="polite">
+        <p class="chronicle-slip" data-step="1" data-i18n="decreeSource" data-i18n-html>The second page of <em>Pravda</em>, the official newspaper of the Soviet Communist Party - an issue devoted to the 70th anniversary of J. Stalin, with <button type="button" class="fn-ref" id="fnref-3" data-fn="3">the printed decree establishing the Soviet peace prize</button>.</p>
+        <p class="chronicle-slip" data-step="2" data-i18n="decreeAnnotTitle">On the establishment of the international Stalin Prizes “For strengthening peace among the peoples”</p>
+        <p class="chronicle-slip" data-step="3" data-i18n="decreeAnnotAnyone">…citizens of any country in the world, regardless of their political, religious, and racial differences, for outstanding service in the struggle against the instigators of war and for the strengthening of peace.</p>
+        <p class="chronicle-slip" data-step="4" data-i18n="decreeAnnotGifts">…a gold breast medal; a cash prize of 100,000 rubles.</p>
+        <p class="chronicle-slip" data-step="5" data-i18n="decreeAnnotBirthday">Award the prizes on the birthday of Joseph Vissarionovich Stalin - 21 December of each year.</p>
+      </div>
+      </div>
+        </div>
+        <div class="chronicle-steps" id="founding-steps" aria-hidden="true">
+          <div class="chronicle-step" data-step="page"></div>
+          <div class="chronicle-step" data-step="title"></div>
+          <div class="chronicle-step" data-step="anyone"></div>
+          <div class="chronicle-step" data-step="gifts"></div>
+          <div class="chronicle-step" data-step="birthday"></div>
+        </div>
+      </div>
     </figure>
     </section>
-    <div class="essay" data-draft data-i18n="coldWarEssay" data-i18n-html>
-      <p><strong>[черновик] один абзац про идеологический контекст: указ говорит о «мире без пристрастий», Запад видит инструмент влияния; зеркальное недоверие к Нобелю. Зачем: сдвиг от «что это» к «как это читали в холодной войне» перед тем, как идти в Who they were.</strong> The prize's founding document declared it to be an award for people who contributed to strengthening peace and fought against warmongers. It claimed to be free from political, religious, racial, or other biases. However, as multiple “fires” kept flaring up across various theaters of the global standoff popularized under the name of the Cold War, the Capitalist bloc came to frame the Soviet peace prize as an instrument of ideological influence from the Communist bloc. Unambiguous affiliation - the Soviet legislative branch established it and selected the international committee to discuss the nominations - with the leading player of the rival camp didn't ease the hostility. Notably, a very similar distrust existed on the other side of the “Iron Curtain” regarding the West’s own premier award, the Nobel Peace Prize.</p>
-    </div>
 
     <section id="occupation">
-      <div class="essay" data-slop data-i18n="occEssay" data-i18n-html>
-        <p><strong>[нейрослоп] кто по роду публичной жизни: 64 statesmen / 49 culture + остальные; 27 женщин и где они стоят.</strong> The decree of 1949 assigns the prize to citizens of any country for the struggle against the instigators of war. The clouds show the kind of public life those people brought into the list.</p>
-        <p>Of the 161 people with portraits in this telling, 64 are classed as statesmen and 49 as cultural figures. Together they are most of the list. There are 15 scientists, 16 civic leaders, 10 religious figures, and 7 labor-movement figures. Twenty-seven are women. Twelve of the women are in the statesmen cloud, and seven are civic leaders. The cultural cloud holds four women, and so does the scientific cloud. The religious cloud and the labor cloud hold none.</p>
-      </div>
       <div class="occ-scrolly" id="occ-scrolly">
         <div class="occ-pin viz" id="occ-pin">
           <header class="figcap" id="occ-main-cap">
@@ -332,9 +314,7 @@
               <div id="occ-chord"></div>
             </div>
           </div>
-          <p class="source chart-tech" id="src-occ" data-i18n="srcOcc">One main class per person. Women sit nearer the center of their cloud.</p>
           <p class="lead" id="occ-chord-note" hidden></p>
-          <p class="source chart-tech" id="src-occ-chord" data-i18n="srcOccChord">Stems hold people Pravda placed in two classes.</p>
         </div>
         <div class="occ-steps" id="occ-steps" aria-hidden="true">
           <div class="occ-step" data-step="rain"></div>
@@ -347,79 +327,21 @@
       </div>
     </section>
 
-    <section id="years">
-      <div class="essay" data-slop data-i18n="yearEssay" data-i18n-html>
-        <p><strong>[нейрослоп] обещание 5–10 в год держится только в начале; потом столбцы ниже, мультилетние когорты; дыры 1987–89; женщины по годам.</strong> The decree of 1949 promised five to ten prizes a year. The columns keep that promise only at the start.</p>
-        <p>From 1950 through 1955 there are six full years and 45 people. The shortest of those columns has six, and in 1953 the column reaches ten, the ceiling the decree set for itself. From 1956 the prize goes on, but the columns sit lower, often at four or five, and from the late 1960s a cohort often covers two years. The span 1980-1982 covers three. There are twenty-nine cohorts in all. One of them, 1990, is a single person. The list has no cohort of its own for 1987, 1988, or 1989 in the portrait charts.</p>
-        <p>Women are in the prize from the first year: three of the seven in 1950. After that, whole years pass without them. They stand thickest in the 1977-1978 cohort, four of six. Among the Stalin-year laureates, 10 of 45 are women. Among the later laureates with portraits, 17 of 116.</p>
-      </div>
-      <div class="years-scrolly" id="years-scrolly">
-        <div class="years-pin" id="years-pin">
-          <a id="fnref-6" class="years-fn-anchor"></a>
-          <header class="figcap years-stack" id="year-captions">
-            <h2 class="is-on" data-year-step="prize"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span id="cap-year" data-i18n="capYear">In which years were they awarded?</span></h2>
-            <h2 data-year-step="span"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span data-i18n="capYearSpan">One year, or a span of years?</span></h2>
-            <h2 data-year-step="announce"><span class="fig-no" data-i18n="n4a">Fig. 4a.</span> <button type="button" class="fn-ref" id="fnref-7" data-fn="7"><span id="cap-announce" data-i18n="capAnnounce">When was each prize announced?</span></button></h2>
-          </header>
-          <div class="years-scrub" id="years-scrub">
-            <div class="years-scrub-bar" aria-hidden="true">
-              <div class="years-scrub-fill"></div>
-              <div class="years-scrub-marks" id="years-scrub-marks"></div>
-            </div>
-            <input
-              class="years-scrub-input"
-              id="years-scrub-input"
-              type="range"
-              min="0"
-              max="1000"
-              value="0"
-              step="1"
-              data-i18n-aria="yearScrubAria"
-              aria-label="Fig. 4 scroll. Ticks mark each change."
-            >
-          </div>
-          <div class="years-stage">
-            <div class="chart" id="year-chart"></div>
-            <div class="years-overlay" id="year-comments">
-              <p class="years-slip" data-step="2" aria-hidden="true" data-i18n="yearSlipSpan"></p>
-              <p class="years-slip" data-step="3" aria-hidden="true" data-i18n="yearSlipAnnounce"></p>
-              <p class="years-slip" data-step="4" aria-hidden="true" data-i18n="announceNoteAnnualStalin"></p>
-              <p class="years-slip" data-step="5" aria-hidden="true" data-i18n="announceNoteRename"></p>
-              <p class="years-slip" data-step="6" aria-hidden="true" data-i18n="announceNoteAnnualLenin"></p>
-              <p class="years-slip" data-step="7" aria-hidden="true" data-i18n="announceNoteBiennial"></p>
-              <p class="years-slip" data-step="8" aria-hidden="true" data-i18n="announceNoteGap3"></p>
-              <p class="years-slip" data-step="9" aria-hidden="true" data-i18n="announceNotePerestroika"></p>
-            </div>
-          </div>
-          <div class="years-stack" id="year-sources">
-            <p class="source chart-tech is-on" data-year-step="prize" id="year-source" data-i18n="srcYear">Each column is one prize cohort, placed at the middle of the year or span in the decree. Women are drawn at the foot of the column. The Stalin Prize runs through 1955; from 1956 the prize is the Lenin Prize, and 1990 is the single Lenin Peace Prize. Source: laureates.csv.</p>
-            <p class="source chart-tech" data-year-step="span" data-i18n="srcYearSpan">Multi-year cohorts stretch across the years named in the decree; the hatch marks those spans. Single-year prizes stay one square. Women stay at the foot of the stack. Source: laureates.csv.</p>
-            <p class="source chart-tech" data-year-step="announce" id="announce-source" data-i18n="srcAnnounce">Squares above are laureates on the years named in the decree. Ribbons fall from those years to the announcement day; diamond size is the number of people in that announcement. Source: laureates.csv.</p>
-          </div>
-        </div>
-        <div class="years-steps" id="years-steps" aria-hidden="true">
-          <div class="years-step" data-step="columns"></div>
-          <div class="years-step" data-step="span"></div>
-          <div class="years-step" data-step="announce"></div>
-          <div class="years-step" data-step="announce"></div>
-          <div class="years-step" data-step="announce"></div>
-          <div class="years-step" data-step="announce"></div>
-          <div class="years-step" data-step="announce"></div>
-          <div class="years-step" data-step="announce"></div>
-          <div class="years-step" data-step="announce"></div>
-        </div>
-      </div>
-    </section>
-
     <section id="decree-1956">
-      <div class="essay" data-slop data-i18n="renameEssay" data-i18n-html>
-        <p><strong>[нейрослоп] мост к карусели «Правды»: смерть Сталина → культ личности → переименование; что указ 1956 делает и чего не делает.</strong> On the chart, 1956 is not an empty year. That cohort has seven people with portraits, and the list already counts them as Lenin laureates. Between Stalin’s death and the renaming there are about three years of <em>Pravda</em> - on the order of a thousand issues. The carousel opens on the death announcement and then on ordinary front pages of a party struggle already under way: a crisis of leadership, and conflicting views and strategic plans in politics and the economy. The pattern is familiar - not a repeat, but a rhyme: like the Second Triumvirate after Caesar’s death (Octavian, Antony, Lepidus), or the Thermidorian Reaction in France after Robespierre’s execution. History doesn't repeat itself, but it often rhymes. Most of that carousel is noise for this story. Two frames matter: on 2 July 1956 the paper prints the Central Committee resolution “On overcoming the cult of personality and its consequences”; in September the prize changes its name, and the portrait on the medal.</p>
-        <p>The renaming decree is dated 6 September 1956. It does not found a new prize, and it does not close the old one. The first sentence explains the renaming by the wishes of the committees. The sum does not change: still 100,000 rubles. Point 3 extends to the laureates of 1950-1955 only the diploma and the medal, subparagraphs (a) and (b), and does not extend the cash. Those earlier laureates, as the text above has already said, were asked to hand the medal back for exchange: the old one bears Stalin, the new one bears Lenin. The decree still says each year, and up to ten. No column after 1953 reaches ten.</p>
-      </div>
       <figure class="doc" id="destalin-fig">
+        <div class="chronicle-scrolly" id="destalin-scrolly">
+          <div class="chronicle-pin" id="destalin-pin">
         <header class="figcap">
           <h2><span class="fig-no" data-i18n="n5">Chronicle 2.</span> <span data-i18n="capDestalin">From the Stalin Prize to the Lenin Prize in Pravda</span></h2>
         </header>
+        <div class="chronicle-scrub" id="destalin-scrub">
+          <div class="chronicle-scrub-bar" aria-hidden="true">
+            <div class="chronicle-scrub-fill"></div>
+            <div class="chronicle-scrub-marks" id="destalin-scrub-marks"></div>
+          </div>
+          <input class="chronicle-scrub-input" id="destalin-scrub-input" type="range" min="0" max="1000" value="0" step="1" data-i18n-aria="destalinScrubAria" aria-label="Chronicle 2 scroll. Ticks mark each change.">
+        </div>
+        <div class="chronicle-frame">
         <div class="destalin" id="destalin" data-i18n-aria="destalinLabel" aria-label="De-Stalinization in Pravda, 1953-1956">
           <div class="destalin-stage" id="destalin-stage">
             <div class="destalin-carousel" id="destalin-carousel">
@@ -431,7 +353,7 @@
                       <div class="ukaz-loupe is-page" id="ukaz-loupe-death">
                         <div class="ukaz-view">
                           <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/pravda-1953-065.jpg" width="1823" height="2653" alt="Pravda, 6 March 1953, page 1, announcing the death of J. V. Stalin." data-i18n-alt="destalinDeathScanAlt">
+                            <img class="ukaz-scan" src="../figures/chronicles/pravda-1953-065-1.jpg" width="1823" height="2653" alt="Pravda, 6 March 1953, page 1, announcing the death of J. V. Stalin." data-i18n-alt="destalinDeathScanAlt">
                             <div class="ukaz-annots" id="ukaz-annots-death" hidden></div>
                           </div>
                           <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="destalinDeathSide" aria-label="Enlarge the death announcement"></button>
@@ -452,7 +374,7 @@
                       <div class="ukaz-loupe is-page" id="ukaz-loupe-beria">
                         <div class="ukaz-view">
                           <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/pravda-1953-191.jpg" width="1840" height="2669" alt="Pravda, 10 July 1953, page 1, with the report on Beria’s removal." data-i18n-alt="destalin1953191ScanAlt">
+                            <img class="ukaz-scan" src="../figures/chronicles/pravda-1953-191-1.jpg" width="1840" height="2669" alt="Pravda, 10 July 1953, page 1, with the report on Beria’s removal." data-i18n-alt="destalin1953191ScanAlt">
                             <div class="ukaz-annots" id="ukaz-annots-beria" hidden></div>
                           </div>
                           <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="destalinBeriaSide" aria-label="Enlarge the Beria report"></button>
@@ -473,7 +395,7 @@
                       <div class="ukaz-loupe is-page" id="ukaz-loupe-malenkov">
                         <div class="ukaz-view">
                           <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/pravda-1955-040.jpg" width="1830" height="2648" alt="Pravda, 9 February 1955, page 1, with Malenkov’s resignation from the Council of Ministers." data-i18n-alt="destalin1955040ScanAlt">
+                            <img class="ukaz-scan" src="../figures/chronicles/pravda-1955-040-1.jpg" width="1830" height="2648" alt="Pravda, 9 February 1955, page 1, with Malenkov’s resignation from the Council of Ministers." data-i18n-alt="destalin1955040ScanAlt">
                             <div class="ukaz-annots" id="ukaz-annots-malenkov" hidden></div>
                           </div>
                           <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="destalinMalenkovSide" aria-label="Enlarge the Malenkov resignation"></button>
@@ -494,7 +416,7 @@
                       <div class="ukaz-loupe is-page" id="ukaz-loupe-cult">
                         <div class="ukaz-view">
                           <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/pravda-1956-184.jpg" width="1817" height="2661" alt="Pravda, 2 July 1956, page 1, with the Central Committee resolution on overcoming the cult of personality." data-i18n-alt="destalinCultScanAlt">
+                            <img class="ukaz-scan" src="../figures/chronicles/pravda-1956-184-1.jpg" width="1817" height="2661" alt="Pravda, 2 July 1956, page 1, with the Central Committee resolution on overcoming the cult of personality." data-i18n-alt="destalinCultScanAlt">
                             <div class="ukaz-annots" id="ukaz-annots-cult" hidden></div>
                           </div>
                           <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="destalinCultSide" aria-label="Enlarge the resolution title"></button>
@@ -516,7 +438,7 @@
                     <div class="ukaz-loupe is-page" id="ukaz-loupe-1956">
                       <div class="ukaz-view">
                         <div class="ukaz-sheet">
-                          <img class="ukaz-scan" src="../figures/pravda-1956-252.jpg" width="1836" height="2673" alt="Pravda, 8 September 1956, page 1, with the renaming decree marked in the lower left." data-i18n-alt="renameScanAlt">
+                          <img class="ukaz-scan" src="../figures/chronicles/pravda-1956-252-1.jpg" width="1836" height="2673" alt="Pravda, 8 September 1956, page 1, with the renaming decree marked in the lower left." data-i18n-alt="renameScanAlt">
                           <div class="ukaz-annots" id="ukaz-annots-1956" hidden></div>
                         </div>
                         <button type="button" class="ukaz-side" aria-pressed="false" aria-label="Enlarge the decree"></button>
@@ -557,27 +479,175 @@
               </article>
             </div>
             <div class="destalin-nav" id="destalin-nav">
-              <p class="destalin-caption" id="destalin-caption" data-i18n="destalinCapRename">On 6 September 1956 the prize was renamed from the Stalin Prize to the Lenin Prize</p>
-              <button type="button" class="destalin-next" id="destalin-next" data-i18n-aria="destalinAskRename" aria-label="But why?">
-                <span class="destalin-next-label" id="destalin-next-label" data-i18n="destalinAskRename">But why?</span>
+              <p class="destalin-caption" id="destalin-caption" data-i18n="destalinCapRename" data-i18n-html>On 6 September 1956 the prize was <mark>renamed</mark></p>
+              <button type="button" class="destalin-next" id="destalin-next" data-i18n-aria="destalinAskRename" aria-label="But why did this happen?">
+                <span class="destalin-next-label" id="destalin-next-label" data-i18n="destalinAskRename">But why did this happen?</span>
                 <span class="destalin-next-hint" data-i18n="destalinClickHint">click to see</span>
               </button>
             </div>
           </div>
         </div>
+        <div class="chronicle-slips" id="destalin-slips" aria-live="polite"></div>
+        </div>
+          </div>
+          <div class="chronicle-steps" id="destalin-steps" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="years">
+      <div class="years-scrolly" id="years-scrolly">
+        <div class="years-pin" id="years-pin">
+          <a id="fnref-6" class="years-fn-anchor"></a>
+          <header class="figcap years-stack" id="year-captions">
+            <h2 class="is-on" data-year-step="prize"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span id="cap-year" data-i18n="capYear">In which years were they awarded?</span></h2>
+            <h2 data-year-step="span"><span class="fig-no" data-i18n="n4">Fig. 4.</span> <span data-i18n="capYearSpan">One year, or a span of years?</span></h2>
+            <h2 data-year-step="announce"><span class="fig-no" data-i18n="n4a">Fig. 4a.</span> <button type="button" class="fn-ref" id="fnref-7" data-fn="7"><span id="cap-announce" data-i18n="capAnnounce">When was each prize announced?</span></button></h2>
+          </header>
+          <div class="years-scrub" id="years-scrub">
+            <div class="years-scrub-bar" aria-hidden="true">
+              <div class="years-scrub-fill"></div>
+              <div class="years-scrub-marks" id="years-scrub-marks"></div>
+            </div>
+            <input
+              class="years-scrub-input"
+              id="years-scrub-input"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              data-i18n-aria="yearScrubAria"
+              aria-label="Fig. 4 scroll. Ticks mark each change."
+            >
+          </div>
+          <div class="years-stage">
+            <div class="chart" id="year-chart"></div>
+            <div class="years-overlay" id="year-comments">
+              <p class="years-slip" data-step="2" aria-hidden="true" data-i18n="yearSlipSpan"></p>
+              <p class="years-slip" data-step="3" aria-hidden="true" data-i18n="yearSlipAnnounce"></p>
+              <p class="years-slip" data-step="4" aria-hidden="true" data-i18n="announceNoteAnnualStalin"></p>
+              <p class="years-slip" data-step="5" aria-hidden="true" data-i18n="announceNoteRename"></p>
+              <p class="years-slip" data-step="6" aria-hidden="true" data-i18n="announceNoteAnnualLenin"></p>
+              <p class="years-slip" data-step="7" aria-hidden="true" data-i18n="announceNoteBiennial"></p>
+              <p class="years-slip" data-step="8" aria-hidden="true" data-i18n="announceNoteGap3"></p>
+              <p class="years-slip" data-step="9" aria-hidden="true" data-i18n="announceNotePerestroika"></p>
+            </div>
+          </div>
+        </div>
+        <div class="years-steps" id="years-steps" aria-hidden="true">
+          <div class="years-step" data-step="columns"></div>
+          <div class="years-step" data-step="span"></div>
+          <div class="years-step" data-step="announce"></div>
+          <div class="years-step" data-step="announce"></div>
+          <div class="years-step" data-step="announce"></div>
+          <div class="years-step" data-step="announce"></div>
+          <div class="years-step" data-step="announce"></div>
+          <div class="years-step" data-step="announce"></div>
+          <div class="years-step" data-step="announce"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="decree-1989">
+      <figure class="doc" id="rename-1989-fig">
+        <div class="chronicle-scrolly" id="rename-scrolly">
+          <div class="chronicle-pin" id="rename-pin">
+        <header class="figcap">
+          <h2><span class="fig-no" data-i18n="n7">Chronicle 3.</span> <span data-i18n="capRename1989">From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika</span></h2>
+        </header>
+        <div class="chronicle-scrub" id="rename-scrub">
+          <div class="chronicle-scrub-bar" aria-hidden="true">
+            <div class="chronicle-scrub-fill"></div>
+            <div class="chronicle-scrub-marks" id="rename-scrub-marks"></div>
+          </div>
+          <input class="chronicle-scrub-input" id="rename-scrub-input" type="range" min="0" max="1000" value="0" step="1" data-i18n-aria="rename1989ScrubAria" aria-label="Chronicle 3 scroll. Ticks mark each change.">
+        </div>
+        <div class="chronicle-frame">
+        <div class="destalin rename-1989" id="rename-1989" data-i18n-aria="rename1989Label" aria-label="The 1989 rewriting of the prize">
+          <div class="destalin-stage rename-1989-stage" id="rename-1989-stage">
+            <div class="destalin-carousel" id="rename-1989-carousel">
+              <article class="destalin-panel is-stop is-current" id="rename-1989-pravda" data-rename1989="pravda">
+                <div class="destalin-page destalin-page-ukaz">
+                  <blockquote class="ukaz is-open">
+                    <div class="ukaz-text">
+                      <button type="button" class="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
+                      <div class="ukaz-loupe is-page" id="ukaz-loupe-1989">
+                        <div class="ukaz-view">
+                          <div class="ukaz-sheet">
+                            <img class="ukaz-scan" src="../figures/chronicles/pravda-1989-346-1.jpg" width="1798" height="2628" alt="Pravda, 12 December 1989, page 1, with the Presidium meeting note marked in the upper right column." data-i18n-alt="rename1989ScanAlt">
+                            <div class="ukaz-annots" id="ukaz-annots-1989" hidden></div>
+                          </div>
+                          <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="rename1989Side" aria-label="Enlarge the note"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </blockquote>
+                </div>
+                <p class="source" data-i18n="rename1989PravdaSource" data-i18n-html>Front page of <em>Pravda</em> with a short note on the Presidium meeting. Details are not printed. <a href="https://archive.org/details/1989346_4216" title="Pravda, 12 December 1989, no. 346 (26064), page 1">Scan of the issue</a>.</p>
+              </article>
+              <article class="destalin-panel is-stop" id="rename-1989-ukaz" data-rename1989="ukaz">
+                <div class="destalin-page destalin-page-ukaz">
+                  <blockquote class="ukaz is-open">
+                    <div class="ukaz-text">
+                      <button type="button" class="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
+                      <div class="ukaz-loupe is-page" id="ukaz-loupe-1989-ukaz">
+                        <div class="ukaz-view">
+                          <div class="ukaz-sheet">
+                            <img class="ukaz-scan" src="../figures/chronicles/decree-1989-resolution.jpg" width="918" height="1342" alt="Resolution of the Presidium of the Supreme Soviet of the USSR of 11 December 1989, No. 905-1, on the International Lenin Peace Prize." data-i18n-alt="rename1989UkazScanAlt">
+                            <div class="ukaz-annots" id="ukaz-annots-1989-ukaz" hidden></div>
+                          </div>
+                          <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="rename1989UkazSide" aria-label="Enlarge the resolution"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </blockquote>
+                </div>
+                <p class="source" data-i18n="rename1989UkazSource" data-i18n-html>Resolution on the <button type="button" class="fn-ref" id="fnref-9" data-fn="9">last change to the prize</button>. <a href="http://pravo.levonevsky.org/baza/soviet/sssr1118.htm">Full text</a>.</p>
+              </article>
+              <article class="destalin-panel is-stop" id="rename-1989-statute" data-rename1989="statute">
+                <div class="destalin-page destalin-page-ukaz">
+                  <blockquote class="ukaz is-open">
+                    <div class="ukaz-text">
+                      <button type="button" class="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
+                      <div class="ukaz-loupe is-page" id="ukaz-loupe-1989-statute">
+                        <div class="ukaz-view">
+                          <div class="ukaz-sheet">
+                            <img class="ukaz-scan" src="../figures/chronicles/decree-1989-statute.jpg" width="872" height="1274" alt="Statute of the International Lenin Peace Prize, approved 11 December 1989." data-i18n-alt="rename1989StatuteScanAlt">
+                            <div class="ukaz-annots" id="ukaz-annots-1989-statute" hidden></div>
+                          </div>
+                          <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="rename1989StatuteSide" aria-label="Enlarge the statute"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </blockquote>
+                </div>
+                <p class="source" data-i18n="rename1989StatuteSource" data-i18n-html>Statute of the International Lenin Peace Prize, approved by the same resolution. <a href="http://pravo.levonevsky.org/baza/soviet/sssr1118.htm">Full text of the statute</a>.</p>
+              </article>
+            </div>
+            <div class="destalin-nav" id="rename-1989-nav">
+              <p class="destalin-caption" id="rename-1989-caption" data-i18n="rename1989CapPravda" data-i18n-html>By the end of 1989 the country was already deep in “perestroika” — a period of radical reforms and of political instability, shortages, and an internal crisis. However, radical changes in politics and society did not pass the prize by. On the prize’s last document Pravda printed only a short note.</p>
+              <button type="button" class="destalin-next" id="rename-1989-next" data-i18n-aria="rename1989AskPravda" aria-label="So what did it say?">
+                <span class="destalin-next-label" id="rename-1989-next-label" data-i18n="rename1989AskPravda">So what did it say?</span>
+                <span class="destalin-next-hint" data-i18n="destalinClickHint">click to see</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="chronicle-slips" id="rename-slips" aria-live="polite"></div>
+        </div>
+          </div>
+          <div class="chronicle-steps" id="rename-steps" aria-hidden="true"></div>
+        </div>
       </figure>
     </section>
 
     <section id="ages">
-      <div class="essay" data-slop data-i18n="ageEssay" data-i18n-html>
-        <p><strong>[нейрослоп] средний ~60; мало молодых; премия = уже состоявшиеся биографии.</strong> The decree speaks of outstanding service. On the age chart that service belongs to a long public life. The mean sits near sixty, and the dashed line stands about there. Only eight people were under forty. Eighteen were seventy-five or older. The mass of the list lies between those edges: 73 people from 40 to 59, and 62 from 60 to 74.</p>
-        <p>The women are a little younger than the men on average, about 57 against about 61. The gap is small. In this too the prize reads as a list of public lives already made. The youngest and the oldest are named in the line under this paragraph. The empty left end of the scale matters more than the extreme.</p>
-      </div>
       <div class="ages-scrolly is-sticky" id="ages-scrolly" data-step="age">
         <div class="ages-pin viz" id="ages-pin">
           <header class="figcap ages-stack">
             <h2 class="is-on" data-age-step="age"><span class="fig-no" data-i18n="n6">Fig. 6.</span> <span data-i18n="capAge">How old were they when they received it?</span></h2>
-            <h2 data-age-step="band"><span class="fig-no" data-i18n="n6a">Fig. 6a.</span> <span data-i18n="capBand">Two in three</span></h2>
+            <h2 data-age-step="band"><span class="fig-no" data-i18n="n6a">Fig. 6a.</span> <span data-i18n="capBand">The majority</span></h2>
             <h2 data-age-step="young"><span class="fig-no" data-i18n="n6b">Fig. 6b.</span> <span data-i18n="capYoung">35 or under</span></h2>
             <h2 data-age-step="old"><span class="fig-no" data-i18n="n6c">Fig. 6c.</span> <span data-i18n="capOld">85 or older</span></h2>
             <h2 data-age-step="posthumous"><span class="fig-no" data-i18n="n6d">Fig. 6d.</span> <span data-i18n="capPosthumous">Who was awarded posthumously?</span></h2>
@@ -614,16 +684,6 @@
               <p class="ages-slip" id="alive-lead" data-step="8"></p>
             </div>
           </div>
-          <div class="ages-stack" id="age-sources">
-            <p class="source chart-tech is-on" data-age-step="age" data-i18n="srcAge">Each dot is one laureate, placed at the exact age on the announcement day, not rounded to a whole year. If the birth day is unknown, the dot stays on the whole year. Color is gender. Source: laureates.csv.</p>
-            <p class="source chart-tech" data-age-step="band" data-i18n="srcBand">Same age beeswarm as Fig. 6. The middle two-thirds stay in color with a ring; the tails fade. Dashed lines mark the mean and the edges of that band (about the 16.7th and 83.3rd percentiles). Color is gender. Source: laureates.csv.</p>
-            <p class="source chart-tech" data-age-step="young" data-i18n="srcYoung">Same age beeswarm as Fig. 6. Ages are rounded to whole years for the cutoff: 35 or under stay in color with a ring; the rest fade. Source: laureates.csv.</p>
-            <p class="source chart-tech" data-age-step="old" data-i18n="srcOld">Same age beeswarm as Fig. 6. Ages are rounded to whole years for the cutoff: 85 or older stay in color with a ring; the rest fade. Source: laureates.csv.</p>
-            <p class="source chart-tech" data-age-step="posthumous" data-i18n="srcPosthumous">Same age beeswarm as Fig. 6. A mark is posthumous when the decree says so, or when the recorded death year falls before the announcement year. Source: laureates.csv; decree wording in pravda_occupations.js.</p>
-            <p class="source chart-tech" data-age-step="century" data-i18n="srcCentury">Same age beeswarm as Fig. 6. Marks with birth year before 1900 stay in color; the rest fade. Source: laureates.csv (WINNER_BIRTH_year).</p>
-            <p class="source chart-tech" data-age-step="died21" data-i18n="srcDied21">Same age beeswarm as Fig. 6. Marks with death year 2000 or later stay in color; the rest fade. Source: laureates.csv (WINNER_DEATH_year).</p>
-            <p class="source chart-tech" data-age-step="alive" data-i18n="srcAlive">Same age beeswarm as Fig. 6. Marks without a recorded death date stay in color; the rest fade. Living status is WINNER_BIO_living from laureates.csv (no death date on Wikidata). Source: laureates.csv.</p>
-          </div>
         </div>
         <div class="ages-steps" id="ages-steps" aria-hidden="true">
           <div class="ages-step" data-step="age"></div>
@@ -638,93 +698,7 @@
       </div>
     </section>
 
-    <section id="decree-1989">
-      <div class="essay" data-slop data-i18n="rename1989Essay" data-i18n-html>
-        <p><strong>[нейрослоп] короткий: постановление 11.12.1989; под новым именем только Мандела; дальше распад.</strong> The resolution is dated 11 December 1989. The full text sits elsewhere - and it is more than a rename.</p>
-        <p>Only one prize was given under the new name: Mandela, for 1990. The Union dissolved the next year.</p>
-      </div>
-      <figure class="doc" id="rename-1989-fig">
-        <header class="figcap">
-          <h2><span class="fig-no" data-i18n="n7">Chronicle 3.</span> <span data-i18n="capRename1989">From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika</span></h2>
-        </header>
-        <div class="destalin rename-1989" id="rename-1989" data-i18n-aria="rename1989Label" aria-label="The 1989 rewriting of the prize">
-          <div class="destalin-stage rename-1989-stage" id="rename-1989-stage">
-            <div class="destalin-carousel" id="rename-1989-carousel">
-              <article class="destalin-panel is-stop is-current" id="rename-1989-pravda" data-rename1989="pravda">
-                <div class="destalin-page destalin-page-ukaz">
-                  <blockquote class="ukaz is-open">
-                    <div class="ukaz-text">
-                      <button type="button" class="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
-                      <div class="ukaz-loupe is-page" id="ukaz-loupe-1989">
-                        <div class="ukaz-view">
-                          <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/pravda-1989-346.jpg" width="1798" height="2628" alt="Pravda, 12 December 1989, page 1, with the Presidium meeting note marked in the upper right column." data-i18n-alt="rename1989ScanAlt">
-                            <div class="ukaz-annots" id="ukaz-annots-1989" hidden></div>
-                          </div>
-                          <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="rename1989Side" aria-label="Enlarge the note"></button>
-                        </div>
-                      </div>
-                    </div>
-                  </blockquote>
-                </div>
-                <p class="source" data-i18n="rename1989PravdaSource" data-i18n-html>Front page of <em>Pravda</em> with a short note on the Presidium meeting. Details are not printed. <a href="https://archive.org/details/1989346_4216" title="Pravda, 12 December 1989, no. 346 (26064), page 1">Scan of the issue</a>.</p>
-              </article>
-              <article class="destalin-panel is-stop" id="rename-1989-ukaz" data-rename1989="ukaz">
-                <div class="destalin-page destalin-page-ukaz">
-                  <blockquote class="ukaz is-open">
-                    <div class="ukaz-text">
-                      <button type="button" class="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
-                      <div class="ukaz-loupe is-page" id="ukaz-loupe-1989-ukaz">
-                        <div class="ukaz-view">
-                          <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/decree-1989-1.JPG" width="918" height="1342" alt="Resolution of the Presidium of the Supreme Soviet of the USSR of 11 December 1989, No. 905-1, on the International Lenin Peace Prize." data-i18n-alt="rename1989UkazScanAlt">
-                            <div class="ukaz-annots" id="ukaz-annots-1989-ukaz" hidden></div>
-                          </div>
-                          <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="rename1989UkazSide" aria-label="Enlarge the resolution"></button>
-                        </div>
-                      </div>
-                    </div>
-                  </blockquote>
-                </div>
-                <p class="source" data-i18n="rename1989UkazSource" data-i18n-html>Resolution on the <button type="button" class="fn-ref" id="fnref-9" data-fn="9">last change to the prize</button>. <a href="http://pravo.levonevsky.org/baza/soviet/sssr1118.htm">Full text</a>.</p>
-              </article>
-              <article class="destalin-panel is-stop" id="rename-1989-statute" data-rename1989="statute">
-                <div class="destalin-page destalin-page-ukaz">
-                  <blockquote class="ukaz is-open">
-                    <div class="ukaz-text">
-                      <button type="button" class="ukaz-zoom" data-i18n-aria="decreePage" aria-label="Whole page"><span class="ukaz-zoom-label">Whole page</span></button>
-                      <div class="ukaz-loupe is-page" id="ukaz-loupe-1989-statute">
-                        <div class="ukaz-view">
-                          <div class="ukaz-sheet">
-                            <img class="ukaz-scan" src="../figures/decree-1989-2.JPG" width="872" height="1274" alt="Statute of the International Lenin Peace Prize, approved 11 December 1989." data-i18n-alt="rename1989StatuteScanAlt">
-                            <div class="ukaz-annots" id="ukaz-annots-1989-statute" hidden></div>
-                          </div>
-                          <button type="button" class="ukaz-side" aria-pressed="false" data-i18n-aria="rename1989StatuteSide" aria-label="Enlarge the statute"></button>
-                        </div>
-                      </div>
-                    </div>
-                  </blockquote>
-                </div>
-                <p class="source" data-i18n="rename1989StatuteSource" data-i18n-html>Statute of the International Lenin Peace Prize, approved by the same resolution. <a href="http://pravo.levonevsky.org/baza/soviet/sssr1118.htm">Full text of the statute</a>.</p>
-              </article>
-            </div>
-            <div class="destalin-nav" id="rename-1989-nav">
-              <p class="destalin-caption" id="rename-1989-caption" data-i18n="rename1989CapPravda">By late 1989 the country was already deep in perestroika: shortages, political instability, and an internal crisis. Pravda printed only a short note, but the changes in politics and society did not leave the prize untouched</p>
-              <button type="button" class="destalin-next" id="rename-1989-next" data-i18n-aria="rename1989AskPravda" aria-label="So what did it say?">
-                <span class="destalin-next-label" id="rename-1989-next-label" data-i18n="rename1989AskPravda">So what did it say?</span>
-                <span class="destalin-next-hint" data-i18n="destalinClickHint">click to see</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </figure>
-    </section>
-
     <section id="births">
-      <div class="essay" data-slop data-i18n="mapEssay" data-i18n-html>
-        <p><strong>[нейрослоп] география рождений vs страна в указе; почему «регионы», а не только точки.</strong> The same decree says: citizens of any country, with no regard to political, religious, and racial differences. The map tests the geography in that sentence. It does not test the rest. Birth is not citizenship, and it is not the country that put a person forward. A prize that was a domestic honor of the Soviet Union would have piled its births up there.</p>
-        <p>The births pile up elsewhere. The largest numbers on record are France, 12, then Germany, 12, the United States, 9, and India, 6. Germany is one label in the file, with East and West not split. Russia and Ukraine together account for eight births. No other Soviet republic appears as a birth country. More than fifty birth countries are named, so the list is wide. Every recorded birth has coordinates on the map. The world of this prize is mostly a world of people born outside the state that signed it.</p>
-      </div>
       <div class="map-seq-block is-sticky" id="map-seq-block">
         <div class="map-seq-pin" id="map-seq-pin">
           <figure class="viz">
@@ -766,7 +740,6 @@
               </div>
             </div>
           </figure>
-          <p class="source chart-tech" id="map-seq-source"></p>
         </div>
         <div class="map-seq-steps" id="map-seq-steps" aria-hidden="true">
           <div class="map-seq-step" data-step="1"></div>
@@ -776,7 +749,7 @@
       </div>
     </section>
 
-    <section id="ghosts">
+    <section id="ghosts" hidden>
       <h2 data-i18n="hGhost">Ghost winners (draft)</h2>
       <div class="essay" data-slop data-i18n="ghostEssay" data-i18n-html>
         <p><strong>[нейрослоп] 8 спорных имён вне 161; почему не в основных графиках; архив R-9522.</strong> Eight names sit outside the portrait charts above. Louis Aragon, Funmilayo Ransome-Kuti, Hikmat Abu Zayd, Sam Nujoma, Charilaos Florakis, and Abdul Sattar Edhi appear on secondary lists, but this telling does not count them with the 161 until the paper trail is settled. Halldór Laxness is named for 1952 on some prize pages, though his Soviet award that year was the World Peace Council literary prize. Martin Andersen Nexø appears on incomplete lists and sat on the prize committee, but is not in a decree.</p>
@@ -788,7 +761,6 @@
           <h2><span class="fig-no" data-i18n="n9">Fig. 9.</span> <span data-i18n="capGhost">Not on this list?</span></h2>
         </header>
         <div class="ghost-wall" id="ghost-wall"></div>
-        <p class="source chart-tech" data-i18n="srcGhost">Each cell is one disputed name. Faces come from the English Wikipedia lead image, not from a Pravda decree plate. Archival documents will join this wall later.</p>
       </div>
       <div class="ghost-archive" id="ghost-archive"></div>
     </section>
@@ -799,30 +771,8 @@
       <div class="extra-case" id="extra-case"></div>
     </section>
 
-    <!-- Temporary parking for Cold War three-world charts (ex › toggles on Fig. 3 / 4). -->
-    <section id="worlds" class="worlds-park">
-      <h2 data-i18n="hWorlds">Cold War worlds (scratch)</h2>
-      <p class="lead" data-i18n="worldsParkNote">Parked here while we decide whether they belong in the main telling.</p>
-      <div class="viz">
-        <header class="figcap">
-          <h2 id="cap-world-occ" data-i18n="capOccWorld">Which “world” did they come from?</h2>
-        </header>
-        <div class="legend" id="world-occ-legend"></div>
-        <div class="clouds" id="world-clouds"></div>
-        <p class="source chart-tech" id="src-world-occ" data-i18n="srcOccWorld">Each cloud is a Cold War three-world reading of WINNER_COUNTRY.</p>
-      </div>
-      <div class="viz">
-        <header class="figcap">
-          <h2 id="cap-world-year" data-i18n="capYear">Which year did each person receive it?</h2>
-        </header>
-        <div class="legend" id="world-year-legend"></div>
-        <div class="chart" id="world-year-chart"></div>
-        <p class="source chart-tech" id="src-world-year" data-i18n="srcYearWorld">Marks colored by Cold War world.</p>
-      </div>
-    </section>
-
     <!-- Scratch pad: ideas and reference images not yet in the main telling. -->
-    <section id="drafts" class="drafts-park" data-draft>
+    <section id="drafts" class="drafts-park" data-draft hidden>
       <h2 data-i18n="hDrafts">Draft ideas</h2>
       <p class="lead" data-i18n="draftsParkNote">Parked here while we decide what belongs in the main telling.</p>
       <div class="essay" data-i18n="draftsList" data-i18n-html>
@@ -838,9 +788,9 @@
       </div>
       <figure class="medal-ba">
         <div class="medal-ba-stage">
-          <img class="medal-ba-img" src="../figures/stamp-lenin-1976.jpg" width="736" height="1024" alt="USSR postage stamp showing the International Lenin Peace Prize medal." data-i18n-alt="draftStampLeninAlt" style="--iw:736;--ir:218;--icx:338;--icy:434" loading="lazy">
+          <img class="medal-ba-img" src="../figures/postage-stamp-lenin-1976.jpg" width="736" height="1024" alt="USSR postage stamp showing the International Lenin Peace Prize medal." data-i18n-alt="draftStampLeninAlt" style="--iw:736;--ir:218;--icx:338;--icy:434" loading="lazy">
           <div class="medal-ba-fore">
-            <img class="medal-ba-img" src="../figures/stamp-stalin-1953.jpg" width="546" height="924" alt="USSR postage stamp showing the International Stalin Peace Prize medal." data-i18n-alt="draftStampStalinAlt" style="--iw:546;--ir:147;--icx:261;--icy:575" loading="lazy">
+            <img class="medal-ba-img" src="../figures/postage-stamp-stalin-1953.jpg" width="546" height="924" alt="USSR postage stamp showing the International Stalin Peace Prize medal." data-i18n-alt="draftStampStalinAlt" style="--iw:546;--ir:147;--icx:261;--icy:575" loading="lazy">
           </div>
           <div class="medal-ba-rule" aria-hidden="true"></div>
           <span class="medal-ba-tag is-before" data-i18n="draftMedalBaBefore">Stalin, 1953</span>
@@ -851,7 +801,78 @@
       </figure>
     </section>
 
-    <section class="footnotes" id="footnotes" data-draft aria-labelledby="fn-list-title">
+    <section id="data">
+      <h2 data-i18n="hData">The data</h2>
+      <div class="data-wall">
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1951_97-p1.jpg" width="220" height="320" alt="Pravda, 1951, no. 97, page 1" loading="lazy" decoding="async"><span class="data-year">1951</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1951_355-p1.jpg" width="220" height="320" alt="Pravda, 1951, no. 355, page 1" loading="lazy" decoding="async"><span class="data-year">1951</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1952_356-p1.jpg" width="220" height="316" alt="Pravda, 1952, no. 356, page 1" loading="lazy" decoding="async"><span class="data-year">1952</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1953_355-p1.jpg" width="220" height="321" alt="Pravda, 1953, no. 355, page 1" loading="lazy" decoding="async"><span class="data-year">1953</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1954_355-p1.jpg" width="220" height="320" alt="Pravda, 1954, no. 355, page 1" loading="lazy" decoding="async"><span class="data-year">1954</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1955_355-p1.jpg" width="220" height="321" alt="Pravda, 1955, no. 355, page 1" loading="lazy" decoding="async"><span class="data-year">1955</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1958_1-p1.jpg" width="220" height="323" alt="Pravda, 1958, no. 1, page 1" loading="lazy" decoding="async"><span class="data-year">1958</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1958_150-p1.jpg" width="220" height="317" alt="Pravda, 1958, no. 150, page 1" loading="lazy" decoding="async"><span class="data-year">1958</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1959_121-p1.jpg" width="220" height="322" alt="Pravda, 1959, no. 121, page 1" loading="lazy" decoding="async"><span class="data-year">1959</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1960_125-p1.jpg" width="220" height="316" alt="Pravda, 1960, no. 125, page 1" loading="lazy" decoding="async"><span class="data-year">1960</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1961_121-p2.jpg" width="220" height="319" alt="Pravda, 1961, no. 121, page 2" loading="lazy" decoding="async"><span class="data-year">1961</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1962_121-p2.jpg" width="220" height="321" alt="Pravda, 1962, no. 121, page 2" loading="lazy" decoding="async"><span class="data-year">1962</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1963_121-p2.jpg" width="220" height="321" alt="Pravda, 1963, no. 121, page 2" loading="lazy" decoding="async"><span class="data-year">1963</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1964_122-p2.jpg" width="220" height="321" alt="Pravda, 1964, no. 122, page 2" loading="lazy" decoding="async"><span class="data-year">1964</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1965_121-p2.jpg" width="220" height="320" alt="Pravda, 1965, no. 121, page 2" loading="lazy" decoding="async"><span class="data-year">1965</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1966_121-p3.jpg" width="220" height="321" alt="Pravda, 1966, no. 121, page 3" loading="lazy" decoding="async"><span class="data-year">1966</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1967_121-p3.jpg" width="220" height="319" alt="Pravda, 1967, no. 121, page 3" loading="lazy" decoding="async"><span class="data-year">1967</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1968_122-p3.jpg" width="220" height="311" alt="Pravda, 1968, no. 122, page 3" loading="lazy" decoding="async"><span class="data-year">1968</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1970_107-p3.jpg" width="220" height="321" alt="Pravda, 1970, no. 107, page 3" loading="lazy" decoding="async"><span class="data-year">1970</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1972_122-p4.jpg" width="220" height="319" alt="Pravda, 1972, no. 122, page 4" loading="lazy" decoding="async"><span class="data-year">1972</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1973_121-p1.jpg" width="220" height="293" alt="Pravda, 1973, no. 121, page 1" loading="lazy" decoding="async"><span class="data-year">1973</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1975_121-p4.jpg" width="220" height="313" alt="Pravda, 1975, no. 121, page 4" loading="lazy" decoding="async"><span class="data-year">1975</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1977_121-p4.jpg" width="220" height="320" alt="Pravda, 1977, no. 121, page 4" loading="lazy" decoding="async"><span class="data-year">1977</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1979_121-p4.jpg" width="220" height="311" alt="Pravda, 1979, no. 121, page 4" loading="lazy" decoding="async"><span class="data-year">1979</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1980_122-p4.jpg" width="220" height="322" alt="Pravda, 1980, no. 122, page 4" loading="lazy" decoding="async"><span class="data-year">1980</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1983_121-p4.jpg" width="220" height="325" alt="Pravda, 1983, no. 121, page 4" loading="lazy" decoding="async"><span class="data-year">1983</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1985_121-p4.jpg" width="220" height="319" alt="Pravda, 1985, no. 121, page 4" loading="lazy" decoding="async"><span class="data-year">1985</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1987_121-p4.jpg" width="220" height="320" alt="Pravda, 1987, no. 121, page 4" loading="lazy" decoding="async"><span class="data-year">1987</span></div>
+        <div class="data-cell"><img src="../figures/data-pages/thumbs/1990_151-p1.jpg" width="220" height="324" alt="Pravda, 1990, no. 151, page 1" loading="lazy" decoding="async"><span class="data-year">1990</span></div>
+      </div>
+      <div class="essay">
+        <p data-i18n="dataLorem1" data-i18n-html>Основным источником данных был полный архив советской газеты «Правда». Для цикла подготовки данных были размечены старые газеты вручную и с помощью <a href="https://github.com/PADDLEPADDLE/PADDLEOCR">PaddleOCR-VL-1.6</a>, ведущей на сегодня Visual-Language-Model для задач Optical Character Recognition и Complex Semantic Layout Analysis.</p>
+        <p data-i18n="dataLorem2">Указы о награждениях международной премией публиковались в газете дословно. Обычно из номера можно узнать год награждения, фамилию и имя, страну аффилиации и короткую выжимку биографии. Для сбора и проверки дополнительных данных, таких как точное место рождения, даты рождения и смерти, мы использовали AI-агентов, которые обходили их и сверяли с массивом данных от фонда Викимедиа - Википедия и Викиданные на всех доступных языках. Дополнительно мы просили агентов выделить биографические справки - род занятий, страну деятельности, где возможно. Другие первичные источники, например архив Комитета по Международным Ленинским премиям мира, 1949-1991 (Ф. Р-9522, 1 оп., 194 ед. хр., крайние даты: 1949-1991, Государственный архив Российской Федерации) вероятно до сих пор не оцифрованы - но некоторые работы онлайн показывают, что кроме текста указов там также хранятся стенограммы совещаний наградных комитетов. Другие вторичные источники, такие как Ежегодники Большой советской энциклопедии за все годы, практически недоступны онлайн и иногда содержат фактические ошибки.</p>
+      </div>
+      <div class="data-strips">
+        <figure class="data-strip" id="data-1953">
+          <div class="data-sheet">
+            <img src="../figures/data-pages/strips/1953.jpg" width="1280" height="1866" alt="Pravda, 21 December 1953, page 1, the decree awarding the prize for 1953." data-i18n-alt="dataStrip1953Alt" loading="lazy" decoding="async">
+            <svg class="data-boxes" viewBox="0 0 2431 3542" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="854" y="589" width="292" height="506"><title>депутат Национального собрания (Франция)</title></rect>
+              <rect x="1145" y="591" width="306" height="504"><title>член Совета штатов парламента Индии</title></rect>
+              <rect x="1451" y="588" width="299" height="491"><title>священник (Италия)</title></rect>
+              <rect x="1750" y="588" width="299" height="491"><title>депутат парламента (Бельгия)</title></rect>
+              <rect x="2050" y="586" width="290" height="495"><title>писатель (США)</title></rect>
+              <rect x="854" y="1098" width="298" height="509"><title>профессор Лондонского университета (Англия)</title></rect>
+              <rect x="1153" y="1101" width="298" height="488"><title>писатель (Польша)</title></rect>
+              <rect x="1452" y="1102" width="298" height="488"><title>писатель (Чили)</title></rect>
+              <rect x="1751" y="1103" width="292" height="484"><title>доктор медицины (Швеция)</title></rect>
+              <rect x="2040" y="1105" width="297" height="502"><title>секретарь Всесоюзного Центрального Совета профсоюзов (СССР)</title></rect>
+            </svg>
+          </div>
+        </figure>
+        <figure class="data-strip" id="data-1977">
+          <div class="data-sheet">
+            <img src="../figures/data-pages/strips/1977-1978.jpg" width="1280" height="1805" alt="Pravda, 1 May 1979, page 4, the decree awarding the prize for 1977–1978." data-i18n-alt="dataStrip1977Alt" loading="lazy" decoding="async">
+            <svg class="data-boxes" viewBox="0 0 2419 3411" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="949" y="165" width="230" height="387"><title>общественному деятелю, члену Президиума Правления Германской компартии (ФРГ)</title></rect>
+              <rect x="1179" y="165" width="232" height="391"><title>общественной деятельнице, президенту Международной демократической Федерации женщин (Австралия)</title></rect>
+              <rect x="1411" y="165" width="229" height="391"><title>общественной деятельнице (США)</title></rect>
+              <rect x="1640" y="166" width="229" height="393"><title>общественному деятелю, президенту Индийско-Советского культурного общества (Индия)</title></rect>
+              <rect x="1869" y="166" width="235" height="393"><title>архитектору, общественной и государственной деятельнице (ПНР)</title></rect>
+              <rect x="2104" y="160" width="232" height="399"><title>общественной деятельнице, председателю Федерации кубанских женщин (Куба)</title></rect>
+            </svg>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="footnotes" id="footnotes" aria-labelledby="fn-list-title">
       <h2 id="fn-list-title" data-i18n="fnListTitle">Footnotes</h2>
       <ol>
         <li id="fn-1">
@@ -898,39 +919,20 @@
           <span data-i18n="fn11" data-i18n-html>“2 in 3” is the middle two-thirds of the list by age on the announcement day: from the 16.7th percentile (one-sixth from the young end) to the 83.3rd (one-sixth from the old end). The dashed marks on the chart are those percentile ages; the middle dashed line is the mean.</span>
           <a class="footnotes-back" href="#fnref-11" data-i18n="fnBackLink">To the text</a>
         </li>
+        <li id="fn-12">
+          <span data-i18n="fn12" data-i18n-html>Under Soviet law, full power belonged to the Soviets (parliaments, representative bodies), and the Western separation of powers was considered a “bourgeois” relic. It was held that in a “classless society” the whole people had a single interest.</span>
+          <a class="footnotes-back" href="#fnref-12" data-i18n="fnBackLink">To the text</a>
+        </li>
       </ol>
     </section>
-    <footer class="methodology" id="method" data-draft>
-      <h2 data-i18n="methTitle">Methodology</h2>
-      <ol>
-        <li data-i18n="meth1" data-i18n-html>Primary source for the list: scanned issues of <em>Pravda</em>, read decree by decree. Secondary checks: year-by-year lists on the prize pages in <a target="_blank" rel="noopener noreferrer" href="https://de.wikipedia.org/wiki/Internationaler_Lenin-Friedenspreis">German</a>, <a target="_blank" rel="noopener noreferrer" href="https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D1%8F_%C2%AB%D0%97%D0%B0_%D1%83%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BC%D0%B8%D1%80%D0%B0_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B0%D0%BC%D0%B8%C2%BB">Russian</a>, and <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Lenin_Peace_Prize">English</a> Wikipedia; the Yearbook of the Great Soviet Encyclopedia (Ежегодник Большой советской энциклопедии); and a database of the archive of the Committee on the International Lenin Peace Prizes, 1949-1991 (<a target="_blank" rel="noopener noreferrer" href="https://guides.rusarchives.ru/terms/6/346/mezhdunarodnye-otnosheniya">fond R-9522, 1 inventory, 194 files, extreme dates 1949-1991, State Archive of the Russian Federation</a>).</li>
-        <li data-i18n="meth2" data-i18n-html>Where a Wikipedia footnote or encyclopedia year-list points to a decree, the issue is read in the scanned <em>Pravda</em> archives and the paper is treated as decisive. Disagreements between language Wikipedias, the Yearbook of the Great Soviet Encyclopedia, and other online lists are held for the ghost section. Picasso and Niemeyer keep the years those pages give them when a matching decree line is still open. Fond R-9522 would be the fullest FOIA-like holding; that fund was not opened in person for this project.</li>
-        <li data-i18n="meth3">The prize year is the year named in the decree, not the day the medal was handed over.</li>
-        <li data-i18n="meth4">Stalin prizes for 1951-1955 were announced in December of that year. The 1950 prize was announced on 6 April 1951. Lenin prizes were usually announced around 1 May and named the previous year, or a span such as 1968-1969.</li>
-        <li data-i18n="meth5">Stalin laureates who later exchanged the medal for a Lenin medal are one row, under the Stalin prize.</li>
-        <li data-i18n="meth6">Occupation is the text before the first semicolon in the Wikidata list. Near-synonyms are not merged.</li>
-        <li data-i18n="meth7">Age is the exact fraction of a year between the birth date and the announcement date, not rounded to a whole year. If only the birth year is known, the mark stays on that whole year.</li>
-        <li data-i18n="meth8">The map places each person at the recorded birth coordinates. Shared points are drawn as a small ring. People with no coordinates are left off.</li>
-        <li data-i18n="meth9">Halldór Laxness, Martin Andersen Nexø, and names found only on incomplete lists are held for the ghost section. Laxness's 1952 Soviet prize was the World Peace Council literary prize. Nexø sat on the committee and is not in a decree.</li>
-        <li data-i18n="meth10">Biography, occupation, and coordinates come from Wikidata. Arthur Moulton's birth place follows his English Wikipedia infobox. John Hanly Morgan has no Wikidata item; his dates and New Albany birthplace come from a Unitarian Universalist Ministers Association obituary. A few other birth places without Wikidata coordinates (Thakin Kodaw Hmaing, Ragnar Forbech, Udakendawala Siri Saranankara Thero, Peter Ayodele Curtis Joseph, Hikmat Abu Zayd, Gordon Schaffer) are filled from Wikipedia or local gazetteers. Schaffer's place is Clapham, South London, where Wikipedia says he grew up.</li>
-        <li data-i18n="meth11">Headlines in the title wall are generated, not copied from Pravda. The exception is five lines from 19-21 December 1949, the decree on the Stalin Prizes, and «События в Корее» from Pravda, 3 November 1950, no. 307 (11779), which stays in the wall. The date and issue at the side change with the red event then in view. Issue numbers are counted from 18 December 1949, no. 352 (11459), and are not an archival record.</li>
-        <li data-i18n="meth12">Charts before the ghost section count only the 161 laureates who have a portrait file here. The eight without decree portraits are held for that closing section.</li>
-      </ol>
-    </footer>
+
     <details class="dev-controls" open>
       <summary>dev controls</summary>
       <button type="button" class="dev-plain-toggle" id="dev-plain-toggle" aria-pressed="false">dev: drop section colors</button>
-      <button type="button" class="dev-plain-toggle" id="dev-tech-toggle" aria-pressed="false">dev: drop chart tech notes</button>
-      <button type="button" class="dev-plain-toggle" id="dev-press-click-toggle" aria-pressed="false">dev: press titles clickable</button>
       <button type="button" class="dev-plain-toggle" id="dev-extra-reset">dev: reset extra gamification</button>
       <nav class="dev-hero-mode" id="display-font" aria-label="Header font">
         <button type="button" class="dev-plain-toggle" data-header-font="belozerov">header: Belozerov SP</button>
         <button type="button" class="dev-plain-toggle" data-header-font="pravda">header: Pravda Newspaper</button>
-      </nav>
-      <nav class="dev-hero-mode" id="hero-mode" aria-label="Hero mode">
-        <button type="button" class="dev-plain-toggle" data-hero-mode="wall">hero: wall</button>
-        <button type="button" class="dev-plain-toggle" data-hero-mode="hex">hero: hex</button>
-        <button type="button" class="dev-plain-toggle" data-hero-mode="dove">hero: dove</button>
       </nav>
     </details>
   </div>
@@ -956,13 +958,13 @@
   <script src="press-sample.js"></script>
   <script src="js/data/people.js"></script>
   <script src="js/data/portraits.js"></script>
+  <script src="js/data/wiki-views.js"></script>
   <script src="js/data/pravda_occupations.js"></script>
   <script src="js/data/pravda_countries.js"></script>
   <script src="js/shared/palette.js"></script>
   <script src="js/shared/hex.js"></script>
   <script src="js/shared/shape-pack.js"></script>
   <script src="js/shared/marks.js"></script>
-  <script src="js/shared/world.js"></script>
   <script src="js/shared/beeswarm.js"></script>
   <script src="js/shared/lazy.js"></script>
   <script src="sections/hero/hero-marks.js"></script>
@@ -989,7 +991,6 @@
   <script src="sections/extra-gamification/extra-gamification.js"></script>
   <script src="sections/footnotes/footnotes.js"></script>
   <script src="sections/drafts/drafts.js"></script>
-  <script src="sections/method/method.js"></script>
   <script src="sections/press/press.js"></script>
   <script src="sections/toc/toc.js"></script>
   <script src="js/shared/section-fade.js"></script>

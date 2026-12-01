@@ -240,44 +240,6 @@ function renderPressRain(byYear) {
     column.appendChild(view);
     rain.appendChild(column);
   });
-  bindPressRainClicks();
-}
-
-function bindPressRainClicks() {
-  var rain = document.getElementById("press-rain");
-  if (!rain || rain.dataset.clickBound === "1") return;
-  rain.dataset.clickBound = "1";
-  rain.addEventListener("click", function (event) {
-    if (!document.documentElement.hasAttribute("data-dev-press-click")) return;
-    var line = event.target.closest(".press-rain-line.is-hot");
-    if (!line || !rain.contains(line)) return;
-    pressJumpToTitle(line.dataset.ru, line.dataset.iso);
-  });
-}
-
-function pressJumpToTitle(ru, iso) {
-  if (!ru) return;
-  var index = -1;
-  var i;
-  for (i = 0; i < pressEvents.length; i++) {
-    if (pressEvents[i].dataset.ru === ru) {
-      index = i;
-      break;
-    }
-  }
-  if (index >= 0) {
-    var section = document.getElementById("prize");
-    if (!section) return;
-    var target = index * pressStep + pressStep * 0.45;
-    var top = window.scrollY + section.getBoundingClientRect().top + target - 16;
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    return;
-  }
-  // Wall-only titles (e.g. Korea): update the issue line without a foreground zoom.
-  if (iso) syncIssue(iso);
-  document.querySelectorAll(".press-rain-line.is-hot").forEach(function (line) {
-    line.classList.toggle("is-live", line.dataset.ru === ru);
-  });
 }
 
 function renderPress() {

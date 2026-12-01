@@ -46,7 +46,6 @@ function narrowSeatLabel(key, fallback) {
 
 function renderMapSequence() {
   var chart = document.getElementById("map-seq-chart");
-  var source = document.getElementById("map-seq-source");
   if (!chart) return;
   if (typeof MAP_SQUARE_UNITS === "undefined") return;
 
@@ -126,8 +125,6 @@ function renderMapSequence() {
       hot: meta.hot
     });
   });
-
-  if (source) source.textContent = mapSeqSource();
 
   var PI = Math.PI;
   var RAD = PI / 180;
@@ -1922,21 +1919,4 @@ function renderMapSequence() {
     syncFacetLabelSizes();
   });
   syncFromScroll();
-}
-
-function mapSeqSource() {
-  var narrow = mapSeqNarrow();
-  if (lang === "ru") {
-    return (narrow
-      ? "Скролл по рис. 8 поднимает подписи снизу вверх, затем сменяет стадию. "
-      : "Скролл по рис. 8 ведёт стопки слева направо, затем сменяет стадию. ") +
-      "Состояния 1-2: координаты рождения и региональные бины. Состояние 3: страна из подписи «Правды». " +
-      "Кто сменил регион, заливается красным. Проекция: " +
-      (narrow ? "равнопромежуточная в овальных фреймах континентов." : "Меркатор.");
-  }
-  return (narrow
-    ? "Scrolling through Fig. 8 lifts the notes up from below, then changes stage. "
-    : "Scrolling through Fig. 8 walks the stacks left→right, then changes stage. ") +
-    "States 1-2: birth coordinates and regional bins. State 3: Pravda’s country line. Movers fill red. Projection: " +
-    (narrow ? "equirectangular continent frames." : "Mercator.");
 }

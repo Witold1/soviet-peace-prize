@@ -1,12 +1,5 @@
 var YEAR_AXIS_LABELS = [];
 var YEAR_AXIS = null;
-var YEAR_SCROLL = {
-  women: 0,
-  year: "",
-  peakWorld: "",
-  peakCount: 0,
-  mode: "span"
-};
 var YEARS_MODE_KEY = "laureates-years-mode";
 
 // Fig. 4 scrolly: squares, stretched spans, then the announcement chart.
@@ -25,10 +18,6 @@ function syncYearsModeControls() {
   } catch (err) {}
 }
 
-function yearColorMode() {
-  return "gender";
-}
-
 function yearFillOf(person) {
   return person.gender === "female" ? FEMALE : MALE;
 }
@@ -44,18 +33,6 @@ function sortYearStack(a, b) {
 
 function paintYearMark(node, person) {
   paintMark(node, person, yearFillOf(person), yearHotOf(person));
-}
-
-function yearChartAriaKey() {
-  return "yearAria";
-}
-
-function yearSourceKey() {
-  return "srcYearSpan";
-}
-
-function yearCaptionKey() {
-  return "capYear";
 }
 
 function yearSmooth(t) {
@@ -384,49 +361,16 @@ function syncYears() {
 }
 
 function refreshYearCopy() {
-  var lead = document.getElementById("year-lead");
-  if (lead && YEAR_SCROLL.year) {
-    lead.style.minHeight = "";
-    lead.textContent = yearLead({
-      women: YEAR_SCROLL.women,
-      year: YEAR_SCROLL.year,
-      color: yearColorMode(),
-      peakWorld: YEAR_SCROLL.peakWorld,
-      peakCount: YEAR_SCROLL.peakCount
-    });
-  }
   var cap = document.getElementById("cap-year");
-  if (cap) {
-    cap.setAttribute("data-i18n", "capYear");
-    cap.textContent = t("capYear");
-  }
-  syncYearColorChrome();
-}
-
-function syncYearColorChrome() {
-  var legend = document.getElementById("year-legend");
-  if (!legend) return;
-  legend.replaceChildren();
-  [["female", "female"], ["male", "male"]].forEach(function (row) {
-    var item = document.createElement("span");
-    var swatch = document.createElement("i");
-    swatch.className = "swatch sq " + row[0];
-    item.appendChild(swatch);
-    item.appendChild(document.createTextNode(" "));
-    var label = document.createElement("span");
-    label.textContent = t(row[1]);
-    item.appendChild(label);
-    legend.appendChild(item);
-  });
+  if (!cap) return;
+  cap.setAttribute("data-i18n", "capYear");
+  cap.textContent = t("capYear");
 }
 
 function renderYears() {
-  if (typeof beforeRenderYears === "function") beforeRenderYears();
-  syncYearColorChrome();
   document.getElementById("year-chart").replaceChildren();
   YEAR_AXIS_LABELS = [];
   YEAR_AXIS = null;
-  YEAR_SCROLL.mode = "span";
   YEAR_ASM = { marks: [], ribbons: [], notes: null, lower: null, svg: null, ariaKey: "", vertical: false };
   if (typeof announceEvents === "function") ANNOUNCE_EVENTS = announceEvents();
 
@@ -439,16 +383,6 @@ function renderYears() {
     return a[1][0].yearStart - b[1][0].yearStart || a[0].localeCompare(b[0]);
   });
 
-  let busiest = cohorts[0];
-  cohorts.forEach(function (entry) {
-    const women = entry[1].filter(function (person) { return person.gender === "female"; }).length;
-    const best = busiest[1].filter(function (person) { return person.gender === "female"; }).length;
-    if (women > best) busiest = entry;
-  });
-
-  YEAR_SCROLL.women = busiest[1].filter(function (person) { return person.gender === "female"; }).length;
-  YEAR_SCROLL.year = shortYear(busiest[0]);
-  if (typeof afterYearCohorts === "function") afterYearCohorts(cohorts);
   refreshYearCopy();
 
   if (typeof yearChartNarrow === "function" && yearChartNarrow()) renderYearsVertical(cohorts);
@@ -495,7 +429,7 @@ function renderYearsTimeline(cohorts) {
   svg.setAttribute("height", String(height));
   svg.setAttribute("class", "wide year-assemble");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", t(yearChartAriaKey()));
+  svg.setAttribute("aria-label", t("yearAria"));
   svg.appendChild(yearHatchDefs());
   YEAR_AXIS.svg = svg;
 
@@ -685,7 +619,7 @@ function renderYearsVertical(cohorts) {
   svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("class", "wide year-assemble is-vertical");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", t(yearChartAriaKey()));
+  svg.setAttribute("aria-label", t("yearAria"));
   svg.style.width = "100%";
   svg.style.height = maxH.toFixed(1) + "px";
   svg.style.maxWidth = "100%";

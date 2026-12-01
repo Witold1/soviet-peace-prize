@@ -21,13 +21,17 @@ var heroChartH0 = 0;
 var heroChartH1 = 0;
 // Canvas flight duration - feel, not a per-frame DOM cost.
 var HERO_MORPH_MS = 1350;
-// Morph ~halfway; the second half is mostly for the caption ride.
-var HERO_MORPH_PROGRESS = 0.4;
-var HERO_TRACK_VH = 420;
+// Equal rows, then one step where faces shrink with Wikipedia page views,
+// then the dove. Cuts are fractions of the sticky travel, not of the track.
+var HERO_FAME_START = 0.3;
+var HERO_FAME_DONE = 0.38;
+var HERO_MORPH_PROGRESS = 0.535;
+var HERO_TRACK_VH = 530;
+// Smallest face still reads as a portrait. Side length is the square root of views,
+// so the area of the portrait tracks the count.
+var HERO_FAME_MIN = 0.34;
 // Flat-top regular hex bbox: width:height = 2:√3 (same as Fig. 3 / hex.js).
 var HERO_HEX_ASPECT = Math.sqrt(3) / 2;
-var HERO_MODE_KEY = "laureates-hero-mode";
-
 function heroReduced() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -431,7 +435,7 @@ var heroScrubbing = false;
 function buildHeroScrub() {
   var host = document.getElementById("hero-scrub-marks");
   if (!host) return;
-  var cuts = [0, HERO_MORPH_PROGRESS, 1];
+  var cuts = [0, HERO_FAME_START, HERO_MORPH_PROGRESS, 1];
   var key = cuts.join(",");
   if (host.dataset.cuts !== key) {
     host.dataset.cuts = key;
@@ -496,10 +500,88 @@ function paintHeroScrub(p) {
   if (input && !heroScrubbing) input.value = String(Math.round(p * 1000));
 }
 
+var heroFameQuant = -1;
+
+function heroEnsureFame() {
+  if (!heroMarks.length || heroMarks[0].fame != null) return;
+  heroFameQuant = -1;
+  var max = 0;
+  for (var i = 0; i < heroMarks.length; i++) {
+    var views = heroMarks[i].views || 0;
+    if (views > max) max = views;
+  }
+  if (!(max > 0)) {
+    for (var z = 0; z < heroMarks.length; z++) heroMarks[z].fame = 1;
+    return;
+  }
+  for (var j = 0; j < heroMarks.length; j++) {
+    var count = heroMarks[j].views || 0;
+    var t = count > 0 ? Math.sqrt(count / max) : 0;
+    if (t > 1) t = 1;
+    heroMarks[j].fame = HERO_FAME_MIN + (1 - HERO_FAME_MIN) * t;
+  }
+}
+
+function heroFameAmount(progress) {
+  var span = HERO_FAME_DONE - HERO_FAME_START;
+  if (span <= 0) return progress >= HERO_FAME_DONE ? 1 : 0;
+  return heroSmooth(heroClamp01((progress - HERO_FAME_START) / span));
+}
+
+function heroPaintFame(amount) {
+  heroEnsureFame();
+  amount = heroClamp01(amount == null ? 0 : amount);
+  var quant = Math.round(amount * 40);
+  if (quant === heroFameQuant) return;
+  heroFameQuant = quant;
+  for (var i = 0; i < heroMarks.length; i++) {
+    var target = heroMarks[i].fame == null ? 1 : heroMarks[i].fame;
+    var scale = heroLerp(1, target, amount);
+    heroMarks[i].el.style.setProperty("--fame", scale.toFixed(4));
+  }
+}
+
+function heroPaintFameSlip(progress) {
+  var host = document.getElementById("hero-slips");
+  if (!host) return;
+  var slip = host.querySelector(".chronicle-slip");
+  if (!slip) return;
+  if (heroReduced() || heroMode() === "wall") {
+    slip.style.opacity = "0";
+    return;
+  }
+  var span = HERO_MORPH_PROGRESS - HERO_FAME_START;
+  var local = span > 0 ? (progress - HERO_FAME_START) / span : 0;
+  var travel = Math.max(160, host.clientHeight || 0);
+  var shift;
+  var opacity;
+  if (local < 0) {
+    shift = travel;
+    opacity = 0;
+  } else if (local > 1) {
+    shift = -travel;
+    opacity = 0;
+  } else if (typeof ageCardShift === "function" && typeof ageCardOpacity === "function") {
+    shift = ageCardShift(local, travel);
+    opacity = ageCardOpacity(local);
+  } else {
+    shift = 0;
+    opacity = 1;
+  }
+  slip.style.transform = "translate(-50%, -50%) translateY(" + shift.toFixed(2) + "px)";
+  slip.style.opacity = opacity.toFixed(3);
+  var live = opacity > 0.15 && local >= 0 && local <= 1;
+  slip.classList.toggle("is-live", live);
+  if (live) slip.removeAttribute("aria-hidden");
+  else slip.setAttribute("aria-hidden", "true");
+}
+
 function heroDriveFromScroll(section) {
   var progress = heroTrackProgress();
   buildHeroScrub();
   paintHeroScrub(progress);
+  heroPaintFame(heroFameAmount(progress));
+  heroPaintFameSlip(progress);
   // Caption tracks scroll even while the dove morph is in flight.
   heroPaintCountRide(heroCountRideT(progress));
   if (heroMorphing) return;
@@ -561,46 +643,8 @@ function heroFitGrid(width, gap, count, budgetH) {
   return { cols: cols, cell: cell, rows: rows, gridH: gridH };
 }
 
-function heroModeFromQuery() {
-  try {
-    var query = new URLSearchParams(window.location.search).get("hero");
-    if (query === "wall" || query === "hex" || query === "dove") return query;
-  } catch (err) {}
-  return "";
-}
-
 function heroMode() {
-  var fromQuery = heroModeFromQuery();
-  if (fromQuery) return fromQuery;
-  try {
-    var saved = localStorage.getItem(HERO_MODE_KEY);
-    if (saved === "wall" || saved === "hex" || saved === "dove") return saved;
-  } catch (err) {}
   return "dove";
-}
-
-function setHeroMode(next) {
-  var mode = next === "wall" || next === "hex" || next === "dove" ? next : "dove";
-  try { localStorage.setItem(HERO_MODE_KEY, mode); } catch (err) {}
-  try {
-    var url = new URL(window.location.href);
-    if (mode === "dove") url.searchParams.delete("hero");
-    else url.searchParams.set("hero", mode);
-    history.replaceState(null, "", url);
-  } catch (err) {}
-  document.documentElement.setAttribute("data-hero-mode", mode);
-  syncHeroModeControls();
-  renderHero();
-}
-
-function syncHeroModeControls() {
-  var mode = heroMode();
-  document.documentElement.setAttribute("data-hero-mode", mode);
-  document.querySelectorAll("[data-hero-mode]").forEach(function (button) {
-    var id = button.getAttribute("data-hero-mode");
-    if (id === mode) button.setAttribute("aria-current", "true");
-    else button.removeAttribute("aria-current");
-  });
 }
 
 function renderHero() {
@@ -629,16 +673,3 @@ function syncHero() {
   if (mode === "hex") return heroHexSync();
   return heroDoveSync();
 }
-
-(function bindHeroModeControls() {
-  var nav = document.getElementById("hero-mode");
-  if (!nav) return;
-  syncHeroModeControls();
-  nav.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-hero-mode]");
-    if (!button) return;
-    var next = button.getAttribute("data-hero-mode");
-    if (!next || next === heroMode()) return;
-    setHeroMode(next);
-  });
-})();

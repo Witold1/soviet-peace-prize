@@ -279,7 +279,6 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
 
 .destalin-page {
   position: relative;
-  border: 1px solid var(--line);
   background: #fff;
 }
 
@@ -468,7 +467,6 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
   position: relative;
   overflow: hidden;
   aspect-ratio: 3680 / 5317;
-  border: 1px solid var(--line);
   background: #fff;
 }
 
@@ -524,9 +522,10 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
   padding: 0;
   border: 0;
   border-radius: 0.05em;
-  background: transparent;
+  background: #ffe500;
   color: #1a1a1a;
   opacity: 1;
+  isolation: isolate;
   cursor: pointer;
   pointer-events: auto;
 }
@@ -536,11 +535,16 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-color: #ffe14a;
-  opacity: 0.46;
+  background-color: transparent;
+  background-image: var(--scan);
+  background-repeat: no-repeat;
+  background-size: calc(100% / var(--w)) calc(100% / var(--h));
+  background-position:
+    calc(var(--x) / (1 - var(--w)) * 100%)
+    calc(var(--y) / (1 - var(--h)) * 100%);
+  opacity: 0.8;
   mix-blend-mode: multiply;
   pointer-events: none;
-  transition: opacity 0.2s ease;
 }
 
 .ukaz-annot-text {
@@ -570,7 +574,7 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
 
 .ukaz-annot:hover::before,
 .ukaz-annot:focus-visible::before {
-  opacity: 0.62;
+  opacity: 0.8;
 }
 
 .ukaz-annot:focus-visible {
@@ -583,7 +587,7 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
 }
 
 .ukaz-annot.is-active::before {
-  opacity: 0.68;
+  opacity: 0.8;
 }
 
 .ukaz-annot.is-active .ukaz-annot-text {
@@ -726,6 +730,421 @@ html[lang="en"] .ukaz-copy::after { content: "\201D"; }
 .doc figcaption,
 #rename-1989-fig > .source {
   margin: 0.75rem 0 0;
+}
+
+.chronicle-scrolly.is-sticky .chronicle-pin {
+  position: sticky;
+  /* Spare viewport is split above and below the 58vh frame, so the
+     block sits in the middle instead of on the top or bottom edge.
+     When the frame no longer fits, it stays at the top. */
+  top: max(16px, calc((100svh - 58svh - 4.5rem) / 2));
+  bottom: auto;
+  z-index: 1;
+  background: var(--bg);
+}
+
+.chronicle-scrolly:not(.is-sticky) .chronicle-scrub {
+  display: none;
+}
+
+.chronicle-scrub {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 0.95rem;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+}
+
+.chronicle-scrub-bar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 26, 0.72);
+  background: rgba(26, 26, 26, 0.14);
+  pointer-events: none;
+}
+
+.chronicle-scrub-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--chronicle-t, 0%);
+  background: rgba(26, 26, 26, 0.82);
+  transition: width 90ms linear;
+}
+
+.chronicle-scrub.is-scrubbing .chronicle-scrub-fill {
+  transition: none;
+}
+
+.chronicle-scrub-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chronicle-scrub-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  margin-left: -3.5px;
+  box-sizing: border-box;
+  background: #fce5cd;
+  border-left: 1px solid rgba(26, 26, 26, 0.55);
+  border-right: 1px solid rgba(26, 26, 26, 0.55);
+}
+
+html[data-dev-plain] .chronicle-scrub-mark {
+  background: var(--bg);
+}
+
+.chronicle-scrub-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chronicle-scrub-input:focus-visible {
+  outline: 1px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.chronicle-scrub-input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.chronicle-scrub-input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.chronicle-scrub-input::-moz-range-progress {
+  background: transparent;
+}
+
+.chronicle-scrub-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.chronicle-scrub-input::-moz-range-thumb {
+  width: 1px;
+  height: 1px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-display="phone"] .chronicle-scrub {
+  height: 0.75rem;
+}
+
+.chronicle-frame {
+  position: relative;
+}
+
+.chronicle-scrolly.is-sticky .chronicle-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(58vh, 58svh);
+}
+
+.chronicle-scrolly.is-sticky #founding,
+.chronicle-scrolly.is-sticky #founding .destalin-stage,
+.chronicle-scrolly.is-sticky #founding .destalin-panel.is-current,
+.chronicle-scrolly.is-sticky #destalin,
+.chronicle-scrolly.is-sticky #destalin .destalin-stage,
+.chronicle-scrolly.is-sticky #destalin .destalin-carousel,
+.chronicle-scrolly.is-sticky #destalin .destalin-panel.is-current,
+.chronicle-scrolly.is-sticky #destalin .destalin-panel.is-prev,
+.chronicle-scrolly.is-sticky #rename-1989,
+.chronicle-scrolly.is-sticky #rename-1989 .destalin-stage,
+.chronicle-scrolly.is-sticky #rename-1989 .destalin-carousel,
+.chronicle-scrolly.is-sticky #rename-1989 .destalin-panel.is-current,
+.chronicle-scrolly.is-sticky #rename-1989 .destalin-panel.is-prev {
+  width: 100%;
+  height: 100%;
+}
+
+.chronicle-scrolly.is-sticky #founding .destalin-page,
+.chronicle-scrolly.is-sticky #destalin .destalin-page,
+.chronicle-scrolly.is-sticky #rename-1989 .destalin-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.chronicle-scrolly.is-sticky #founding .ukaz,
+.chronicle-scrolly.is-sticky #founding .ukaz-text,
+.chronicle-scrolly.is-sticky #destalin .ukaz,
+.chronicle-scrolly.is-sticky #destalin .ukaz-text,
+.chronicle-scrolly.is-sticky #rename-1989 .ukaz,
+.chronicle-scrolly.is-sticky #rename-1989 .ukaz-text {
+  width: 100%;
+  height: 100%;
+}
+
+.chronicle-scrolly.is-sticky #ukaz-loupe,
+.chronicle-scrolly.is-sticky #destalin .ukaz-loupe,
+.chronicle-scrolly.is-sticky #rename-1989 .ukaz-loupe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.chronicle-scrolly.is-sticky #ukaz-loupe .ukaz-view,
+.chronicle-scrolly.is-sticky #destalin .ukaz-view,
+.chronicle-scrolly.is-sticky #rename-1989 .ukaz-view {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.chronicle-scrolly.is-sticky #ukaz-loupe .ukaz-view {
+  aspect-ratio: 3680 / 5317;
+}
+
+.chronicle-scrolly.is-sticky .ukaz.is-open.is-column .ukaz-zoom,
+.chronicle-scrolly.is-sticky .ukaz-original {
+  display: none;
+}
+
+.chronicle-scrolly.is-sticky .ukaz-side {
+  pointer-events: none;
+  cursor: default;
+}
+
+.chronicle-scrolly.is-sticky #ukaz-loupe-death .ukaz-side,
+.chronicle-scrolly.is-sticky #ukaz-loupe-beria .ukaz-side,
+.chronicle-scrolly.is-sticky #ukaz-loupe-malenkov .ukaz-side,
+.chronicle-scrolly.is-sticky #ukaz-loupe-cult .ukaz-side,
+.chronicle-scrolly.is-sticky #ukaz-loupe-1956 .ukaz-side,
+.chronicle-scrolly.is-sticky #ukaz-loupe-1989-ukaz .ukaz-side,
+.chronicle-scrolly.is-sticky #ukaz-loupe-1989-statute .ukaz-side {
+  display: none;
+}
+
+.chronicle-scrolly.is-sticky .destalin-panel .destalin-page {
+  transition: opacity 0.7s ease;
+}
+
+.chronicle-scrolly.is-sticky .destalin-panel.is-current {
+  z-index: 1;
+}
+
+.chronicle-scrolly.is-sticky .destalin-panel.is-current .destalin-page {
+  opacity: 1;
+}
+
+.chronicle-scrolly.is-sticky .destalin-panel.is-prev {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.chronicle-scrolly.is-sticky .destalin-panel.is-prev .destalin-page {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chronicle-scrolly.is-sticky .destalin-panel .destalin-page {
+    transition: none;
+  }
+}
+
+.chronicle-scrolly.is-sticky .destalin-nav,
+.chronicle-scrolly.is-sticky .destalin-panel > .source {
+  display: none;
+}
+
+.chronicle-slips {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chronicle-scrolly:not(.is-sticky) .chronicle-slips {
+  display: none;
+}
+
+.chronicle-slip {
+  box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: max-content;
+  max-width: min(34rem, 88%);
+  margin: 0;
+  padding: 0.48rem 0.78rem;
+  border: 1px solid rgba(26, 26, 26, 0.62);
+  background: rgba(255, 255, 255, 0.94);
+  opacity: 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.chronicle-slip mark,
+.destalin-caption mark {
+  background: #ffe500;
+  color: inherit;
+  padding: 0 0.12em;
+}
+
+.chronicle-slip.is-live {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.chronicle-slip-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  text-align: center;
+}
+
+.chronicle-choice-ask {
+  display: block;
+}
+
+.chronicle-choice-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.chronicle-choice-actions button {
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+  color: #1a1a1a;
+  padding: 0.16rem 0.72rem;
+}
+
+.chronicle-choice-actions button:hover,
+.chronicle-choice-actions button:focus-visible {
+  background: #ffe500;
+}
+
+.chronicle-scrolly.is-sticky .ukaz-annot-text {
+  display: none;
+}
+
+.chronicle-steps[hidden] {
+  display: none;
+}
+
+.chronicle-step {
+  height: var(--sticky-step);
+  min-height: var(--sticky-step-min);
+}
+
+/* Wide column: the sheet is always edge-to-edge, then scaled down to fit
+   the 58vh frame. A zoom eases that scale back to 1 and slides the marked
+   passage up, so the widen is one motion instead of a jump. */
+@container page (min-width: 721px) {
+  .chronicle-scrolly.is-sticky .chronicle-frame {
+    container-type: size;
+    align-items: flex-start;
+    overflow: hidden;
+  }
+
+  .chronicle-scrolly.is-sticky #ukaz-loupe,
+  .chronicle-scrolly.is-sticky #destalin .ukaz-loupe,
+  .chronicle-scrolly.is-sticky #rename-1989 .ukaz-loupe {
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  .chronicle-scrolly.is-sticky #ukaz-loupe .ukaz-view,
+  .chronicle-scrolly.is-sticky #destalin .ukaz-view,
+  .chronicle-scrolly.is-sticky #rename-1989 .ukaz-view {
+    --chronicle-fit: min(1, calc(100cqb * 1817 / 2661 / 100cqi));
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    flex: none;
+    margin: 0;
+    transform-origin: center top;
+    transform: scale(var(--chronicle-fit));
+    transition: transform 1.35s cubic-bezier(0.33, 0.05, 0.2, 1);
+  }
+
+  .chronicle-scrolly.is-sticky #ukaz-loupe.is-column,
+  .chronicle-scrolly.is-sticky #destalin .ukaz-loupe.is-column,
+  .chronicle-scrolly.is-sticky #rename-1989 .ukaz-loupe.is-column {
+    --zoom: 0;
+  }
+
+  .chronicle-scrolly.is-sticky #ukaz-loupe.is-column .ukaz-view,
+  .chronicle-scrolly.is-sticky #destalin .ukaz-loupe.is-column .ukaz-view,
+  .chronicle-scrolly.is-sticky #rename-1989 .ukaz-loupe.is-column .ukaz-view {
+    /* Keep the marked line in the window. A short mark near the top stays
+       put; one that would fall past the frame shifts the page down. */
+    --vis: min(1, calc(100cqb * 1817 / 2661 / 100cqi));
+    --mark-top: max(0, var(--side-y) - var(--side-ahead, 0.02));
+    --focus-end: calc(var(--focus-y, var(--side-y)) + var(--focus-h, var(--side-h)));
+    --shift: max(var(--mark-top), calc(var(--focus-end) - var(--vis) * 0.72));
+    transform: translateY(max(
+      calc(-100% + min(58vh, 58svh)),
+      calc(var(--shift) * -100%)
+    )) scale(1);
+  }
+}
+
+@container page (max-width: 720px) {
+  .chronicle-scrolly.is-sticky .chronicle-frame {
+    height: min(58vh, 58svh);
+  }
+
+  .chronicle-slip {
+    max-width: 92%;
+    padding: 0.32rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .chronicle-scrolly.is-sticky .chronicle-frame {
+    height: min(58vh, 58svh);
+  }
 }
 
 @container page (max-width: 1100px) {

@@ -106,7 +106,7 @@ function occClearPolyMotion(poly) {
   if (poly.dataset) delete poly.dataset.enterDelay;
 }
 
-// Shared Fig. 3a / world-park cloud figure builder.
+// Fig. 3a cloud figure builder.
 // opts: { dataAttr, label, caption, wrapLines, fitTitle }
 function occAppendCloudFigure(host, group, opts) {
   opts = opts || {};
@@ -192,11 +192,6 @@ function syncOccSplitChrome() {
       figNo.textContent = t("n3a");
     }
   }
-  const source = document.getElementById("src-occ");
-  if (source) {
-    source.setAttribute("data-i18n", "srcOcc");
-    source.textContent = t("srcOcc");
-  }
 }
 
 function renderOccupations() {
@@ -220,10 +215,8 @@ function renderOccupations() {
 
   var chordBlock = document.getElementById("occ-chord-block");
   var note = document.getElementById("occ-chord-note");
-  var srcChord = document.getElementById("src-occ-chord");
   if (chordBlock) chordBlock.hidden = false;
   if (note) note.hidden = true;
-  if (srcChord) srcChord.hidden = false;
   if (typeof renderOccFlock === "function") renderOccFlock();
   if (typeof renderOccChord === "function") renderOccChord();
   if (typeof renderOccRain === "function") renderOccRain();

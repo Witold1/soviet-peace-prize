@@ -3,9 +3,9 @@
   overflow-anchor: none;
 }
 
-/* 420vh track → wall first, then room for caption enter + exit. */
+/* 530vh track → equal wall, then the page-view step, then the dove captions. */
 .hero-track {
-  height: 420vh;
+  height: 530vh;
   position: relative;
 }
 
@@ -182,12 +182,33 @@ html[data-hero-mode="wall"] .hero-count-stack {
   .hero-pin { position: relative; top: auto; }
   .hero-chart { height: auto !important; transition: none; }
   .hero-scrub { display: none; }
+  .hero-slips { display: none; }
 }
 
 .stage {
   display: block;
   width: 100%;
   overflow: visible;
+}
+
+.hero-stage-wrap {
+  position: relative;
+}
+
+.hero-slips .chronicle-slip.is-live,
+html[data-hero-mode="wall"] .hero-slips {
+  pointer-events: none;
+}
+
+html[data-hero-mode="wall"] .hero-slips {
+  display: none;
+}
+
+/* Travel inside the band that stays on screen, not the full wall height. */
+.hero-slips {
+  top: 0;
+  bottom: auto;
+  height: min(100%, 62vh);
 }
 
 /* Stack of framed captions - rides up onto the dove (JS scrub). */
@@ -377,6 +398,8 @@ svg.hero {
 
 .hero.portraits.is-morph .face {
   opacity: var(--hero-face, 1);
+  transform: scale(var(--fame, 1));
+  transform-origin: center center;
 }
 
 .hero.portraits:not(.is-morph) .mark {

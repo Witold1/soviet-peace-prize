@@ -18,18 +18,16 @@ var EXTRA_ITEMS = [
   },
   {
     id: "stamp",
-    section: "decree-1949",
     kind: "stamp",
-    file: "stamp-1960-cpa-2487.jpg",
+    file: "postage-stamp-1960-cpa-2487.jpg",
     nameKey: "extraStampName",
-    aboutKey: "extraStampAbout",
-    whereKey: "extraWhere1949"
+    aboutKey: "extraStampAbout"
   },
   {
     id: "tbilisi",
     section: "decree-1956",
     kind: "photo",
-    file: "tbilisi-1956.jpg",
+    file: "photocard-tbilisi-1956.jpg",
     nameKey: "extraTbilisiName",
     aboutKey: "extraTbilisiAbout",
     whereKey: "extraWhere1956"
@@ -46,8 +44,8 @@ var EXTRA_ITEMS = [
 
 var EXTRA_PRIZES = [
   {
-    id: "badge",
-    file: "badge-peace-congress-1973.jpg",
+    id: "souvenir-pin",
+    file: "souvenir-pin-peace-congress-1973.jpg",
     nameKey: "extraBadgeName",
     aboutKey: "extraBadgeAbout"
   },
@@ -88,7 +86,9 @@ function extraLoad() {
   try {
     var raw = JSON.parse(sessionStorage.getItem(EXTRA_STORE) || "null");
     if (raw && raw.seen && typeof raw.seen === "object") extraState.seen = raw.seen;
-    if (raw && (raw.prize === "badge" || raw.prize === "card")) extraState.prize = raw.prize;
+    if (raw && (raw.prize === "souvenir-pin" || raw.prize === "badge" || raw.prize === "card")) {
+      extraState.prize = raw.prize === "badge" ? "souvenir-pin" : raw.prize;
+    }
   } catch (err) {}
 }
 
@@ -107,6 +107,7 @@ function extraForget() {
 }
 
 function extraOwned(item) {
+  if (!item.section) return true;
   return !!extraState.seen[item.section];
 }
 
@@ -362,8 +363,6 @@ function resetExtra() {
     host.classList.remove("is-out");
   }
   extraForget();
-  destalinMoves = 0;
-  rename1989Moves = 0;
   syncExtra();
 }
 

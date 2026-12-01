@@ -22,7 +22,7 @@ function refreshSectionFadeHeight() {
 function sectionFadeNodes() {
   if (!SECTION_FADE_NODES) {
     SECTION_FADE_NODES = Array.prototype.slice.call(
-      document.querySelectorAll(".hook, #decree-1949, #occupation, #years, #decree-1956, #ages, #decree-1989, #births, #ghosts, #extra-gamification, #worlds, #drafts, #footnotes, #method")
+      document.querySelectorAll("#decree-1949, #occupation, #decree-1956, #years, #decree-1989, #ages, #births, #extra-gamification, #data, #footnotes")
     );
   }
   return SECTION_FADE_NODES;
@@ -68,6 +68,10 @@ function syncSectionFade() {
         leave = (typeof occUseSticky === "function" && occUseSticky())
           ? rect.bottom / (height * 0.22)
           : (rect.bottom - leaveEnd) / (leaveStart - leaveEnd);
+      } else if (node.id === "decree-1949" && typeof foundingUseSticky === "function" && foundingUseSticky()) {
+        leave = rect.bottom / (height * 0.22);
+      } else if ((node.id === "decree-1956" || node.id === "decree-1989") && typeof docStorySticky === "function" && docStorySticky(node.id)) {
+        leave = rect.bottom / (height * 0.22);
       } else if (node.id === "ages" && typeof agesUseSticky === "function" && agesUseSticky()) {
         leave = rect.bottom / (height * 0.22);
       } else {

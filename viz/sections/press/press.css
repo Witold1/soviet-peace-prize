@@ -439,32 +439,6 @@ html[data-display="phone"] .press-scrub {
   --mark-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%237a2424' stroke-opacity='0.7' stroke-width='2.15' stroke-linecap='round' d='M14 10c40 3 78-4 116 0 28 3 52 6 80 2'/%3E%3Cpath fill='none' stroke='%237a2424' stroke-opacity='0.3' stroke-width='1.2' stroke-linecap='round' d='M30 14c34-2 70 4 106 2 26-1 48-3 70 2'/%3E%3C/svg%3E");
 }
 
-html[data-dev-press-click] .press-rain {
-  pointer-events: auto;
-}
-
-html[data-dev-press-click] .press-rain-col,
-html[data-dev-press-click] .press-rain-year,
-html[data-dev-press-click] .press-rain-view,
-html[data-dev-press-click] .press-rain-stack,
-html[data-dev-press-click] .press-rain-line {
-  pointer-events: none;
-}
-
-html[data-dev-press-click] .press-rain-line.is-hot {
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-html[data-dev-press-click] .press-rain-line.is-hot:hover {
-  opacity: 1;
-}
-
-html[data-dev-press-click] .press-rain-line.is-hot:focus-visible {
-  outline: 1px solid #7a2424;
-  outline-offset: 2px;
-}
-
 .press-reel {
   position: relative;
   z-index: 2;

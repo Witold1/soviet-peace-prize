@@ -112,6 +112,7 @@ function heroCanvasMarkTiming(t) {
 
 function heroCanvasPaint(t) {
   if (!heroLayout || !heroMarks.length) return;
+  if (typeof heroEnsureFame === "function") heroEnsureFame();
   var board = document.getElementById("hero-board");
   if (!board || !heroCanvasCtx) return;
 
@@ -142,8 +143,10 @@ function heroCanvasPaint(t) {
     var mark = heroMarks[i];
     var point = heroLayout.points[i];
     if (!point) continue;
-    var w = heroLerp(cell, tile, t);
-    var h = heroLerp(cell, tileH, t);
+    var fameTarget = mark.fame == null ? 1 : mark.fame;
+    var fameNow = heroLerp(1, fameTarget, typeof heroFameAmount === "function" ? heroFameAmount(heroTrackProgress()) : 0);
+    var w = heroLerp(cell * fameNow, tile, t);
+    var h = heroLerp(cell * fameNow, tileH, t);
     var cx = heroLerp(point.x0, point.x1, t);
     var cy = heroLerp(point.y0, point.y1, t);
     var x = cx - w / 2;

@@ -31,11 +31,6 @@ function sectionEl(id) {
   return document.getElementById(id);
 }
 
-function refreshNear(id, margin, fn) {
-  if (typeof fn !== "function") return;
-  if (viewNear(sectionEl(id), margin)) fn();
-}
-
 function setDisplay(next) {
   const display = next === "phone" || next === "tablet" ? next : "laptop";
   document.documentElement.setAttribute("data-display", display);
@@ -52,7 +47,6 @@ function setDisplay(next) {
   applyChrome();
   syncFn();
   renderYears();
-  refreshNear("worlds", 480, renderWorldParkIfReady);
   if (typeof renderAnnounceChart === "function") renderAnnounceChart();
   // Map only when already loaded or the section is near.
   if (typeof renderMapSequence === "function" || viewNear(sectionEl("births"), 640)) {
@@ -73,6 +67,10 @@ function setDisplay(next) {
   syncPress();
   if (typeof layoutYears === "function") layoutYears();
   if (typeof syncYears === "function") syncYears();
+  if (typeof layoutFounding === "function") layoutFounding();
+  if (typeof syncFounding === "function") syncFounding();
+  if (typeof layoutDocChronicles === "function") layoutDocChronicles();
+  if (typeof syncDocChronicles === "function") syncDocChronicles();
   if (typeof layoutDestalin === "function") layoutDestalin();
   if (typeof syncDestalin === "function") syncDestalin();
   if (typeof layoutRename1989 === "function") layoutRename1989();
@@ -101,7 +99,6 @@ function setLang(next) {
   renderPress();
   renderOccupations();
   renderYears();
-  refreshNear("worlds", 480, renderWorldParkIfReady);
   if (typeof renderAnnounceChart === "function") renderAnnounceChart();
   renderAges();
   if (typeof renderMapSequence === "function" || viewNear(sectionEl("births"), 640)) {
@@ -130,6 +127,8 @@ function runScrollSync() {
   if (viewNear(scrollPrizeEl, 240)) syncPress();
   if (viewNear(scrollOccEl, 240) && typeof syncOccupations === "function") syncOccupations();
   if (viewNear(scrollYearsEl, 240) && typeof syncYears === "function") syncYears();
+  if (viewNear(document.getElementById("decree-1949"), 280) && typeof syncFounding === "function") syncFounding();
+  if ((viewNear(document.getElementById("decree-1956"), 280) || viewNear(document.getElementById("decree-1989"), 280)) && typeof syncDocChronicles === "function") syncDocChronicles();
   if (viewNear(scrollAgesEl, 280) && typeof syncAges === "function") syncAges();
   if (
     (typeof heroMorphing !== "undefined" && heroMorphing) ||
@@ -180,7 +179,6 @@ window.addEventListener("resize", function () {
     if (narrow !== yearNarrowWas || (narrow && typeof yearsVerticalStale === "function" && yearsVerticalStale())) {
       yearNarrowWas = narrow;
       renderYears();
-      refreshNear("worlds", 480, renderWorldParkIfReady);
     }
     var mapNarrow = typeof mapChartNarrow === "function" && mapChartNarrow();
     if (mapNarrow !== mapNarrowWas) {
@@ -193,7 +191,6 @@ window.addEventListener("resize", function () {
     if (occNarrow !== occNarrowWas) {
       occNarrowWas = occNarrow;
       renderOccupations();
-      refreshNear("worlds", 480, renderWorldParkIfReady);
     }
     var ageKey = typeof agesLayoutKey === "function" ? agesLayoutKey() : "";
     if (ageKey && ageKey !== ageLayoutKey) {
@@ -210,6 +207,10 @@ window.addEventListener("resize", function () {
     if (typeof syncOccupations === "function") syncOccupations();
     if (typeof layoutYears === "function") layoutYears();
     if (typeof syncYears === "function") syncYears();
+    if (typeof layoutFounding === "function") layoutFounding();
+    if (typeof syncFounding === "function") syncFounding();
+  if (typeof layoutDocChronicles === "function") layoutDocChronicles();
+  if (typeof syncDocChronicles === "function") syncDocChronicles();
     if (typeof layoutDestalin === "function") layoutDestalin();
     if (typeof syncDestalin === "function") syncDestalin();
     if (typeof layoutRename1989 === "function") layoutRename1989();
@@ -246,6 +247,10 @@ window.addEventListener("resize", function () {
     if (typeof syncOccupations === "function") syncOccupations();
     if (typeof layoutYears === "function") layoutYears();
     if (typeof syncYears === "function") syncYears();
+    if (typeof layoutFounding === "function") layoutFounding();
+    if (typeof syncFounding === "function") syncFounding();
+  if (typeof layoutDocChronicles === "function") layoutDocChronicles();
+  if (typeof syncDocChronicles === "function") syncDocChronicles();
     if (typeof layoutAgesSticky === "function") layoutAgesSticky();
     if (typeof syncAges === "function") syncAges();
     if (typeof layoutDestalin === "function") layoutDestalin();
@@ -305,62 +310,6 @@ window.addEventListener("resize", function () {
   syncDevPlain();
 })();
 
-(function () {
-  var button = document.getElementById("dev-tech-toggle");
-  if (!button) return;
-  var key = "laureates-dev-hide-tech";
-  function syncDevTech() {
-    var hide = document.documentElement.hasAttribute("data-dev-hide-tech");
-    button.setAttribute("aria-pressed", hide ? "true" : "false");
-    button.textContent = hide ? "dev: show chart tech notes" : "dev: drop chart tech notes";
-  }
-  // Default: chart tech notes dropped. sessionStorage "0" keeps them on for this tab.
-  try {
-    if (sessionStorage.getItem(key) !== "0") {
-      document.documentElement.setAttribute("data-dev-hide-tech", "");
-    }
-  } catch (err) {
-    document.documentElement.setAttribute("data-dev-hide-tech", "");
-  }
-  button.addEventListener("click", function () {
-    document.documentElement.toggleAttribute("data-dev-hide-tech");
-    var hide = document.documentElement.hasAttribute("data-dev-hide-tech");
-    try {
-      if (hide) sessionStorage.removeItem(key);
-      else sessionStorage.setItem(key, "0");
-    } catch (err) {}
-    syncDevTech();
-  });
-  syncDevTech();
-})();
-
-(function () {
-  var button = document.getElementById("dev-press-click-toggle");
-  if (!button) return;
-  var key = "laureates-dev-press-click";
-  function syncDevPressClick() {
-    var on = document.documentElement.hasAttribute("data-dev-press-click");
-    button.setAttribute("aria-pressed", on ? "true" : "false");
-    button.textContent = on ? "dev: press titles plain" : "dev: press titles clickable";
-  }
-  // Default off. sessionStorage "1" enables clickable instability titles for this tab.
-  try {
-    if (sessionStorage.getItem(key) === "1") {
-      document.documentElement.setAttribute("data-dev-press-click", "");
-    }
-  } catch (err) {}
-  button.addEventListener("click", function () {
-    document.documentElement.toggleAttribute("data-dev-press-click");
-    var on = document.documentElement.hasAttribute("data-dev-press-click");
-    try {
-      if (on) sessionStorage.setItem(key, "1");
-      else sessionStorage.removeItem(key);
-    } catch (err) {}
-    syncDevPressClick();
-  });
-  syncDevPressClick();
-})();
-
 // Only take over scroll when we have a Fig. 3/3a sticky anchor to revive.
 // Otherwise keep the browser's normal restoration - global "manual" was
 // leaving scroll at 0, then occScrollToProgress(0) yanked everyone to Fig. 3.
@@ -393,8 +342,8 @@ window.addEventListener("load", function () {
     wantMode = typeof occScrollMode === "function" ? occScrollMode(progress) : null;
   }
   layoutHero(true);
-  syncHero();
   if (typeof layoutPress === "function") layoutPress();
+  syncHero();
   if (typeof syncPress === "function") syncPress();
   if (typeof layoutOccSticky === "function") layoutOccSticky();
   if (progress != null && typeof occScrollToProgress === "function") {

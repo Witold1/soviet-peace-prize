@@ -1,16 +1,5 @@
 .toc-rail { display: none; }
 
-.section-mark {
-  position: fixed;
-  z-index: 4;
-  margin: 0;
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-  pointer-events: none;
-  line-height: 1;
-  color: #000;
-}
-
 .toc-label {
   margin: 0 0 12px;
   font-size: 1rem;
@@ -68,8 +57,6 @@ section {
 }
 
 @media (min-width: 1180px) {
-  html[data-display="laptop"] .section-mark { display: none; }
-
   html[data-display="laptop"] .layout {
     display: grid;
     grid-template-columns: 12.5rem minmax(0, 1100px);

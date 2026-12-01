@@ -2,7 +2,7 @@ var PRESS_ORDINARY = [
   ["Соревнование сталеваров Магнитки", "A competition of steelworkers at Magnitka"],
   ["Колхозы Кубани выполнили план хлебосдачи", "The Kuban collective farms met the grain-delivery plan"],
   ["Новая домна на заводе «Азовсталь»", "A new blast furnace at the Azovstal works"],
-  ["Собрание партийного актива Тулы", "A meeting of the Tula party active"],
+  ["Собрание партийного актива Тулы", "A meeting of Tula Party activists"],
   ["Шахтеры Донбасса пишут товарищу Сталину", "The Donbas miners write to Comrade Stalin"],
   ["Открытие школы в восстановленном Сталинграде", "A school opens in rebuilt Stalingrad"],
   ["Прядильщицы Иванова о досрочном плане", "The Ivanovo spinners on finishing the plan early"],
@@ -19,7 +19,7 @@ var PRESS_ORDINARY = [
   ["Концерт мастеров искусства Грузии", "A concert by masters of Georgian art"],
   ["Новые жилые дома на Крещатике", "New apartment houses on the Khreshchatyk"],
   ["Комсомольцы Комсомольска-на-Амуре", "The Komsomol members of Komsomolsk-on-Amur"],
-  ["О ходе сева озимых на Украине", "On the course of winter sowing in Ukraine"],
+  ["О ходе сева озимых на Украине", "On the progress of the winter sowing in Ukraine"],
   ["Делегация шахтеров Франции в Донбассе", "A delegation of French miners in the Donbas"],
   ["Пуск трамвайной линии в Минске", "A tram line opens in Minsk"],
   ["Животноводы Сибири берут обязательства", "Siberian livestock breeders take on pledges"],
@@ -29,7 +29,7 @@ var PRESS_ORDINARY = [
   ["Сбор хлопка в Таджикистане", "The cotton harvest in Tajikistan"],
   ["Рабочие «Электросилы» о новой турбине", "The workers of Elektrosila on a new turbine"],
   ["Торжественное заседание в Киеве", "A ceremonial meeting in Kiev"],
-  ["О награждении передовиков Подмосковья", "On decorating leading workers of the Moscow region"],
+  ["О награждении передовиков Подмосковья", "On honoring the leading workers of the Moscow region"],
   ["Нефтяники Баку досрочно закрывают год", "The Baku oil workers close the year early"],
   ["Пионеры Ленинграда сажают сад", "The Leningrad Young Pioneers plant a garden"],
   ["Поэты Армении к юбилейным дням", "The poets of Armenia, toward the jubilee days"],
@@ -66,13 +66,13 @@ var PRESS_ORDINARY = [
   ["Нефтяники Эмбы о сверхплановой добыче", "The oil workers of Emba on above-plan extraction"],
   ["Выставка детского рисунка в Ленинграде", "An exhibition of children's drawings in Leningrad"],
   ["Колхозные пасеки Башкирии", "The collective-farm apiaries of Bashkiria"],
-  ["Пуск водопровода в Новгороде", "A water main starts in Novgorod"],
+  ["Пуск водопровода в Новгороде", "A water main opens in Novgorod"],
   ["Мастера Уралвагонзавода", "The foremen of Uralvagonzavod"],
   ["Собрание железнодорожников Омска", "A meeting of the railway workers of Omsk"],
   ["Новая буровая в Грозном", "A new drilling rig in Grozny"],
-  ["Хлеборобы Целины сдали зерно", "The grain growers of the virgin lands delivered the grain"],
+  ["Хлеборобы Целины сдали зерно", "The grain growers of Tselina delivered the grain"],
   ["Открытие стадиона в Ереване", "A stadium opens in Yerevan"],
-  ["Письмо связистов Дальнего Востока", "A letter from the signalers of the Far East"],
+  ["Письмо связистов Дальнего Востока", "A letter from the communications workers of the Far East"],
   ["Реставраторы Киево-Печерской лавры", "The restorers of the Kiev Pechersk Lavra"],
   ["Звероводы Сахалина о новом приплоде", "The fur farmers of Sakhalin on a new litter"],
   ["Смена литейщиков на Кировском заводе", "A shift of foundry workers at the Kirov works"],
@@ -125,7 +125,7 @@ var PRESS_REAL = [
   ["1949-12-20", "Празднование за рубежом семидесятилетия любимого вождя и друга трудящихся", "Celebration abroad of the seventieth birthday of the beloved leader and friend of the working people"],
   ["1949-12-20", "Разоблачение планов ремилитаризации Западной Германии", "Exposure of the plans to remilitarize West Germany", "peace"],
   ["1949-12-21", "О награждении товарища Иосифа Виссарионовича Сталина", "On decorating Comrade Joseph Vissarionovich Stalin"],
-  ["1949-12-21", "Товарищу Сталину, великому вождю и учителю, продолжателю бессмертного дела Ленина", "To Comrade Stalin, the great leader and teacher, continuer of the immortal cause of Lenin"],
+  ["1949-12-21", "Товарищу Сталину, великому вождю и учителю, продолжателю бессмертного дела Ленина", "To Comrade Stalin, the great leader and teacher, heir to the immortal cause of Lenin"],
   ["1949-12-21", "Указ Президиума Верховного Совета СССР об учреждении международных Сталинских премий «За укрепление мира между народами»", "Decree of the Presidium of the Supreme Soviet of the USSR on the establishment of the international Stalin Prizes \"For strengthening peace among the peoples\"", "prize"],
   ["1949-12-21", "Товарищ Сталин - вождь прогрессивного человечества", "Comrade Stalin, leader of progressive humanity"],
   ["1949-12-21", "Дорогой товарищ Сталин!", "Dear Comrade Stalin!"],
@@ -137,13 +137,13 @@ var PRESS_REAL = [
   ["1949-12-21", "Сталин и колхозное крестьянство", "Stalin and the collective-farm peasantry"],
   ["1949-12-21", "Сталинская дружба народов - залог непобедимости нашей Родины", "The Stalin friendship of the peoples is the pledge of our Motherland's invincibility"],
   ["1949-12-21", "Нашими успехами мы обязаны великому Сталину", "We owe our successes to the great Stalin"],
-  ["1949-12-21", "Товарищ Сталин - продолжатель великого дела Ленина", "Comrade Stalin, continuer of the great cause of Lenin"]
+  ["1949-12-21", "Товарищ Сталин - продолжатель великого дела Ленина", "Comrade Stalin, heir to the great cause of Lenin"]
 ];
 
 function buildPressSample() {
   var items = [
-    { iso: "1945-09-02", ru: "Цехи ширпотреба - важный источник выпуска товаров для населения", en: "Consumer-goods shops are an important source of goods for the population", filler: true },
-    { iso: "1945-09-02", ru: "Организуем соревнование за образцовую подготовку к зимовке скота!", en: "Let us organize a competition for an exemplary preparation of livestock for winter!", filler: true },
+    { iso: "1945-09-02", ru: "Цехи ширпотреба - важный источник выпуска товаров для населения", en: "Consumer-goods workshops are an important source of goods for the population", filler: true },
+    { iso: "1945-09-02", ru: "Организуем соревнование за образцовую подготовку к зимовке скота!", en: "Let us compete to get the livestock ready for winter!", filler: true },
     { iso: "1945-09-02", ru: "Устав Объединённых наций", en: "Charter of the United Nations", filler: true }
   ];
   var eventDates = [

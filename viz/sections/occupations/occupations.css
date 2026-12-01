@@ -30,14 +30,11 @@ polygon.no-link { cursor: default; }
 }
 .occ-scrolly:not(.is-sticky) #occ-main-cap { order: 3; }
 .occ-scrolly:not(.is-sticky) #occ-fig3-block { order: 4; }
-.occ-scrolly:not(.is-sticky) #src-occ { order: 5; }
 .occ-scrolly:not(.is-sticky) #occ-chord-block {
-  order: 6;
-  /* Own gap - do not rely on #src-occ (hidden when tech notes are off). */
+  order: 5;
   margin-top: 1.35rem;
 }
-.occ-scrolly:not(.is-sticky) #occ-chord-note { order: 7; }
-.occ-scrolly:not(.is-sticky) #src-occ-chord { order: 8; }
+.occ-scrolly:not(.is-sticky) #occ-chord-note { order: 6; }
 
 /* Frame wraps the chart so re-renders can clear it without killing slips. */
 .occ-narrow-frame {
@@ -395,8 +392,7 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
   overflow: visible;
 }
 
-.occ-scrolly.is-sticky #occ-chord-cap,
-.occ-scrolly.is-sticky #src-occ-chord {
+.occ-scrolly.is-sticky #occ-chord-cap {
   display: none;
 }
 
@@ -418,10 +414,6 @@ html[data-display="phone"] .occ-scrolly.is-sticky .occ-rain {
 .occ-scrolly.is-sticky.is-chord #occ-chord-note {
   height: auto;
   opacity: 1;
-}
-
-.occ-scrolly.is-sticky #src-occ {
-  order: 6;
 }
 
 /* Stacks live inside the chart: scrub bottom → park → top. */

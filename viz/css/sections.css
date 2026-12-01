@@ -136,22 +136,20 @@ html:not([data-dev-plain]) #footnotes {
 }
 
 html:not([data-dev-plain]) .intro,
-html:not([data-dev-plain]) .hook,
 html:not([data-dev-plain]) #years,
 html:not([data-dev-plain]) #ages,
-html:not([data-dev-plain]) #method {
+html:not([data-dev-plain]) #data {
   background: #fce5cd;
 }
 
 html:not([data-dev-plain]) #all,
 html:not([data-dev-plain]) .intro,
 html:not([data-dev-plain]) #prize,
-html:not([data-dev-plain]) .hook,
 html:not([data-dev-plain]) #occupation,
 html:not([data-dev-plain]) #years,
 html:not([data-dev-plain]) #ages,
 html:not([data-dev-plain]) #births,
-html:not([data-dev-plain]) #method,
+html:not([data-dev-plain]) #data,
 html:not([data-dev-plain]) #footnotes,
 html:not([data-dev-plain]) #decree-1949,
 html:not([data-dev-plain]) #decree-1956,
@@ -218,10 +216,6 @@ html:not([data-dev-plain]) #decree-1989 {
 .dev-plain-toggle:focus-visible {
   outline: 1px solid #000;
   outline-offset: 3px;
-}
-
-html[data-dev-hide-tech] .chart-tech {
-  display: none;
 }
 
 /* Dimmed prose marks. data-draft = hand draft / copy-paste; data-slop = AI prose.

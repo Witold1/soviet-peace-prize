@@ -72,7 +72,7 @@ function renderYearsStacked(cohorts) {
   svg.setAttribute("viewBox", "0 0 " + width + " " + height);
   svg.setAttribute("class", "wide");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", t(typeof yearChartAriaKey === "function" ? yearChartAriaKey() : "yearAria"));
+  svg.setAttribute("aria-label", t("yearAria"));
   svg.appendChild(yearHatchDefs());
 
   const stalinGroup = svgEl("g");

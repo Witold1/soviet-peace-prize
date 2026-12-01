@@ -106,11 +106,22 @@ function ukazAnnotById(set, id) {
   return set.items[0];
 }
 
+function annotPlain(key) {
+  var value = typeof t === "function" ? t(key) : "";
+  if (value.indexOf("<") === -1) return value;
+  var holder = document.createElement("span");
+  holder.innerHTML = value;
+  return holder.textContent || "";
+}
+
 function renderUkazAnnots(set) {
   var root = document.getElementById(set.rootId);
   if (!root) return;
   var state = ukazAnnotStateFor(set.rootId);
   root.textContent = "";
+  var loupe = document.getElementById(set.loupeId);
+  var scan = loupe && loupe.querySelector(".ukaz-scan");
+  var scanUrl = scan ? "url(\"" + scan.src + "\")" : "none";
   set.items.forEach(function (item) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -120,11 +131,12 @@ function renderUkazAnnots(set) {
     btn.style.setProperty("--y", item.y);
     btn.style.setProperty("--w", item.w);
     btn.style.setProperty("--h", item.h);
+    btn.style.setProperty("--scan", scanUrl);
     var text = document.createElement("span");
     text.className = "ukaz-annot-text";
-    text.textContent = t(item.textKey);
+    text.textContent = annotPlain(item.textKey);
     btn.appendChild(text);
-    btn.setAttribute("aria-label", t(item.textKey));
+    btn.setAttribute("aria-label", annotPlain(item.textKey));
     btn.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -162,7 +174,7 @@ function syncUkazAnnotChrome(rootId) {
   root.querySelectorAll(".ukaz-annot").forEach(function (btn) {
     var row = ukazAnnotById(set, btn.dataset.annot);
     var on = !!state.active && btn.dataset.annot === state.active;
-    var label = t(row.textKey);
+    var label = annotPlain(row.textKey);
     btn.classList.toggle("is-active", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.setAttribute("aria-label", label);
@@ -197,6 +209,19 @@ function syncUkazAnnotVisibility() {
     if (!root || !loupe) return;
     if (!ukazAnnotStateFor(set.rootId).built) renderUkazAnnots(set);
     var show = loupeZoomProgress(loupe) >= 0.9;
+    if (set.rootId === "ukaz-annots" && foundingUseSticky()) {
+      var step = foundingStepName(foundingProgress());
+      show = step !== "page";
+      root.hidden = !show;
+      if (!show) {
+        clearUkazAnnot(set.rootId);
+        return;
+      }
+      var state = ukazAnnotStateFor(set.rootId);
+      if (state.active !== step) setUkazAnnot(set.rootId, step, false);
+      else syncUkazAnnotChrome(set.rootId);
+      return;
+    }
     root.hidden = !show;
     if (!show) clearUkazAnnot(set.rootId);
     else syncUkazAnnotChrome(set.rootId);
@@ -479,7 +504,8 @@ function syncDestalinButton() {
   next.setAttribute("data-i18n-aria", askKey);
   if (caption) {
     caption.setAttribute("data-i18n", capKey);
-    if (typeof t === "function") caption.textContent = t(capKey);
+    caption.setAttribute("data-i18n-html", "");
+    if (typeof t === "function") caption.innerHTML = t(capKey);
   }
   if (label) {
     label.setAttribute("data-i18n", askKey);
@@ -506,11 +532,8 @@ function setDestalinStop(stopIndex, animate) {
   });
   destalinReady = true;
   syncDestalinButton();
-  if (animate && changed) {
-    destalinMoves += 1;
-    if (destalinMoves >= 2 && typeof extraMarkSection === "function") {
-      extraMarkSection("decree-1956");
-    }
+  if (animate && changed && DESTALIN_ASK_KEYS[from] === "destalinAskDeath" && typeof extraMarkSection === "function") {
+    extraMarkSection("decree-1956");
   }
 }
 
@@ -532,6 +555,7 @@ function layoutDestalin() {
 }
 
 function syncDestalin() {
+  if (docStorySticky("decree-1956")) return;
   if (!destalinAnimating) applyDestalin(destalinStop);
   syncDestalinButton();
 }
@@ -545,7 +569,6 @@ var rename1989PrevStop = -1;
 var rename1989CropRaf = 0;
 var rename1989Animating = false;
 
-var rename1989Moves = 0;
 var RENAME1989_CAPTION_KEYS = ["rename1989CapPravda", "rename1989CapUkaz", "rename1989CapStatute"];
 var RENAME1989_ASK_KEYS = ["rename1989AskPravda", "rename1989AskUkaz", "rename1989AskStatute"];
 
@@ -567,7 +590,8 @@ function syncRename1989Button() {
   next.setAttribute("data-i18n-aria", askKey);
   if (caption) {
     caption.setAttribute("data-i18n", capKey);
-    if (typeof t === "function") caption.textContent = t(capKey);
+    caption.setAttribute("data-i18n-html", "");
+    if (typeof t === "function") caption.innerHTML = t(capKey);
   }
   if (label) {
     label.setAttribute("data-i18n", askKey);
@@ -633,6 +657,9 @@ function setRename1989Stop(stopIndex, animate) {
   });
   rename1989Ready = true;
   syncRename1989Button();
+  if (animate && changed && RENAME1989_ASK_KEYS[from] === "rename1989AskUkaz" && typeof extraMarkSection === "function") {
+    extraMarkSection("decree-1989");
+  }
 }
 
 function layoutRename1989() {
@@ -653,6 +680,7 @@ function layoutRename1989() {
 }
 
 function syncRename1989() {
+  if (docStorySticky("decree-1989")) return;
   if (!rename1989Animating) applyRename1989(rename1989Stop);
   syncRename1989Button();
 }
@@ -661,13 +689,591 @@ layoutRename1989();
 syncRename1989();
 
 function layoutFounding() {
+  var scrolly = document.getElementById("founding-scrolly");
+  var steps = document.getElementById("founding-steps");
   var loupe = document.getElementById("ukaz-loupe");
   var quote = loupe && loupe.closest(".ukaz");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (scrolly) scrolly.classList.toggle("is-sticky", !!(scrolly && !reduced));
+  if (steps) steps.hidden = reduced;
   if (!loupe || !quote || loupe.closest(".press-stage")) return;
-  loupe.classList.add("is-column");
-  quote.classList.add("is-column");
+  if (reduced || !scrolly) {
+    loupe.classList.add("is-column");
+    quote.classList.add("is-column");
+    syncPageZoom();
+    syncUkazAnnotVisibility();
+    return;
+  }
+  buildFoundingScrub();
+  syncFounding();
+}
+
+function foundingUseSticky() {
+  var scrolly = document.getElementById("founding-scrolly");
+  return !!(scrolly && scrolly.classList.contains("is-sticky"));
+}
+
+function foundingStickyTop() {
+  return document.documentElement.getAttribute("data-display") === "phone" ? 8 : 16;
+}
+
+function foundingProgress() {
+  var scrolly = document.getElementById("founding-scrolly");
+  var pin = document.getElementById("founding-pin");
+  if (!scrolly || !pin || !foundingUseSticky()) return 0;
+  var travel = Math.max(0, scrolly.offsetHeight - pin.offsetHeight);
+  var passed = Math.min(travel, Math.max(0, foundingStickyTop() - scrolly.getBoundingClientRect().top));
+  return travel > 0 ? passed / travel : 0;
+}
+
+function foundingAnnotSteps() {
+  return ["page", "title", "anyone", "gifts", "birthday"];
+}
+
+function foundingStepName(progress) {
+  var steps = foundingAnnotSteps();
+  var t = Math.max(0, Math.min(0.9999, progress));
+  return steps[Math.min(steps.length - 1, Math.floor(t * steps.length))];
+}
+
+var foundingScrubbing = false;
+
+function buildFoundingScrub() {
+  var host = document.getElementById("founding-scrub-marks");
+  if (!host || host.childElementCount) return;
+  var steps = foundingAnnotSteps();
+  for (var i = 0; i <= steps.length; i++) {
+    var mark = document.createElement("span");
+    mark.className = "chronicle-scrub-mark";
+    mark.style.left = ((i / steps.length) * 100).toFixed(2) + "%";
+    host.appendChild(mark);
+  }
+  var input = document.getElementById("founding-scrub-input");
+  if (input && !input.dataset.bound) {
+    input.dataset.bound = "1";
+    input.addEventListener("pointerdown", function () { foundingScrubbing = true; });
+    input.addEventListener("input", onFoundingScrubInput);
+    input.addEventListener("change", onFoundingScrubEnd);
+    input.addEventListener("pointerup", onFoundingScrubEnd);
+    input.addEventListener("keyup", onFoundingScrubEnd);
+  }
+}
+
+function foundingScrollToProgress(p) {
+  var scrolly = document.getElementById("founding-scrolly");
+  var pin = document.getElementById("founding-pin");
+  if (!scrolly || !pin) return;
+  p = Math.max(0, Math.min(1, p));
+  var travel = Math.max(0, scrolly.offsetHeight - pin.offsetHeight);
+  var wantTop = foundingStickyTop() - p * travel;
+  var dy = scrolly.getBoundingClientRect().top - wantTop;
+  if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+  if (typeof syncSectionFade === "function") syncSectionFade();
+  syncFounding();
+}
+
+function onFoundingScrubInput() {
+  var input = document.getElementById("founding-scrub-input");
+  var scrub = document.getElementById("founding-scrub");
+  if (!input) return;
+  foundingScrubbing = true;
+  if (scrub) scrub.classList.add("is-scrubbing");
+  var p = Number(input.value) / 1000;
+  if (scrub) scrub.style.setProperty("--chronicle-t", (Math.max(0, Math.min(1, p)) * 100).toFixed(2) + "%");
+  foundingScrollToProgress(p);
+}
+
+function onFoundingScrubEnd() {
+  var scrub = document.getElementById("founding-scrub");
+  foundingScrubbing = false;
+  if (scrub) scrub.classList.remove("is-scrubbing");
+  paintFoundingScrub();
+}
+
+function paintFoundingScrub() {
+  var scrub = document.getElementById("founding-scrub");
+  var input = document.getElementById("founding-scrub-input");
+  if (!scrub) return;
+  var p = foundingProgress();
+  scrub.style.setProperty("--chronicle-t", (p * 100).toFixed(2) + "%");
+  if (input && !foundingScrubbing) input.value = String(Math.round(p * 1000));
+}
+
+function syncLoupeFocus(loupe, row) {
+  if (!loupe) return;
+  if (row) {
+    loupe.style.setProperty("--focus-y", row.y);
+    loupe.style.setProperty("--focus-h", row.h);
+  } else {
+    loupe.style.removeProperty("--focus-y");
+    loupe.style.removeProperty("--focus-h");
+  }
+}
+
+function foundingApplyStep(step) {
+  var loupe = document.getElementById("ukaz-loupe");
+  var quote = loupe && loupe.closest(".ukaz");
+  if (!loupe || !quote) return;
+  var column = step !== "page";
+  if (loupe.classList.contains("is-column") !== column) loupe.classList.toggle("is-column", column);
+  if (quote.classList.contains("is-column") !== column) quote.classList.toggle("is-column", column);
+  var row = column && ukazAnnotById({ items: DECREE_1949_ANNOTS }, step);
+  syncLoupeFocus(loupe, row || null);
   syncPageZoom();
   syncUkazAnnotVisibility();
 }
 
+function paintFoundingSlips() {
+  var host = document.getElementById("founding-slips");
+  if (!host) return;
+  var p = foundingProgress() * foundingAnnotSteps().length;
+  var travel = Math.max(160, host.clientHeight || 0);
+  Array.prototype.forEach.call(host.querySelectorAll(".chronicle-slip"), function (slip) {
+    var n = Number(slip.getAttribute("data-step")) || 1;
+    var local = ageSlipLocal(p, n);
+    var shift;
+    var opacity;
+    if (local < 0) {
+      shift = travel;
+      opacity = 0;
+    } else if (local > 1) {
+      shift = -travel;
+      opacity = 0;
+    } else {
+      shift = ageCardShift(local, travel);
+      opacity = ageCardOpacity(local);
+    }
+    slip.style.transform = "translate(-50%, -50%) translateY(" + shift.toFixed(2) + "px)";
+    slip.style.opacity = opacity.toFixed(3);
+    var live = opacity > 0.15 && local >= 0 && local <= 1;
+    slip.classList.toggle("is-live", live);
+    if (live) slip.removeAttribute("aria-hidden");
+    else slip.setAttribute("aria-hidden", "true");
+  });
+}
+
+function syncFounding() {
+  if (!foundingUseSticky()) return;
+  foundingApplyStep(foundingStepName(foundingProgress()));
+  paintFoundingSlips();
+  paintFoundingScrub();
+}
+
 layoutFounding();
+
+var DOC_STORY_PAGES = {
+  "decree-1956": [
+    { panel: "destalin-rename", loupeId: "ukaz-loupe-1956", annotRoot: "ukaz-annots-1956", pageKey: "destalinCapRename", annots: [], afterKeys: [{ slipKey: "destalinRenameSum", column: true, showAnnots: true }, { slipKey: "destalinAskRename", column: true, showAnnots: true, choice: true }] },
+    { panel: "destalin-death", loupeId: "ukaz-loupe-death", annotRoot: "ukaz-annots-death", pageKey: "destalinCapDeath", annots: ["death"] },
+    { panel: "destalin-1953-191", loupeId: "ukaz-loupe-beria", annotRoot: "ukaz-annots-beria", pageKey: "destalinCapBeria", annots: ["beria"] },
+    { panel: "destalin-1955-040", loupeId: "ukaz-loupe-malenkov", annotRoot: "ukaz-annots-malenkov", pageKey: "destalinCapMalenkov", annots: ["malenkov"] },
+    { panel: "destalin-cult", loupeId: "ukaz-loupe-cult", annotRoot: "ukaz-annots-cult", pageKey: "destalinCapCult", annots: ["cult"] }
+  ],
+  "decree-1989": [
+    { panel: "rename-1989-pravda", loupeId: "ukaz-loupe-1989", annotRoot: "ukaz-annots-1989", pageKey: "rename1989CapPravdaLead", annots: [], afterKeys: [{ slipKey: "rename1989CapPravdaZoom", column: true, showAnnots: true }] },
+    { panel: "rename-1989-ukaz", loupeId: "ukaz-loupe-1989-ukaz", annotRoot: "ukaz-annots-1989-ukaz", pageKey: "rename1989CapUkaz", annots: [], column: true, showAnnots: true },
+    { panel: "rename-1989-statute", loupeId: "ukaz-loupe-1989-statute", annotRoot: "ukaz-annots-1989-statute", pageKey: "rename1989CapStatute", annots: ["ideology", "groups", "april"] }
+  ]
+};
+
+function docStorySticky(sectionId) {
+  var id = sectionId === "decree-1956" ? "destalin-scrolly" : sectionId === "decree-1989" ? "rename-scrolly" : "";
+  var el = id && document.getElementById(id);
+  return !!(el && el.classList.contains("is-sticky"));
+}
+
+function docStorySteps(sectionId) {
+  var steps = [];
+  (DOC_STORY_PAGES[sectionId] || []).forEach(function (page) {
+    steps.push({
+      panel: page.panel,
+      loupeId: page.loupeId,
+      annotRoot: page.annotRoot,
+      annotId: "",
+      slipKey: page.pageKey,
+      column: !!page.column,
+      showAnnots: !!page.showAnnots
+    });
+    page.annots.forEach(function (annotId) {
+      var set = ukazAnnotSetByRoot(page.annotRoot);
+      var row = set && ukazAnnotById(set, annotId);
+      steps.push({
+        panel: page.panel,
+        loupeId: page.loupeId,
+        annotRoot: page.annotRoot,
+        annotId: annotId,
+        slipKey: row ? row.textKey : page.pageKey,
+        column: true
+      });
+    });
+    var after = page.afterKeys || (page.afterKey ? [page.afterKey] : []);
+    after.forEach(function (item) {
+      var slipKey = item && item.slipKey ? item.slipKey : item;
+      steps.push({
+        panel: page.panel,
+        loupeId: page.loupeId,
+        annotRoot: page.annotRoot,
+        annotId: "",
+        slipKey: slipKey,
+        column: !!(item && item.column),
+        showAnnots: !!(item && item.showAnnots),
+        choice: !!(item && item.choice)
+      });
+    });
+  });
+  return steps;
+}
+
+function createDocStorySlip(step, index) {
+  var slip = document.createElement("p");
+  slip.className = "chronicle-slip";
+  slip.setAttribute("data-step", String(index + 1));
+  if (step.choice) {
+    slip.classList.add("chronicle-slip-choice");
+    var text = document.createElement("span");
+    text.className = "chronicle-slip-text";
+    text.setAttribute("data-i18n", step.slipKey);
+    text.innerHTML = typeof t === "function" ? t(step.slipKey) : "";
+    var ask = document.createElement("span");
+    ask.className = "chronicle-choice-ask";
+    ask.setAttribute("data-i18n", "destalinWantKnow");
+    ask.textContent = typeof t === "function" ? t("destalinWantKnow") : "";
+    var actions = document.createElement("span");
+    actions.className = "chronicle-choice-actions";
+    [["yes", "destalinYes"], ["no", "destalinNo"]].forEach(function (pair) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-choice", pair[0]);
+      button.setAttribute("data-i18n", pair[1]);
+      button.textContent = typeof t === "function" ? t(pair[1]) : "";
+      actions.appendChild(button);
+    });
+    slip.appendChild(text);
+    slip.appendChild(ask);
+    slip.appendChild(actions);
+  } else {
+    slip.setAttribute("data-i18n", step.slipKey);
+    slip.setAttribute("data-i18n-html", "");
+    slip.innerHTML = typeof t === "function" ? t(step.slipKey) : "";
+  }
+  return slip;
+}
+
+function paintDocStoryMarks(state) {
+  var marks = document.getElementById(state.cfg.marksId);
+  if (!marks) return;
+  var n = state.steps.length || 1;
+  marks.textContent = "";
+  for (var i = 0; i <= n; i++) {
+    var mark = document.createElement("span");
+    mark.className = "chronicle-scrub-mark";
+    mark.style.left = ((i / n) * 100).toFixed(2) + "%";
+    marks.appendChild(mark);
+  }
+}
+
+function revealDocStory(state) {
+  if (!state.pending || !state.pending.length) return;
+  var stepsHost = document.getElementById(state.cfg.stepsId);
+  var slipsHost = document.getElementById(state.cfg.slipsId);
+  var extra = state.pending;
+  state.pending = [];
+  extra.forEach(function (step) {
+    var index = state.steps.length;
+    state.steps.push(step);
+    if (slipsHost) slipsHost.appendChild(createDocStorySlip(step, index));
+    if (stepsHost) {
+      var runway = document.createElement("div");
+      runway.className = "chronicle-step";
+      stepsHost.appendChild(runway);
+    }
+  });
+  paintDocStoryMarks(state);
+}
+
+function mountDocStory(cfg) {
+  var scrolly = document.getElementById(cfg.scrollyId);
+  var pin = document.getElementById(cfg.pinId);
+  var stepsHost = document.getElementById(cfg.stepsId);
+  var slipsHost = document.getElementById(cfg.slipsId);
+  if (!scrolly || !pin || !stepsHost || !slipsHost) return null;
+  var allSteps = docStorySteps(cfg.sectionId);
+  var choiceAt = -1;
+  allSteps.forEach(function (step, index) {
+    if (step.choice) choiceAt = index;
+  });
+  var steps = choiceAt >= 0 ? allSteps.slice(0, choiceAt + 1) : allSteps.slice();
+  var state = {
+    cfg: cfg,
+    steps: steps,
+    pending: choiceAt >= 0 ? allSteps.slice(choiceAt + 1) : [],
+    scrubbing: false,
+    prevIndex: -1
+  };
+  if (!slipsHost.childElementCount) {
+    steps.forEach(function (step, index) {
+      slipsHost.appendChild(createDocStorySlip(step, index));
+      var runway = document.createElement("div");
+      runway.className = "chronicle-step";
+      stepsHost.appendChild(runway);
+    });
+  }
+  var marks = document.getElementById(cfg.marksId);
+  if (marks && !marks.childElementCount) paintDocStoryMarks(state);
+  var input = document.getElementById(cfg.inputId);
+  if (input && !input.dataset.bound) {
+    input.dataset.bound = "1";
+    input.addEventListener("pointerdown", function () { state.scrubbing = true; });
+    input.addEventListener("input", function () {
+      state.scrubbing = true;
+      var scrub = document.getElementById(cfg.scrubId);
+      if (scrub) scrub.classList.add("is-scrubbing");
+      var p = Number(input.value) / 1000;
+      if (scrub) scrub.style.setProperty("--chronicle-t", (Math.max(0, Math.min(1, p)) * 100).toFixed(2) + "%");
+      docStoryScrollTo(state, p);
+    });
+    function endScrub() {
+      state.scrubbing = false;
+      var scrub = document.getElementById(cfg.scrubId);
+      if (scrub) scrub.classList.remove("is-scrubbing");
+      paintDocStoryScrub(state);
+    }
+    input.addEventListener("change", endScrub);
+    input.addEventListener("pointerup", endScrub);
+    input.addEventListener("keyup", endScrub);
+  }
+  if (!slipsHost.dataset.choiceBound) {
+    slipsHost.dataset.choiceBound = "1";
+    slipsHost.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-choice]");
+      if (!button || !slipsHost.contains(button)) return;
+      var choice = button.getAttribute("data-choice");
+      if (choice === "yes") {
+        revealDocStory(state);
+        var index = docStoryIndex(state, docStoryProgress(state));
+        var next = Math.min(state.steps.length - 1, index + 1);
+        docStoryScrollTo(state, (next + 0.42) / state.steps.length, true);
+      } else if (choice === "no") {
+        var section = document.getElementById(state.cfg.sectionId);
+        var following = section && section.nextElementSibling;
+        if (!following) return;
+        window.scrollTo({ top: following.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+      }
+    });
+  }
+  state.sync = function () { syncDocStory(state); };
+  state.layout = function () { layoutDocStory(state); };
+  return state;
+}
+
+var docStories = [];
+
+function docStoryProgress(state) {
+  var scrolly = document.getElementById(state.cfg.scrollyId);
+  var pin = document.getElementById(state.cfg.pinId);
+  if (!scrolly || !pin || !scrolly.classList.contains("is-sticky")) return 0;
+  var top = document.documentElement.getAttribute("data-display") === "phone" ? 8 : 16;
+  var travel = Math.max(0, scrolly.offsetHeight - pin.offsetHeight);
+  var passed = Math.min(travel, Math.max(0, top - scrolly.getBoundingClientRect().top));
+  return travel > 0 ? passed / travel : 0;
+}
+
+function docStoryIndex(state, progress) {
+  var n = state.steps.length;
+  var t = Math.max(0, Math.min(0.9999, progress));
+  return Math.min(n - 1, Math.floor(t * n));
+}
+
+function docStoryScrollTo(state, p, smooth) {
+  var scrolly = document.getElementById(state.cfg.scrollyId);
+  var pin = document.getElementById(state.cfg.pinId);
+  if (!scrolly || !pin) return;
+  p = Math.max(0, Math.min(1, p));
+  var top = document.documentElement.getAttribute("data-display") === "phone" ? 8 : 16;
+  var travel = Math.max(0, scrolly.offsetHeight - pin.offsetHeight);
+  var dy = scrolly.getBoundingClientRect().top - (top - p * travel);
+  if (Math.abs(dy) > 0.5) {
+    if (smooth) window.scrollTo({ top: window.scrollY + dy, behavior: "smooth" });
+    else window.scrollBy(0, dy);
+  }
+  if (smooth) return;
+  if (typeof syncSectionFade === "function") syncSectionFade();
+  syncDocStory(state);
+}
+
+function paintDocStoryScrub(state) {
+  var scrub = document.getElementById(state.cfg.scrubId);
+  var input = document.getElementById(state.cfg.inputId);
+  if (!scrub) return;
+  var p = docStoryProgress(state);
+  scrub.style.setProperty("--chronicle-t", (p * 100).toFixed(2) + "%");
+  if (input && !state.scrubbing) input.value = String(Math.round(p * 1000));
+}
+
+function paintDocStorySlips(state) {
+  var host = document.getElementById(state.cfg.slipsId);
+  if (!host) return;
+  var p = docStoryProgress(state) * state.steps.length;
+  var travel = Math.max(160, host.clientHeight || 0);
+  Array.prototype.forEach.call(host.querySelectorAll(".chronicle-slip"), function (slip) {
+    var n = Number(slip.getAttribute("data-step")) || 1;
+    var local = ageSlipLocal(p, n);
+    var shift;
+    var opacity;
+    if (local < 0) {
+      shift = travel;
+      opacity = 0;
+    } else if (local > 1) {
+      shift = -travel;
+      opacity = 0;
+    } else {
+      shift = ageCardShift(local, travel);
+      opacity = ageCardOpacity(local);
+    }
+    slip.style.transform = "translate(-50%, -50%) translateY(" + shift.toFixed(2) + "px)";
+    slip.style.opacity = opacity.toFixed(3);
+    var live = opacity > 0.15 && local >= 0 && local <= 1;
+    slip.classList.toggle("is-live", live);
+    if (live) slip.removeAttribute("aria-hidden");
+    else slip.setAttribute("aria-hidden", "true");
+    if (typeof t === "function") {
+      var text = slip.querySelector(".chronicle-slip-text");
+      var key = text ? text.getAttribute("data-i18n") : slip.getAttribute("data-i18n");
+      if (key) {
+        var next = t(key);
+        var node = text || slip;
+        if (node._slipHtml !== next) {
+          node._slipHtml = next;
+          node.innerHTML = next;
+        }
+      }
+    }
+  });
+}
+
+function applyDocStory(state, index) {
+  var step = state.steps[index];
+  if (!step) return;
+  var root = document.getElementById(state.cfg.rootId);
+  if (!root) return;
+  var prevPanelId = state.panelId || "";
+  var changed = !!(prevPanelId && prevPanelId !== step.panel);
+  state.panelId = step.panel;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (changed && !reduced) {
+    state.fadingId = prevPanelId;
+    if (state.fadeTimer) clearTimeout(state.fadeTimer);
+    var leaveId = prevPanelId;
+    state.fadeTimer = setTimeout(function () {
+      if (state.fadingId !== leaveId) return;
+      state.fadingId = "";
+      var gone = document.getElementById(leaveId);
+      if (gone) gone.classList.remove("is-prev");
+    }, 750);
+  } else if (changed) {
+    state.fadingId = "";
+  }
+  var fadingId = state.fadingId || "";
+  Array.prototype.forEach.call(root.querySelectorAll(".destalin-panel"), function (panel) {
+    var on = panel.id === step.panel;
+    panel.classList.toggle("is-current", on);
+    panel.classList.toggle("is-prev", !on && panel.id === fadingId);
+    var loupe = panel.querySelector(".ukaz-loupe");
+    var quote = panel.querySelector(".ukaz");
+    if (!loupe || !quote) return;
+    var column = on && step.column;
+    loupe.classList.toggle("is-column", column);
+    quote.classList.toggle("is-column", column);
+    var focus = null;
+    if (column && step.annotId) {
+      var set = ukazAnnotSetByRoot(step.annotRoot);
+      focus = set && ukazAnnotById(set, step.annotId);
+    }
+    syncLoupeFocus(loupe, focus);
+  });
+  syncPageZoom();
+  (DOC_STORY_PAGES[state.cfg.sectionId] || []).forEach(function (page) {
+    var annots = document.getElementById(page.annotRoot);
+    if (!annots) return;
+    var show = step.annotRoot === page.annotRoot && (!!step.annotId || step.showAnnots);
+    annots.hidden = !show;
+    if (!show) {
+      clearUkazAnnot(page.annotRoot);
+      return;
+    }
+    if (step.showAnnots && !step.annotId) {
+      Array.prototype.forEach.call(annots.querySelectorAll(".ukaz-annot"), function (btn) {
+        btn.hidden = false;
+      });
+      clearUkazAnnot(page.annotRoot);
+      return;
+    }
+    Array.prototype.forEach.call(annots.querySelectorAll(".ukaz-annot"), function (btn) {
+      btn.hidden = btn.dataset.annot !== step.annotId;
+    });
+    var annotState = ukazAnnotStateFor(page.annotRoot);
+    if (annotState.active !== step.annotId) setUkazAnnot(page.annotRoot, step.annotId, false);
+    else syncUkazAnnotChrome(page.annotRoot);
+  });
+  if (state.prevIndex < state.cfg.unlockAt && index >= state.cfg.unlockAt && typeof extraMarkSection === "function") {
+    extraMarkSection(state.cfg.unlockSection);
+  }
+  state.prevIndex = index;
+}
+
+function syncDocStory(state) {
+  var scrolly = document.getElementById(state.cfg.scrollyId);
+  if (!scrolly || !scrolly.classList.contains("is-sticky")) return;
+  applyDocStory(state, docStoryIndex(state, docStoryProgress(state)));
+  paintDocStorySlips(state);
+  paintDocStoryScrub(state);
+}
+
+function layoutDocStory(state) {
+  var scrolly = document.getElementById(state.cfg.scrollyId);
+  var stepsHost = document.getElementById(state.cfg.stepsId);
+  if (!scrolly) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scrolly.classList.toggle("is-sticky", !reduced);
+  if (stepsHost) stepsHost.hidden = reduced;
+  if (!reduced) syncDocStory(state);
+}
+
+function layoutDocChronicles() {
+  docStories.forEach(layoutDocStory);
+}
+
+function syncDocChronicles() {
+  docStories.forEach(syncDocStory);
+}
+
+docStories = [
+  mountDocStory({
+    sectionId: "decree-1956",
+    scrollyId: "destalin-scrolly",
+    pinId: "destalin-pin",
+    stepsId: "destalin-steps",
+    slipsId: "destalin-slips",
+    scrubId: "destalin-scrub",
+    marksId: "destalin-scrub-marks",
+    inputId: "destalin-scrub-input",
+    rootId: "destalin",
+    unlockAt: 5,
+    unlockSection: "decree-1956"
+  }),
+  mountDocStory({
+    sectionId: "decree-1989",
+    scrollyId: "rename-scrolly",
+    pinId: "rename-pin",
+    stepsId: "rename-steps",
+    slipsId: "rename-slips",
+    scrubId: "rename-scrub",
+    marksId: "rename-scrub-marks",
+    inputId: "rename-scrub-input",
+    rootId: "rename-1989",
+    unlockAt: 3,
+    unlockSection: "decree-1989"
+  })
+].filter(Boolean);
+layoutDocChronicles();
+

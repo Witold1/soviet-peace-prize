@@ -56,7 +56,11 @@ function heroBuildBoard(opts) {
     }
 
     hero.appendChild(mark);
-    marks.push({ el: mark, face: face, tile: tile, index: index });
+    var views = 0;
+    if (typeof WIKI_VIEWS === "object" && WIKI_VIEWS) {
+      views = Number(WIKI_VIEWS[person.i]) || 0;
+    }
+    marks.push({ el: mark, face: face, tile: tile, index: index, i: person.i, views: views });
   });
 
   return { board: hero, marks: marks, ordered: ordered, withPortrait: withPortrait };

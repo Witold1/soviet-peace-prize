@@ -1,6 +1,6 @@
 // Country affiliation as Pravda wrote it in the caption / decree line:
 // usually a parenthetical ("… (Франция)"), sometimes only in the wording
-// ("президент Китайской академии наук"). Keys match COUNTRY / world.js.
+// ("президент Китайской академии наук"). Keys match COUNTRY.
 
 var PRAVDA_COUNTRY_PAREN = {
   "США": "United States",

@@ -765,11 +765,6 @@ function spreadYearNotes(list, svg) {
 
 function renderAnnounceChart() {
   if (typeof syncAnnounceLegend === "function") syncAnnounceLegend();
-  var source = document.getElementById("announce-source");
-  if (source) {
-    source.setAttribute("data-i18n", "srcAnnounce");
-    source.textContent = t("srcAnnounce");
-  }
   var cap = document.getElementById("cap-announce");
   if (cap) {
     cap.setAttribute("data-i18n", "capAnnounce");
@@ -783,11 +778,6 @@ function renderAnnounceChart() {
   ANNOUNCE_MARKS = [];
   syncAnnounceLegend();
 
-  var source = document.getElementById("announce-source");
-  if (source) {
-    source.setAttribute("data-i18n", "srcAnnounce");
-    source.textContent = t("srcAnnounce");
-  }
   var cap = document.getElementById("cap-announce");
   if (cap) {
     cap.setAttribute("data-i18n", "capAnnounce");

@@ -893,10 +893,8 @@ function refreshOccMorphCopy() {
   var mode = occViewMode || "clouds";
   var figNo = occEl("occ-fig-no");
   var cap = occEl("cap-occ");
-  var source = occEl("src-occ");
   var nKey = mode === "chord" ? "n3b" : mode === "clouds" ? "n3a" : "n3";
   var cKey = mode === "chord" ? "capOccChord" : mode === "clouds" ? "capOcc" : "capOccRain";
-  var sKey = mode === "chord" ? "srcOccChord" : mode === "clouds" ? "srcOcc" : mode === "flock" ? "srcOccFlock" : "srcOccRain";
   if (figNo) {
     figNo.setAttribute("data-i18n", nKey);
     figNo.textContent = t(nKey);
@@ -904,10 +902,6 @@ function refreshOccMorphCopy() {
   if (cap) {
     cap.setAttribute("data-i18n", cKey);
     cap.textContent = t(cKey);
-  }
-  if (source && occUseSticky()) {
-    source.setAttribute("data-i18n", sKey);
-    source.textContent = t(sKey);
   }
   paintOccStacks(occScrollProgressCached);
 }

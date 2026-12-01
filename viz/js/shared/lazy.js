@@ -89,30 +89,6 @@ function renderMap() {
   });
 }
 
-var worldLoadPromise = null;
-function ensureWorldParkLoaded() {
-  if (typeof renderWorldPark === "function") return Promise.resolve();
-  if (worldLoadPromise) return worldLoadPromise;
-  worldLoadPromise = loadScripts([
-    "sections/occupations/occupations-world.js",
-    "sections/years/years-world.js"
-  ]).catch(function (err) {
-    worldLoadPromise = null;
-    throw err;
-  });
-  return worldLoadPromise;
-}
-
-function renderWorldParkIfReady() {
-  if (typeof renderWorldPark === "function") {
-    renderWorldPark();
-    return;
-  }
-  ensureWorldParkLoaded().then(function () {
-    if (typeof renderWorldPark === "function") renderWorldPark();
-  });
-}
-
 var chordLoadPromise = null;
 function ensureOccChordLoaded() {
   if (typeof renderOccChord === "function") return Promise.resolve();
@@ -128,7 +104,6 @@ function ensureOccChordLoaded() {
 
 function bootLazySections() {
   watchNear("births", 600, function () { renderMap(); });
-  watchNear("worlds", 600, function () { renderWorldParkIfReady(); });
   watchNear("occupation", 800, function () {
     ensureOccChordLoaded().then(function () {
       if (typeof renderOccChord === "function") renderOccChord();

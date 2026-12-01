@@ -212,7 +212,7 @@ var COUNTRY_GEN = {
 
 var I18N = {
   en: {
-    title: "From the Stalin Prize to the Lenin Prize: the Soviet international prize for strengthening peace among the peoples",
+    title: "From the Stalin Prize to the Lenin Prize: the Soviet international prize “For Strengthening Peace Among the Peoples”",
     langLabel: "Language",
     displayLabel: "Display",
     display_phone: "Phone",
@@ -234,25 +234,21 @@ var I18N = {
     tocGhost: "Ghost winners (draft)",
     pressPlateKicker: "Decree",
     pressPlateWho: "of the Presidium of the Supreme Soviet of the USSR",
-    fn1: "For example, here are two lists of peace prizes: <a href=\"https://en.wikipedia.org/wiki/List_of_peace_prizes\">List of peace prizes from English Wikipedia</a> and <a href=\"https://peacebellfoundation.org/peace-prizes/\">Peace Prizes, from the Peace Bell Foundation (501(c)(3) non-profit)</a>.",
-    fn2: "For example, see Taylor O’Connor’s account of seventy-two peace prizes: descriptions of each, then a generalization and an analysis. <a href=\"https://everydaypeacebuilding.com/peace-prize-award/\">Mapping 72 Peace Prize Award Programs Around the World, by Taylor O’Connor from Everyday Peacebuilding consultancy, 7 September 2023</a>.",
-    fn3: "The most accessible online documents on the subject of this project. The <a href=\"https://ru.wikisource.org/wiki/Указ_Президиума_ВС_СССР_от_24.03.1951_о_дипломе_лауреата_международной_Сталинской_премии_«За_укрепление_мира_между_народами»\">decree on the diploma</a> and the <a href=\"https://ru.wikisource.org/wiki/Указ_Президиума_ВС_СССР_от_24.03.1951_о_золотой_нагрудной_медали_лауреата_международной_Сталинской_премии_«За_укрепление_мира_между_народами»\">decree on the gold breast medal</a> are on Wikisource. A transcription of the founding decree is also on <a href=\"https://oldgazette.org/pravda/21121949/text2.html#1\">oldgazette.org</a>.",
-    fn4: "“Classes” are set by the author of this work. First, for simplicity, we take the first word (phrase) in the decree and assign it to one of six “classes.” For example, “to the honorary director of the École Normale (Higher Normal School) at Sèvres” - scientist; “to a woman writer” - cultural figure.",
+    fn1: "For example, two lists of peace prizes: <a href=\"https://en.wikipedia.org/wiki/List_of_peace_prizes\">List of peace prizes, English Wikipedia</a> and <a href=\"https://peacebellfoundation.org/peace-prizes/\">Peace Prizes, Peace Bell Foundation</a>.",
+    fn2: "For example, see Taylor O’Connor’s account of seventy-two peace prizes: a description of each, then a summary, then an analysis. <a href=\"https://everydaypeacebuilding.com/peace-prize-award/\">Mapping 72 Peace Prize Award Programs Around the World, by Taylor O’Connor from Everyday Peacebuilding consultancy, September 7, 2023</a>.",
+    fn3: "The most accessible online documents on the subject of this project. The <a href=\"https://ru.wikisource.org/wiki/Указ_Президиума_ВС_СССР_от_24.03.1951_о_дипломе_лауреата_международной_Сталинской_премии_«За_укрепление_мира_между_народами»\">decree on the diploma</a> and the <a href=\"https://ru.wikisource.org/wiki/Указ_Президиума_ВС_СССР_от_24.03.1951_о_золотой_нагрудной_медали_лауреата_международной_Сталинской_премии_«За_укрепление_мира_между_народами»\">decree on the gold medal</a> are on Wikisource. A typed text of the founding decree is also on <a href=\"https://oldgazette.org/pravda/21121949/text2.html#1\">oldgazette.org</a>.",
+    fn4: "“Classes” are set by the author of this work. For simplicity, the first word or phrase in the decree goes to one of six classes. “Honorary director of the École Normale at Sèvres”: a scientist. “A woman writer”: a cultural figure.",
     fn5: "66 out of 161 laureates are described in the decree with more than one phrase. For example, “to a professor, member of parliament”; “to a pastor, public figure”; “to a public and state figure”; “to a professor of international and church law at the University of Graz.” We classify both and visualize the overlap.",
-    fn6: "“Awardings” or “conferrals” here means announcements of laureates, award cycles, or award periods. That did not guarantee that the prize was handed over or received soon - for many reasons.",
-    fn7: "For many freedom fighters, and often in the Cold War more broadly, award, announcement, and handover were not the same day. Take Nelson Mandela. <em>Award:</em> the decision was taken to give him the International Lenin Peace Prize. <em>Announcement:</em> the decision was made public, for example in <em>Pravda</em>. <em>Honoring:</em> Mandela was named a laureate. <em>Handover:</em> the prize was physically given to him - he collected it only twelve years later (<a href=\"https://www.deseret.com/2002/10/30/19685808/mandela-finally-picks-up-his-lenin-peace-prize/\">Deseret News, 30 October 2002</a>). The charts here follow the year named in the decree and the announcement day, not the day the medal changed hands.",
-    fn8: "The decree is also available online in the official bulletin of state acts of the Soviet Supreme Soviet - a rough analogue of the American Federal Register. <a href=\"https://docs.historyrussia.org/ru/nodes/521433-o-pereimenovanii-mezhdunarodnyh-stalinskih-premiy-v-mezhdunarodnye-leninskie-premii-locale-nil-za-ukreplenie-mira-mezhdu-narodami-locale-nil-ukaz-prezidiuma-verhovnogo-soveta-sssr-moskva-6-sentyabrya-1956-g#mode/inspect/page/1/zoom/4\">Scan: Vedomosti of the Supreme Soviet of the USSR, 1956, no. 18, art. 393, page 258</a>.",
-    fn9: "Also mentioned in the official bulletin of state acts of the Soviet Supreme Soviet, <a href=\"https://vedomosti.sssr.su/1989/29/\">1989, no. 27, art. 534</a>, but not scanned.",
-    fn10: "The 19th and 20th centuries were a time of active, documented border change. States and polities appeared and vanished. Millions of people moved - by choice or against their will. So we first geocoded the laureates’ birthplaces on the basis of Wikidata to show the overall scatter, then aggregated them into “birthplace regions” that are easier to compare by eye. From the prize decrees we then took, for each laureate, the country as whose representative they were named (their affiliation) and likewise sorted those into “regions of activity” at the time of the prize. After that we compared these “regions” with each other.",
+    fn6: "A round of the prize, here, means an announcement of laureates: one cycle, or a span of years. It did not mean the prize was handed over soon. There were many reasons it might not be.",
+    fn7: "For many freedom fighters, and often in the Cold War more broadly, these were not the same day. Take Nelson Mandela. <em>Decision:</em> the committee resolved to give him the International Lenin Peace Prize. <em>Announcement:</em> the decision was published, for example in <em>Pravda</em>. <em>Honoring:</em> the title of laureate was his. <em>Handover:</em> the medal reached him only twelve years later (<a href=\"https://www.deseret.com/2002/10/30/19685808/mandela-finally-picks-up-his-lenin-peace-prize/\">Deseret News, October 30, 2002</a>). The charts here follow the year named in the decree and the announcement day, not the day the medal changed hands.",
+    fn8: "The same decree is in <em>Vedomosti</em> of the Supreme Soviet of the USSR, the bulletin that printed laws and decrees. <a href=\"https://docs.historyrussia.org/ru/nodes/521433-o-pereimenovanii-mezhdunarodnyh-stalinskih-premiy-v-mezhdunarodnye-leninskie-premii-locale-nil-za-ukreplenie-mira-mezhdu-narodami-locale-nil-ukaz-prezidiuma-verhovnogo-soveta-sssr-moskva-6-sentyabrya-1956-g#mode/inspect/page/1/zoom/4\">Scan: Vedomosti of the Supreme Soviet of the USSR, 1956, no. 18, art. 393, page 258</a>.",
+    fn9: "Also listed in Vedomosti of the Supreme Soviet of the USSR, <a href=\"https://vedomosti.sssr.su/1989/29/\">1989, no. 27, art. 534</a>, but not scanned.",
+    fn10: "The 19th and 20th centuries were a time of active, documented border change. States and polities appeared and vanished. Millions of people moved - by choice or against their will. So we first geocoded the laureates’ birthplaces on the basis of Wikidata to show the overall scatter, then aggregated them into “birthplace regions” that are easier to compare by eye. From the prize decrees we then took, for each laureate, the country they were named as representing, and sorted those countries into “regions of activity” at the time of the prize. After that we compared these “regions” with each other.",
     fn11: "“2 in 3” is the middle two-thirds of the list by age on the announcement day: from the 16.7th percentile (one-sixth from the young end) to the 83.3rd (one-sixth from the old end). The dashed marks on the chart are those percentile ages; the middle dashed line is the mean.",
-    h1: "From the Stalin Prize to the Lenin Prize: the Soviet international prize for strengthening peace among the peoples",
+    fn12: "Under Soviet law, full power belonged to the Soviets (parliaments, representative bodies), and the Western separation of powers was considered a “bourgeois” relic. In a “classless society,” the whole people was said to have one interest.",
+    h1: "From the Stalin Prize to the Lenin Prize: the Soviet international prize “For Strengthening Peace Among the Peoples”",
     opener: "For forty years, from 1950 to 1990, the Soviet Union awarded a peace prize of its own. It ended with the state that gave it.",
-    intro: "Peace prizes are awarded by <button type=\"button\" class=\"fn-ref\" id=\"fnref-1\" data-fn=\"1\">many kinds of institutions</button>. Governments give them, and so do religious organizations, universities, and private foundations. Some are known around the world, and some are known mainly to the people who receive them. Some last only a few years and then disappear. Others are still awarded decades after they were founded. Each prize works from its own definition of peace and of peacebuilding, and each awarding committee judges by its own standards and <button type=\"button\" class=\"fn-ref\" id=\"fnref-2\" data-fn=\"2\">its own biases</button>. The story below is about one of the longest, most mass-scale, and most important peace prizes of the twentieth century.",
-    hook: "<p><strong>[черновик] Копипаста из немецкой википедии</strong> The International Lenin Prize for Strengthening Peace Among Peoples (until 1955: International Stalin Prize for Strengthening Peace Among Peoples) was established on December 20, 1949, by the Presidium of the Supreme Soviet of the USSR on the occasion of Joseph Stalin's seventieth birthday. It was awarded annually in Moscow to up to ten people.</p><p>The award was considered the Soviet Union's answer to the Nobel Peace Prize and was bestowed by an international prize committee. Usually, several people were honored at a time. The chairman of the prize committee was the physicist Dmitri Skobelzyn from 1950 to 1973, followed by the oncologist Nikolai Blokhin until 1987, and finally, after the prize was restructured in 1989, the welding engineer Borys Paton.</p><p>In the course of de-Stalinization, the name was changed by decree of the Presidium of the Supreme Soviet on September 6, 1956, to the International Lenin Prize for Strengthening Peace Among Peoples (Russian: Международная Ленинская премия «За укрепление мира между народами»). All previous laureates were asked to return their medals for exchange. Subsequently, the announcement of the laureates no longer took place on Stalin's birthday in December, but usually on May 1.</p><p>On December 11, 1989, the Supreme Soviet reorganized the awarding of the prize. It was to be awarded every two years; the recipient(s) were to be announced on Lenin's birthday, April 22. Only one more prize was awarded under the new rules until the dissolution of the Soviet Union in 1991.</p>",
-    coldWarEssay: "<p><strong>[черновик] один абзац про идеологический контекст: указ говорит о «мире без пристрастий», Запад видит инструмент влияния; зеркальное недоверие к Нобелю. Зачем: сдвиг от «что это» к «как это читали в холодной войне» перед тем, как идти в Who they were.</strong> The prize's founding document declared it to be an award for people who contributed to strengthening peace and fought against warmongers. It claimed to be free from political, religious, racial, or other biases. However, as multiple “fires” kept flaring up across various theaters of the global standoff popularized under the name of the Cold War, the Capitalist bloc came to frame the Soviet peace prize as an instrument of ideological influence from the Communist bloc. Unambiguous affiliation - the Soviet legislative branch established it and selected the international committee to discuss the nominations - with the leading player of the rival camp didn't ease the hostility. Notably, a very similar distrust existed on the other side of the “Iron Curtain” regarding the West’s own premier award, the Nobel Peace Prize.</p>",
-    occEssay: "<p><strong>[нейрослоп] кто по роду публичной жизни: 64 statesmen / 49 culture + остальные; 27 женщин и где они стоят.</strong> The decree of 1949 assigns the prize to citizens of any country for the struggle against the instigators of war. The clouds show the kind of public life those people brought into the list.</p><p>Of the 161 people with portraits in this telling, 64 are classed as statesmen and 49 as cultural figures. Together they are most of the list. There are 15 scientists, 16 civic leaders, 10 religious figures, and 7 labor-movement figures. Twenty-seven are women. Twelve of the women are in the statesmen cloud, and seven are civic leaders. The cultural cloud holds four women, and so does the scientific cloud. The religious cloud and the labor cloud hold none.</p>",
-    yearEssay: "<p><strong>[нейрослоп] обещание 5–10 в год держится только в начале; потом столбцы ниже, мультилетние когорты; дыры 1987–89; женщины по годам.</strong> The decree of 1949 promised five to ten prizes a year. The columns keep that promise only at the start.</p><p>From 1950 through 1955 there are six full years and 45 people. The shortest of those columns has six, and in 1953 the column reaches ten, the ceiling the decree set for itself. From 1956 the prize goes on, but the columns sit lower, often at four or five, and from the late 1960s a cohort often covers two years. The span 1980-1982 covers three. There are twenty-nine cohorts in all. One of them, 1990, is a single person. The list has no cohort of its own for 1987, 1988, or 1989 in the portrait charts.</p><p>Women are in the prize from the first year: three of the seven in 1950. After that, whole years pass without them. They stand thickest in the 1977-1978 cohort, four of six. Among the Stalin-year laureates, 10 of 45 are women. Among the later laureates with portraits, 17 of 116.</p>",
-    renameEssay: "<p><strong>[нейрослоп] мост к карусели «Правды»: смерть Сталина → культ личности → переименование; что указ 1956 делает и чего не делает.</strong> On the chart, 1956 is not an empty year. That cohort has seven people with portraits, and the list already counts them as Lenin laureates. Between Stalin’s death and the renaming there are about three years of <em>Pravda</em> - on the order of a thousand issues. The carousel opens on the death announcement and then on ordinary front pages of a party struggle already under way: a crisis of leadership, and conflicting views and strategic plans in politics and the economy. The pattern is familiar - not a repeat, but a rhyme: like the Second Triumvirate after Caesar’s death (Octavian, Antony, Lepidus), or the Thermidorian Reaction in France after Robespierre’s execution. History doesn't repeat itself, but it often rhymes. Most of that carousel is noise for this story. Two frames matter: on 2 July 1956 the paper prints the Central Committee resolution “On overcoming the cult of personality and its consequences”; in September the prize changes its name, and the portrait on the medal.</p><p>The renaming decree is dated 6 September 1956. It does not found a new prize, and it does not close the old one. The first sentence explains the renaming by the wishes of the committees. The sum does not change: still 100,000 rubles. Point 3 extends to the laureates of 1950-1955 only the diploma and the medal, subparagraphs (a) and (b), and does not extend the cash. Those earlier laureates, as the text above has already said, were asked to hand the medal back for exchange: the old one bears Stalin, the new one bears Lenin. The decree still says each year, and up to ten. No column after 1953 reaches ten.</p>",
+    intro: "Peace prizes are awarded by <button type=\"button\" class=\"fn-ref\" id=\"fnref-1\" data-fn=\"1\">many kinds of institutions</button>. Governments give them, and so do religious organizations, universities, and private foundations. Some are known around the world, and some are known mainly to the people who receive them. Some last only a few years and then disappear. Others are still awarded decades after they were founded. Each prize works from its own definition of peace and of peacebuilding, and each prize committee judges by its own standards and <button type=\"button\" class=\"fn-ref\" id=\"fnref-2\" data-fn=\"2\">its own biases</button>. The story below is about one of the longest-running, most widely awarded, and most important peace prizes of the twentieth century.",
     destalinLabel: "De-Stalinization in Pravda, 1953-1956",
     destalinNext: "Next",
     destalinPrev: "Previous",
@@ -262,104 +258,91 @@ var I18N = {
     destalinAskBeria: "What happened next?",
     destalinAskMalenkov: "What happened next?",
     destalinAskCult: "How did that affect the prize?",
-    destalinAskRename: "But why?",
+    destalinAskRename: "But why did this happen?",
+    destalinWantKnow: "Want to know?",
+    destalinYes: "Yes",
+    destalinNo: "No",
     destalinClickHint: "click to see",
-    destalinCapDeath: "Three and a half years earlier Stalin died; he had combined the roles of head of the ruling party and head of government (paramount leader). A struggle for power began among the “collective” of elites",
-    destalinCapBeria: "Four months later Beria, head of Internal Affairs and of the security apparatus, formerly the NKVD, is removed (soon executed)",
-    destalinCapMalenkov: "Two years later Malenkov steps down as head of government",
-    destalinCapCult: "In three years Khrushchev, head of the ruling party, consolidates power; he also speaks of Stalin’s cult of personality. Another year and a half later he combines both of Stalin’s roles in himself",
-    destalinCapRename: "On 6 September 1956 the prize was renamed from the Stalin Prize to the Lenin Prize",
-    destalinDeathScanAlt: "Pravda, 6 March 1953, page 1, announcing the death of J. V. Stalin.",
+    destalinCapDeath: "Three and a half years earlier, <mark>Stalin dies</mark>",
+    destalinCapBeria: "Four months later <mark>Beria, head of state security, is dismissed and expelled from the party</mark>. Soon he is shot",
+    destalinCapMalenkov: "Two years after that, <mark>Malenkov steps down too</mark>",
+    destalinCapCult: "Within three years <mark>Khrushchev has more and more of the power</mark>, and he is the one who speaks of Stalin’s cult of personality.",
+    destalinCapRename: "On September 6, 1956 the prize is <mark>renamed</mark>",
+    destalinRenameSum: "One ideological symbol replaced another. The procedure and the idea of the prize did not change. This was a <mark>visual change</mark>.<br>Earlier laureates were asked to hand back the medals with Stalin on them, to be exchanged. There are no statistics on the exchange. Early medals are now hard to find, or even to see.",
+    destalinDeathScanAlt: "Pravda, March 6, 1953, page 1, announcing the death of J. V. Stalin.",
     destalinDeathSide: "Enlarge the death announcement",
-    destalinDeathSource: "Front page of <em>Pravda</em> announcing the death of J. V. Stalin, including the medical report. <a href=\"https://archive.org/details/195365_1389\" title=\"Pravda, 6 March 1953, no. 65 (12633), page 1\">Scan of the issue</a>.",
-    destalin1953191ScanAlt: "Pravda, 10 July 1953, page 1, with the report on Beria’s removal.",
+    destalinDeathSource: "Front page of <em>Pravda</em> announcing the death of J. V. Stalin, including the medical report. <a href=\"https://archive.org/details/195365_1389\" title=\"Pravda, March 6, 1953, no. 65 (12633), page 1\">Scan of the issue</a>.",
+    destalin1953191ScanAlt: "Pravda, July 10, 1953, page 1, with the report on Beria’s removal.",
     destalinBeriaSide: "Enlarge the Beria report",
-    destalin1953191Source: "Front page of <em>Pravda</em> with the Central Committee report and the Presidium decree removing L. P. Beria. <a href=\"https://archive.org/details/1953191_3088\" title=\"Pravda, 10 July 1953, no. 191 (12759), page 1\">Scan of the issue</a>.",
-    destalin1955040ScanAlt: "Pravda, 9 February 1955, page 1, with Malenkov’s resignation from the Council of Ministers.",
+    destalin1953191Source: "Front page of <em>Pravda</em> with the Central Committee report and the Presidium decree removing L. P. Beria. <a href=\"https://archive.org/details/1953191_3088\" title=\"Pravda, July 10, 1953, no. 191 (12759), page 1\">Scan of the issue</a>.",
+    destalin1955040ScanAlt: "Pravda, February 9, 1955, page 1, with Malenkov’s resignation from the Council of Ministers.",
     destalinMalenkovSide: "Enlarge the Malenkov resignation",
-    destalin1955040Source: "Front page of <em>Pravda</em> with the Supreme Soviet session that accepted G. M. Malenkov’s resignation as Chairman of the Council of Ministers. <a href=\"https://archive.org/details/195540_9158\" title=\"Pravda, 9 February 1955, no. 40 (13338), page 1\">Scan of the issue</a>.",
-    destalinCultScanAlt: "Pravda, 2 July 1956, page 1, with the Central Committee resolution on overcoming the cult of personality.",
+    destalin1955040Source: "Front page of <em>Pravda</em> with the Supreme Soviet session that accepted G. M. Malenkov’s resignation as Chairman of the Council of Ministers. <a href=\"https://archive.org/details/195540_9158\" title=\"Pravda, February 9, 1955, no. 40 (13338), page 1\">Scan of the issue</a>.",
+    destalinCultScanAlt: "Pravda, July 2, 1956, page 1, with the Central Committee resolution on overcoming the cult of personality.",
     destalinCultSide: "Enlarge the resolution title",
-    destalinCultSource: "Front page of <em>Pravda</em> with the Central Committee resolution on overcoming the cult of personality. <a href=\"https://archive.org/details/1956184_2372\" title=\"Pravda, 2 July 1956, no. 184 (13847), page 1\">Scan of the issue</a>.",
-    ageEssay: "<p><strong>[нейрослоп] средний ~60; мало молодых; премия = уже состоявшиеся биографии.</strong> The decree speaks of outstanding service. On the age chart that service belongs to a long public life. The mean sits near sixty, and the dashed line stands about there. Only eight people were under forty. Twenty-one were seventy-five or older. The mass of the list lies between those edges: 70 people from 40 to 59, and 62 from 60 to 74.</p><p>The women are a little younger than the men on average, about 57 against about 61. The gap is small. In this too the prize reads as a list of public lives already made. The youngest and the oldest are named in the line under this paragraph. The empty left end of the scale matters more than the extreme.</p>",
-    mapEssay: "<p><strong>[нейрослоп] география рождений vs страна в указе; почему «регионы», а не только точки.</strong> The nineteenth and twentieth centuries were a time of well-documented border change. States appeared and vanished. Millions of people moved - by choice or against their will. So we first geocoded birthplaces from Wikidata to show the overall scatter, then grouped those points into “regions” that are easier to compare by eye. Finally we set those birth regions beside the regions of the countries named in the prize decree.</p>",
-    decree: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Decree</p><p>of the Presidium of the Supreme Soviet of the USSR</p><p>On the establishment of the international</p><p>Stalin Prizes</p><p>\"For strengthening peace among the peoples\"</p></header><div class=\"ukaz-body\"><p>1. Establish the international Stalin Prizes \"For strengthening peace among the peoples.\"</p><p>The prizes are awarded to citizens of any country in the world, regardless of political, religious, and racial differences, for outstanding service in the struggle against the instigators of war and for the strengthening of peace.</p><p>2. Establish that persons awarded the international Stalin Prize receive:</p><ul class=\"ukaz-items\"><li>a) a diploma of laureate of the international Stalin Prize;</li><li>b) a gold breast medal with a portrait of J. V. Stalin;</li><li>c) a cash prize of 100,000 rubles.</li></ul><p>3. Establish that the international Stalin Prizes \"For strengthening peace among the peoples\" are awarded each year, from 5 to 10 prizes, by a special Committee for the International Stalin Prizes, formed by the Presidium of the Supreme Soviet of the USSR from representatives of the democratic forces of various countries of the world.</p><p>4. Award the prizes on the birthday of Joseph Vissarionovich Stalin - 21 December of each year.</p><p>Award the first prizes in 1950.</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-sign\">Chairman of the Presidium of the Supreme Soviet of the USSR <span class=\"ukaz-who\">N. SHVERNIK.</span></p><p class=\"ukaz-sign\">Secretary of the Presidium of the Supreme Soviet of the USSR <span class=\"ukaz-who\">A. GORKIN.</span></p><p class=\"ukaz-place\">Moscow, the Kremlin. 20 December 1949.</p></footer>",
+    destalinCultSource: "Front page of <em>Pravda</em> with the Central Committee resolution on overcoming the cult of personality. <a href=\"https://archive.org/details/1956184_2372\" title=\"Pravda, July 2, 1956, no. 184 (13847), page 1\">Scan of the issue</a>.",
     seeOriginal: "See the original",
-    seeText: "See the transcription",
+    seeText: "See the text",
     decreeAnnotTitle: "On the establishment of the international Stalin Prizes “For strengthening peace among the peoples”",
-    decreeAnnotAnyone: "…citizens of any country in the world, regardless of their political, religious, and racial differences, for outstanding service in the struggle against the instigators of war and for the strengthening of peace.",
-    decreeAnnotGifts: "…a gold breast medal; a cash prize of 100,000 rubles.",
-    decreeAnnotBirthday: "Award the prizes on the birthday of Joseph Vissarionovich Stalin - 21 December of each year.",
+    decreeAnnotAnyone: "…citizens of any country in the world, regardless of their political, religious, and racial differences, for outstanding services in the struggle against the instigators of war and for the strengthening of peace.",
+    decreeAnnotGifts: "…a gold medal worn on the chest; a cash prize of 100,000 rubles.",
+    decreeAnnotBirthday: "Award the prizes on the birthday of Joseph Vissarionovich Stalin - December 21 of each year.",
     renameAnnotTitle: "On renaming the international Stalin Prizes as the international Lenin Prizes “For strengthening peace among the peoples”",
-    renameAnnotMedal: "…a gold breast medal with a portrait of V. I. Lenin; a cash prize of 100,000 rubles.",
-    renameAnnotExchange: "Extend subparagraphs (a) and (b) of § 2 - the diploma and the medal, not the cash - also to persons who received the prize in 1950-1955.",
+    renameAnnotMedal: "…a gold medal worn on the chest, with a portrait of V. I. Lenin; a cash prize of 100,000 rubles.",
+    renameAnnotExchange: "Extend subparagraphs (a) and (b) of § 2 - the diploma and the medal, not the cash - also to persons awarded the prize in 1950–1955.",
     renameAnnotTen: "…awarded each year, up to 10 prizes, by the Committee for the International Lenin Prizes.",
-    destalinAnnotDeath: "On 5 March at 9:50 p.m., after a serious illness, the Chairman of the Council of Ministers … Joseph Vissarionovich STALIN passed away.",
-    destalinAnnotBeria: "…having heard and discussed the report of Comrade G. M. Malenkov on the criminal anti-party and anti-state actions of L. P. Beria, aimed at undermining the Soviet state in the interests of foreign capital…",
-    destalinAnnotMalenkov: "The Supreme Soviet of the USSR accepted the statement of Comrade G. M. Malenkov and relieved him of his duties as Chairman of the Council of Ministers of the USSR.",
-    destalinAnnotCult: "On overcoming the cult of personality and its consequences",
-    decreeScanAlt: "Pravda, 21 December 1949, page 2, with the decree marked in the upper left column.",
+    destalinAnnotDeath: "Stalin combined two important roles — head of the government and leader of the party. After his death, power passed to “collective leadership”, and a struggle began among the leading factions of the elite. The Soviet system rejected the <button type=\"button\" class=\"fn-ref\" id=\"fnref-12\" data-fn=\"12\">“separation of powers”</button>, but everyone in that elite feared power gathered into one person's hands, so elaborate informal checks were built.",
+    destalinAnnotBeria: "The report “…on the criminal anti-party and anti-state actions of L. P. Beria, aimed at undermining the Soviet state in the interests of foreign capital…” was read to the party leadership by <mark>Malenkov, head of the government</mark>",
+    destalinAnnotMalenkov: "The Soviet parliament goes along. In one sitting it accepts both Malenkov’s resignation, at his own request, and the proposal of <mark>Khrushchev, head of the party</mark>, to name Bulganin the new head of the government.",
+    destalinAnnotCult: "He speaks of Stalin’s cult of personality.<br>A year and a half after that, he holds both of Stalin’s offices",
+    decreeScanAlt: "Pravda, December 21, 1949, page 2, with the decree marked in the upper left column.",
     decreeSide: "Enlarge the decree",
     decreePage: "Whole page",
     decreeSource: "The second page of <em>Pravda</em>, the official newspaper of the Soviet Communist Party - an issue devoted to the 70th anniversary of J. Stalin, with <button type=\"button\" class=\"fn-ref\" id=\"fnref-3\" data-fn=\"3\">the printed decree establishing the Soviet peace prize</button>.",
-    rename: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Decree</p><p>of the Presidium of the Supreme Soviet of the USSR</p><p>On renaming the international</p><p>Stalin Prizes</p><p>as the international Lenin Prizes</p><p>\"For strengthening peace among the peoples\"</p></header><div class=\"ukaz-body\"><p>1. Taking into account the wishes of the Committees for the International Stalin Prizes,<sup>1</sup> rename the international Stalin Prizes as the international Lenin Prizes \"For strengthening peace among the peoples.\"</p><p>2. Establish that persons awarded the international Lenin Prize receive:</p><ul class=\"ukaz-items\"><li>a) a diploma of laureate of the international Lenin Prize;</li><li>b) a gold breast medal with a portrait of V. I. Lenin;</li><li>c) a cash prize of 100,000 rubles.</li></ul><p>3. Extend subparagraphs (a) and (b) of § 2 of this Decree also to persons who received the International Prize \"For strengthening peace among the peoples\" in 1950-1955.</p><p>4. Establish that the international Lenin Prizes \"For strengthening peace among the peoples\" are awarded each year, up to 10 prizes, by the Committee for the International Lenin Prizes.</p><p>5. The procedure for nominating candidates for the international Lenin Prizes \"For strengthening peace among the peoples,\" and the conditions for awarding these prizes, are drawn up and published by the Committee for the International Lenin Prizes.</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-place\">Moscow, the Kremlin. 6 September 1956.</p></footer><p class=\"ukaz-note\"><sup>1</sup> They were established by the Decree of the Presidium of the Supreme Soviet of the USSR of 20 December 1949 (Vedomosti of the Supreme Soviet of the USSR, 1949, no. 66).</p>",
-    renameScanAlt: "Pravda, 8 September 1956, page 1, with the renaming decree marked in the lower left.",
-    renameSource: "The picture is a page of <em>Pravda</em> with the printed decree <button type=\"button\" class=\"fn-ref\" id=\"fnref-8\" data-fn=\"8\">renaming the prize</button>. <a href=\"https://archive.org/details/1956252_3945\" title=\"Pravda, 8 September 1956, no. 252 (13915), page 1\">Scan of the issue</a>.",
-    rename1989Essay: "<p><strong>[нейрослоп] короткий: постановление 11.12.1989; под новым именем только Мандела; дальше распад.</strong> The resolution is dated 11 December 1989. The full text sits elsewhere - and it is more than a rename.</p><p>Only one prize was given under the new name: Mandela, for 1990. The Union dissolved the next year.</p>",
-    rename1989: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Resolution</p><p>of the Presidium of the Supreme Soviet of the USSR</p><p>of 11 December 1989, No. 905-1</p><p>On the International Lenin Peace Prize</p></header><div class=\"ukaz-body\"><p class=\"ukaz-note\"><em>Pravda</em>, 12 December 1989: “According to a report by the Committee of the Supreme Soviet of the USSR on International Affairs, presented by A. S. Dzasokhov, the issue of the International Lenin Peace Prize was considered. A new statute of the prize and the regulations on the Committee for International Lenin Peace Prizes were approved.”</p><p>Having considered the proposal of the Committee of the Supreme Soviet of the USSR on International Affairs on transforming the International Lenin Prize \"For strengthening peace among the peoples\" and improving the practice of its awarding in light of the present stage of the movement of broad public forces for the survival of humanity, the building of a nuclear-free and nonviolent world, and the establishment in international affairs of new political thinking, the Presidium of the Supreme Soviet of the USSR resolves:</p><p>1. Consider it expedient henceforth to name the International Lenin Prize \"For strengthening peace among the peoples\" the International Lenin Peace Prize.</p><p>2. Approve the Statute of the International Lenin Peace Prize.</p><p>3. Approve the Regulations on the Committee for the International Lenin Peace Prizes.</p><p>4. Consider as no longer in force:</p><ul class=\"ukaz-items\"><li>the Decree of the Presidium of the Supreme Soviet of the USSR of 6 September 1956 \"On the international Lenin Prizes 'For strengthening peace among the peoples'\" as amended by the Decrees of 15 February 1980 and 26 November 1986;</li><li>the Decree of the Presidium of the Supreme Soviet of the USSR of 22 April 1957 \"On the approval of the diploma and the gold breast medal of a laureate of the International Lenin Prize 'For strengthening peace among the peoples'\" as amended by the Decree of 15 February 1980;</li><li>the Resolution of the Presidium of the Supreme Soviet of the USSR of 22 April 1966 \"On the Committee for the international Lenin Prizes 'For strengthening peace among the peoples'\" as amended by the Decrees of 15 February 1980 and 26 November 1986.</li></ul></div><header class=\"ukaz-head\"><p class=\"ukaz-kicker\">From the Statute</p><p>of the International Lenin Peace Prize</p><p>(approved by the same resolution)</p></header><div class=\"ukaz-body\"><p>1. The International Lenin Peace Prize is awarded to citizens of any country, irrespective of political views, nationality, race, religious belief and social status, for outstanding services in activities aimed at preventing nuclear catastrophe, ending the arms race and achieving disarmament, ensuring universal security, building a nuclear-free and nonviolent world, and strengthening the international community on the principles of new political thinking, and also for a contribution to the struggle for universal human interests and values.</p><p>3. Candidates for the prize may be nominated by: governments; academies of sciences; associations of scientists; unions of writers, journalists, artists, and composers; associations of lawyers; women’s and youth associations and organizations; initiative groups; national and international public funds, organizations and movements; scientific and research centers, institutes and institutions; educational institutions.</p><p>7. … The decision of the Committee on awarding the prize is published in the press on the birthday of V. I. Lenin - 22 April of the corresponding year.</p><p>9. Persons awarded the International Lenin Peace Prize receive: a diploma of laureate of the International Lenin Peace Prize; a gold breast medal with a portrait of V. I. Lenin; a cash part of the prize in the amount of 50,000 rubles or an equivalent sum in foreign currency. …</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-place\">Moscow, the Kremlin. 11 December 1989.</p></footer>",
-    rename1989ScanAlt: "Pravda, 12 December 1989, page 1, with the Presidium meeting note marked in the upper right column.",
-    rename1989Source: "The picture is a page of <em>Pravda</em> reporting the Presidium meeting the day after the resolution; details are not printed. The full resolution and the statute it approved are elsewhere. <a href=\"http://pravo.levonevsky.org/baza/soviet/sssr1118.htm\">Transcription of the resolution and statute</a>. <a href=\"https://archive.org/details/1989346_4216\" title=\"Pravda, 12 December 1989, no. 346 (26064), page 1\">Scan of the issue</a>. <a href=\"https://vedomosti.sssr.su/1989/29/\">Vedomosti of the Congress of People's Deputies of the USSR and the Supreme Soviet of the USSR, 1989, no. 27, art. 534</a>.",
+    rename: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Decree</p><p>of the Presidium of the Supreme Soviet of the USSR</p><p>On renaming the international</p><p>Stalin Prizes</p><p>as the international Lenin Prizes</p><p>\"For strengthening peace among the peoples\"</p></header><div class=\"ukaz-body\"><p>1. Taking into account the wishes of the Committees for the International Stalin Prizes,<sup>1</sup> rename the international Stalin Prizes as the international Lenin Prizes \"For strengthening peace among the peoples.\"</p><p>2. Establish that persons awarded the international Lenin Prize receive:</p><ul class=\"ukaz-items\"><li>a) a diploma of laureate of the international Lenin Prize;</li><li>b) a gold medal worn on the chest, with a portrait of V. I. Lenin;</li><li>c) a cash prize of 100,000 rubles.</li></ul><p>3. Extend subparagraphs (a) and (b) of § 2 of this Decree also to persons awarded the International Prize \"For strengthening peace among the peoples\" in 1950-1955.</p><p>4. Establish that the international Lenin Prizes \"For strengthening peace among the peoples\" are awarded each year, up to 10 prizes, by the Committee for the International Lenin Prizes.</p><p>5. The procedure for nominating candidates for the international Lenin Prizes \"For strengthening peace among the peoples,\" and the conditions for awarding these prizes, are drawn up and published by the Committee for the International Lenin Prizes.</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-place\">Moscow, the Kremlin. September 6, 1956.</p></footer><p class=\"ukaz-note\"><sup>1</sup> They were established by the Decree of the Presidium of the Supreme Soviet of the USSR of December 20, 1949 (Vedomosti of the Supreme Soviet of the USSR, 1949, no. 66).</p>",
+    renameScanAlt: "Pravda, September 8, 1956, page 1, with the renaming decree marked in the lower left.",
+    renameSource: "A page of <em>Pravda</em> with the printed decree <button type=\"button\" class=\"fn-ref\" id=\"fnref-8\" data-fn=\"8\">renaming the prize</button>. <a href=\"https://archive.org/details/1956252_3945\" title=\"Pravda, September 8, 1956, no. 252 (13915), page 1\">Scan of the issue</a>.",
+    rename1989: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Resolution</p><p>of the Presidium of the Supreme Soviet of the USSR</p><p>of December 11, 1989, No. 905-1</p><p>On the International Lenin Peace Prize</p></header><div class=\"ukaz-body\"><p class=\"ukaz-note\"><em>Pravda</em>, December 12, 1989: “According to a report by the Committee of the Supreme Soviet of the USSR on International Affairs, presented by A. S. Dzasokhov, the issue of the International Lenin Peace Prize was considered. A new status for the prize was approved, together with regulations for the Committee for International Lenin Peace Prizes.”</p><p>Having considered the proposal of the Committee of the Supreme Soviet of the USSR on International Affairs on transforming the International Lenin Prize \"For strengthening peace among the peoples\" and improving the practice of its awarding in light of the present stage of the movement of broad public forces for the survival of humanity, the building of a nuclear-free and nonviolent world, and the establishment in international affairs of new political thinking, the Presidium of the Supreme Soviet of the USSR resolves:</p><p>1. Consider it expedient henceforth to name the International Lenin Prize \"For strengthening peace among the peoples\" the International Lenin Peace Prize.</p><p>2. Approve the Statute of the International Lenin Peace Prize.</p><p>3. Approve the Regulations on the Committee for the International Lenin Peace Prizes.</p><p>4. The following shall cease to have effect:</p><ul class=\"ukaz-items\"><li>the Decree of the Presidium of the Supreme Soviet of the USSR of September 6, 1956 \"On the international Lenin Prizes 'For strengthening peace among the peoples'\" as amended by the Decrees of February 15, 1980 and November 26, 1986;</li><li>the Decree of the Presidium of the Supreme Soviet of the USSR of April 22, 1957 \"On the approval of the diploma and the gold medal worn on the chest by a laureate of the International Lenin Prize 'For strengthening peace among the peoples'\" as amended by the Decree of February 15, 1980;</li><li>the Resolution of the Presidium of the Supreme Soviet of the USSR of April 22, 1966 \"On the Committee for the international Lenin Prizes 'For strengthening peace among the peoples'\" as amended by the Decrees of February 15, 1980 and November 26, 1986.</li></ul></div><header class=\"ukaz-head\"><p class=\"ukaz-kicker\">From the Statute</p><p>of the International Lenin Peace Prize</p><p>(approved by the same resolution)</p></header><div class=\"ukaz-body\"><p>1. The International Lenin Peace Prize is awarded to citizens of any country, irrespective of political views, nationality, race, religious belief and social status, for outstanding services in activities aimed at preventing nuclear catastrophe, ending the arms race and achieving disarmament, ensuring universal security, building a nuclear-free and nonviolent world, and strengthening the international community on the principles of new political thinking, and also for a contribution to the struggle for universal human interests and values.</p><p>3. Candidates for the prize may be nominated by: governments; academies of sciences; associations of scientists; unions of writers, journalists, artists, and composers; associations of lawyers; women’s and youth associations and organizations; initiative groups; national and international civic foundations, organizations, and movements; scientific and research centers, institutes and institutions; educational institutions.</p><p>7. … The decision of the Committee on awarding the prize is published in the press on the birthday of V. I. Lenin - April 22 of the corresponding year.</p><p>9. Persons awarded the International Lenin Peace Prize receive: a diploma of laureate of the International Lenin Peace Prize; a gold medal worn on the chest, with a portrait of V. I. Lenin; a cash award of 50,000 rubles, or the same sum in foreign currency. …</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-place\">Moscow, the Kremlin. December 11, 1989.</p></footer>",
+    rename1989ScanAlt: "Pravda, December 12, 1989, page 1, with the Presidium meeting note marked in the upper right column.",
+    rename1989Source: "A page of <em>Pravda</em> reporting the Presidium meeting the day after the resolution; details are not printed. The full resolution and the statute it approved are elsewhere. <a href=\"http://pravo.levonevsky.org/baza/soviet/sssr1118.htm\">Text of the resolution and the statute</a>. <a href=\"https://archive.org/details/1989346_4216\" title=\"Pravda, December 12, 1989, no. 346 (26064), page 1\">Scan of the issue</a>. <a href=\"https://vedomosti.sssr.su/1989/29/\">Vedomosti of the Congress of People's Deputies of the USSR and the Supreme Soviet of the USSR, 1989, no. 27, art. 534</a>.",
     n1: "Fig. 1.",
     hAll: "Who received the prize",
     capAll: "Who received the prize",
     heroLineGender: "men and women",
-    heroLineParty: "party members and non-party",
-    heroLineFaith: "from the world's religions",
+    heroLineParty: "Party members and non-Party people",
+    heroLineFaith: "from many of the world's religions",
     heroLineWorld: "from every part of the world",
-    heroScrubAria: "Fig. 1 scroll. The tick marks the shift from portraits to the dove.",
+    heroFameSlip: "Not all of them are known today, but each of them has a place in that history.",
+    heroScrubAria: "Fig. 1 scroll. Ticks mark equal portraits, page views, and the dove.",
     n2: "Fig. 2.",
-    capPress: "The (post)war world the prize was founded in",
+    capPress: "The (post)war world in which the prize was founded",
     n2a: "Chronicle 1.",
     capFounding: "The decree that established the prize",
+    foundingScrubAria: "Chronicle 1 scroll. Ticks mark each change.",
+    destalinScrubAria: "Chronicle 2 scroll. Ticks mark each change.",
+    rename1989ScrubAria: "Chronicle 3 scroll. Ticks mark each change.",
     pressScrubAria: "Fig. 2 scroll. Ticks mark each instability headline.",
     hOcc: "Who they were",
     capOcc: "What work did they do, in brief?",
-    capOccWorld: "Which “world” did they come from?",
     hDrafts: "Draft ideas",
-    draftsParkNote: "Parked here while we decide what belongs in the main telling.",
-    draftsList: "<ul><li>Illustrate the data we already have - a grid of Pravda scans.</li><li>Two people refused the cash award.</li><li>Dynamics and total prize fund in dollars, or in today’s dollars (decrees name a money prize; also the 1961 Soviet monetary reform and redenomination).</li><li>Composition or geography of the international committee that chose laureates - full data for roughly 5–15 of about 30 members; the chair is probably known for every year.</li><li>Something about the headlines of the longer newspaper pieces that introduce all laureates: «ЛАУРЕАТЫ МЕЖДУНАРОДНЫХ СТАЛИНСКИХ ПРЕМИЙ МИРА», «ВЫДАЮЩИЕСЯ БОРЦЫ ЗА МИР», «В АВАНГАРДЕ БОРЦОВ ЗА МИР», «В ПЕРВЫХ РЯДАХ БОРЦОВ ЗА МИР», «СЛАВНЫЕ БОРЦЫ ЗА МИР И ДРУЖБУ МЕЖДУ НАРОДАМИ», «РАДИ МИРА И ЖИЗНИ НА ЗЕМЛЕ», «Люди с пламенными сердцами», and so on.</li><li>For the ghosts: briefly note that there was also a World Peace Council / World Peace Congress prize, that that committee awarded its own medals, and that state awards given to foreigners - such as the <a href=\"https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D0%B4%D0%B5%D0%BD_%D0%94%D1%80%D1%83%D0%B6%D0%B1%D1%8B_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BE%D0%B2\">Order of Friendship of Peoples</a> - can pull a name into secondary lists without a Lenin Peace Prize decree.</li><li>Parked for later: <a href=\"https://cyberleninka.ru/article/n/holodnaya-voyna-s-modernizmom-mezhdunarodnaya-stalinskaya-premiya-v-kontekste-zapadno-sovetskih-literaturnyh-vzaimodeystviy-perioda/viewer\">Holodnaya voyna s modernizmom… (CyberLeninka)</a> - it has several examples of data from the Russian archive.</li></ul>",
+    draftsParkNote: "Parked here while we decide what belongs in the main story.",
+    draftsList: "<ul><li>Illustrate the data we already have - a grid of Pravda scans.</li><li>Two people refused the cash award.</li><li>Dynamics and total prize fund in dollars, or in today’s dollars (decrees name a money prize; also the 1961 Soviet monetary reform and redenomination).</li><li>Composition or geography of the international committee that chose laureates - full data for roughly 5–15 of about 30 members; the chair is probably known for every year.</li><li>Something about the headlines of the longer newspaper pieces that introduce all laureates: «ЛАУРЕАТЫ МЕЖДУНАРОДНЫХ СТАЛИНСКИХ ПРЕМИЙ МИРА» (Laureates of the international Stalin Peace Prizes), «ВЫДАЮЩИЕСЯ БОРЦЫ ЗА МИР» (Outstanding fighters for peace), «В АВАНГАРДЕ БОРЦОВ ЗА МИР» (In the vanguard of the fight for peace), «В ПЕРВЫХ РЯДАХ БОРЦОВ ЗА МИР» (In the front ranks of the fight for peace), «СЛАВНЫЕ БОРЦЫ ЗА МИР И ДРУЖБУ МЕЖДУ НАРОДАМИ» (Glorious fighters for peace and friendship among the peoples), «РАДИ МИРА И ЖИЗНИ НА ЗЕМЛЕ» (For peace and for life on earth), «Люди с пламенными сердцами» (People with burning hearts).</li><li>For the ghosts: briefly note that there was also a World Peace Council / World Peace Congress prize, that that committee awarded its own medals, and that state awards given to foreigners - such as the <a href=\"https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D0%B4%D0%B5%D0%BD_%D0%94%D1%80%D1%83%D0%B6%D0%B1%D1%8B_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BE%D0%B2\">Order of Friendship of Peoples</a> - can pull a name into secondary lists without a Lenin Peace Prize decree.</li><li>Parked for later: <a href=\"https://cyberleninka.ru/article/n/holodnaya-voyna-s-modernizmom-mezhdunarodnaya-stalinskaya-premiya-v-kontekste-zapadno-sovetskih-literaturnyh-vzaimodeystviy-perioda/viewer\">Holodnaya voyna s modernizmom… (CyberLeninka)</a> - it has several examples of data from the Russian archive.</li></ul>",
     draftStampStalinAlt: "USSR postage stamp showing the International Stalin Peace Prize medal.",
     draftStampLeninAlt: "USSR postage stamp showing the International Lenin Peace Prize medal.",
     draftMedalBaBefore: "Stalin, 1953",
     draftMedalBaAfter: "Lenin, 1976",
     draftMedalBaAria: "Compare the Stalin medal and the Lenin medal. Drag to wipe between them.",
-    draftMedalBaCap: "Medals aligned: the Stalin Prize on a 1953 stamp (CPA 1717) and the Lenin Prize on a 1976 stamp (CPA 4606). Drag across the portrait. The 1956 decree is what changes the face on the medal.",
-    hWorlds: "Cold War worlds (scratch)",
-    worldsParkNote: "Parked here while we decide whether they belong in the main telling.",
-    splitNextAria: "Next grouping",
-    splitNextToWorld: "Show Cold War worlds",
-    splitNextToWork: "Show work classes",
-    yearColorNextAria: "Next coloring",
-    yearColorNextToWorld: "Color by Cold War world",
-    yearColorNextToGender: "Color by gender",
-    world_first: "“First world”",
-    world_second: "“Second world”",
-    world_third: "“Third world”",
-    srcOcc: "One main class per person. Women sit nearer the center of their cloud.",
-    srcOccWorld: "Each cloud is a Cold War three-world reading of WINNER_COUNTRY: “First world” = US / Western sphere, “Second world” = Soviet / socialist sphere, “Third world” = other. Dual listings use the first country. Women are drawn toward the center of their cloud. Source: laureates.csv.",
+    draftMedalBaCap: "Medals aligned: the Stalin Prize on a 1953 stamp (CPA 1717) and the Lenin Prize on a 1976 stamp (CPA 4606). Drag across the portrait. The 1956 decree changes the face on the medal.",
     n3: "Fig. 3.",
     n3a: "Fig. 3a.",
     n3b: "Fig. 3b.",
     capOccRain: "How the award decree introduced them",
-    srcOccRain: "Occupation lines from the award decrees published in Pravda, and from portrait captions.",
-    srcOccFlock: "Each hex is one laureate. Women sit nearer the center.",
-    capOccChord: "Winners are many-sided",
-    srcOccChord: "Stems hold people Pravda placed in two classes.",
-    occStackRain: "The decrees were rather compact. “Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.”",
+    capOccChord: "More than one thing at once",
+    occStackRain: "The decrees were dense. “Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.”",
     occStackClouds: "Let’s try to classify them and show them <button type=\"button\" class=\"fn-ref\" id=\"fnref-4\" data-fn=\"4\">in groups</button>.",
     occStackChord: "Still, for 41% of laureates <button type=\"button\" class=\"fn-ref\" id=\"fnref-5\" data-fn=\"5\">one class is not enough</button>.",
-    occStackCivic: "At the same time, 61 of those 66 multi-class people are also “civic leaders” - the label added most often. Bureaucratic decree language probably cannot hold a life story.",
-    occStackTriple: "Two laureates have three classes at once. That is hard to show visually, but they are scientists, state, public, and cultural figures.",
+    occStackCivic: "At the same time, 61 of those 66 multi-class people are also “civic leaders” - the label added most often. A decree cannot hold the lives of those 66.",
+    occStackTriple: "Two laureates have three classes at once. Hard to draw. Between the two of them: scientist, state figure, civic leader, cultural figure.",
     occStackHide: "(hide)",
     occStackShow: "(open\nstory)",
     occChordAria: "Flower-shaped hex chart: civic leaders in the center, five other occupation classes as petals, and stems of people who belong to two classes.",
@@ -370,14 +353,9 @@ var I18N = {
     hYear: "When it was awarded",
     capYear: "In which years were they awarded?",
     capYearSpan: "One year, or a span of years?",
-    yearSlipSpan: "Sometimes the decree names one year, sometimes two or three. The square stretches across those years. Hatch marks a span.",
+    yearSlipSpan: "Sometimes the decree names one year, sometimes two or three. The square stretches across those years. Hatching marks a span.",
     yearSlipAnnounce: "The square stays on the year in the decree. The ribbon falls to the day the prize was announced. A larger diamond means more people named together.",
     yearScrubAria: "Fig. 4 scroll. Ticks mark each change.",
-    srcYear: "Each column is one prize cohort, placed at the middle of the year or span in the decree. Women are drawn at the foot of the column. The Stalin Prize runs through 1955; from 1956 the prize is the Lenin Prize, and 1990 is the single Lenin Peace Prize. Source: laureates.csv.",
-    srcYearWorld: "Each column is one prize cohort, placed at the middle of the year or span in the decree. Marks are colored by a Cold War three-world reading of WINNER_COUNTRY: “First world” = US / Western sphere, “Second world” = Soviet / socialist sphere, “Third world” = other. “First world” sits at the foot of the column. Source: laureates.csv.",
-    srcYearSpan: "Multi-year cohorts stretch across the years named in the decree; the hatch marks those spans. Single-year prizes stay one square. Women stay at the foot of the stack. Source: laureates.csv.",
-    srcYearSpanWorld: "Multi-year cohorts stretch across the years named in the decree; the hatch marks those spans. Marks stay colored by Cold War world. “First world” sits at the foot of the stack. Source: laureates.csv.",
-    yearAriaWorld: "Laureates by prize year. Each square is one person, colored by Cold War world.",
     n4: "Fig. 4.",
     n4a: "Fig. 4a.",
     n5: "Chronicle 2.",
@@ -391,92 +369,85 @@ var I18N = {
     announceNoteLabelBiennial: "…every two years…",
     announceNoteLabelGap3: "+3 years",
     announceNoteLabelPerestroika: "+3 years",
-    announceNoteAnnualStalin: "From 1951 through 1955, Stalin prizes were announced in December of the same year named in the decree.",
-    announceNoteRename: "After Stalin’s death there are about two years of pause before the prize settles again under Lenin’s name; the 1956 cohort is only announced in early 1958.",
-    announceNoteAnnualLenin: "Through the mid-1960s Lenin prizes were usually announced around 1 May for the previous year.",
-    announceNoteBiennial: "From the late 1960s a cohort often covers two years. The rules write this practice down only in the 1989 resolution.",
-    announceNoteGap3: "The 1980-1982 cohort names three years in one decree - the widest span on the chart.",
-    announceNotePerestroika: "Deep in perestroika the prize goes quiet, then returns once more in 1990 - about three years from the last regular cohort.",
+    announceNoteAnnualStalin: "From 1951 through 1955, the Stalin Prize was announced in December of the year named in the decree.",
+    announceNoteRename: "After Stalin’s death there is a pause of about two years before the prize settles again, under Lenin’s name. The 1956 cohort is not announced until early 1958.",
+    announceNoteAnnualLenin: "Through the mid-1960s the Lenin Prize was usually announced around May 1, for the previous year.",
+    announceNoteBiennial: "From the late 1960s a cohort often covers two years. That practice enters the rules only in the 1989 resolution.",
+    announceNoteGap3: "The 1980–1982 cohort names three years in one decree, the widest span on the chart.",
+    announceNotePerestroika: "At the height of perestroika the prize goes quiet, then returns once more in 1990, about three years after the last regular cohort.",
     announceAria: "Two parallel time rails. Top: year or span named in the decree. Bottom: announcement day. Ribbons join award time to announcement; diamond size is the number of people.",
-    srcAnnounce: "Squares above are laureates on the years named in the decree. Ribbons fall from those years to the announcement day; diamond size is the number of people in that announcement. Source: laureates.csv.",
     hAge: "How old they were",
-    capAge: "How old were they when they received it?",
+    capAge: "How old were they when it was awarded?",
     agesScrubAria: "Fig. 6 scroll. Ticks mark each focus change.",
-    srcAge: "Each dot is one laureate, placed at the exact age on the announcement day, not rounded to a whole year. If the birth day is unknown, the dot stays on the whole year. Color is gender. Source: laureates.csv.",
     n6: "Fig. 6.",
     n6a: "Fig. 6a.",
-    capBand: "Two in three",
+    capBand: "The majority",
     bandAria: "Same age beeswarm as Fig. 6. The middle two-thirds stay in color with a ring; the tails fade. Dashed lines mark the mean and the edges of that band.",
-    srcBand: "Same age beeswarm as Fig. 6. The middle two-thirds stay in color with a ring; the tails fade. Dashed lines mark the mean and the edges of that band (about the 16.7th and 83.3rd percentiles). Color is gender. Source: laureates.csv.",
     n6b: "Fig. 6b.",
     capYoung: "35 or under",
     youngAria: "Same age beeswarm as Fig. 6. Laureates aged 35 or under (rounded) stay in color with a ring; the rest fade.",
-    srcYoung: "Same age beeswarm as Fig. 6. Ages are rounded to whole years for the cutoff: 35 or under stay in color with a ring; the rest fade. Source: laureates.csv.",
     n6c: "Fig. 6c.",
     capOld: "85 or older",
     oldAria: "Same age beeswarm as Fig. 6. Laureates aged 85 or older (rounded) stay in color with a ring; the rest fade.",
-    srcOld: "Same age beeswarm as Fig. 6. Ages are rounded to whole years for the cutoff: 85 or older stay in color with a ring; the rest fade. Source: laureates.csv.",
     n6d: "Fig. 6d.",
     capPosthumous: "Who was awarded posthumously?",
     posthumousYes: "Posthumous",
-    posthumousNo: "Awarded in life",
+    posthumousNo: "While alive",
     posthumousAria: "Same age beeswarm as Fig. 6. Posthumous laureates stay in color with a ring; the rest fade.",
-    srcPosthumous: "Same age beeswarm as Fig. 6. A mark is posthumous when the decree says so, or when the recorded death year falls before the announcement year. Source: laureates.csv; decree wording in pravda_occupations.js.",
     n6e: "Fig. 6e.",
     capCentury: "Who was born in the 19th century?",
     centuryYes: "Born in the 19th century",
     centuryNo: "Born in the 20th century",
     centuryAria: "Same age beeswarm as Fig. 6. Laureates born before 1900 stay in color with a ring; the rest fade.",
-    srcCentury: "Same age beeswarm as Fig. 6. Marks with birth year before 1900 stay in color; the rest fade. Source: laureates.csv (WINNER_BIRTH_year).",
     n6f: "Fig. 6f.",
     capDied21: "Who died in the 21st century?",
     died21Yes: "Died in the 21st century",
     died21No: "Died earlier or still alive",
     died21Aria: "Same age beeswarm as Fig. 6. Laureates who died in 2000 or later stay in color with a ring; the rest fade.",
-    srcDied21: "Same age beeswarm as Fig. 6. Marks with death year 2000 or later stay in color; the rest fade. Source: laureates.csv (WINNER_DEATH_year).",
     n6g: "Fig. 6g.",
     capAlive: "And how many of them are alive today?",
     aliveYes: "Alive today",
     aliveNo: "Deceased",
-    aliveAria: "Same age beeswarm as Fig. 6. Deceased laureates are faded; the living mark stays in color with a ring.",
-    srcAlive: "Same age beeswarm as Fig. 6. Marks without a recorded death date stay in color; the rest fade. Living status is WINNER_BIO_living from laureates.csv (no death date on Wikidata). Source: laureates.csv.",
+    aliveAria: "Same age beeswarm as Fig. 6. Deceased laureates are faded; anyone still living stays in color, with a ring.",
     n7: "Chronicle 3.",
-    capRename1989: "From “For Strengthening Peace Among Peoples” to the International Lenin Prize in perestroika",
+    capRename1989: "From “For Strengthening Peace Among the Peoples” to the Lenin Peace Prize, during perestroika",
     rename1989Label: "The 1989 rewriting of the prize",
     rename1989Side: "Enlarge the note",
     rename1989UkazSide: "Enlarge the resolution",
     rename1989StatuteSide: "Enlarge the statute",
-    rename1989AnnotTitle: "…the issue of the International Lenin Peace Prize was considered. A new statute and the committee regulations were approved.",
-    rename1989AnnotHeader: "Presidium of the Supreme Soviet of the USSR. Resolution of 11 December 1989, No. 905-1. On the International Lenin Peace Prize",
+    rename1989AnnotTitle: "…the issue of the International Lenin Peace Prize was considered. A new status for the prize was approved, and so were the regulations for the committee.",
+    rename1989AnnotHeader: "Presidium of the Supreme Soviet of the USSR. Resolution of December 11, 1989, No. 905-1. On the International Lenin Peace Prize",
     rename1989AnnotThinking: "…its awarding in light of the present stage of the movement of broad public forces for the survival of humanity, the building of a nuclear-free and nonviolent world, the establishment in international affairs of new political thinking…",
     rename1989AnnotRename: "1. Consider it expedient henceforth to name the International Lenin Prize “For strengthening peace among the peoples” the International Lenin Peace Prize.",
-    rename1989AnnotIdeology: "…for outstanding services in activities aimed at preventing nuclear catastrophe, ending the arms race and disarmament, ensuring universal and equal security, building a nuclear-free and nonviolent world, and strengthening mutual understanding and cooperation among peoples; for a real contribution to establishing new political thinking, to the demilitarization, democratization and humanization of international relations on the basis of generally accepted norms of morality and law, and to solving the global problems of our time; for active peacekeeping and tireless struggle in defense of universal human interests and values.",
-    rename1989AnnotGroups: "3. Candidates for the prize may be: citizens of any country irrespective of political views and worldview; initiative groups; national and international public funds, organizations and movements; scientific and research centers, institutes and institutions; educational institutions.",
-    rename1989AnnotApril: "…published in the press on Lenin’s birthday - 22 April…",
-    rename1989AnnotCash: "…a gold medal with a portrait of V. I. Lenin and a cash part of the prize in the amount of 50,000 rubles or an equivalent sum in foreign currency.",
-    rename1989CapPravda: "By late 1989 the country was already deep in perestroika: shortages, political instability, and an internal crisis. Pravda printed only a short note, but the changes in politics and society did not leave the prize untouched",
+    rename1989AnnotIdeology: "First, the document moves us from “the struggle against the instigators of war and for the strengthening of peace” to the language of “disarmament, humanism, democratization, a world without violence, and the global problems of our time.”",
+    rename1989AnnotGroups: "Second, candidates may now be nominated by “national and international civic foundations, organizations, and movements; scientific and research centers, institutes and institutions; and educational institutions.”",
+    rename1989AnnotApril: "Third, the date is fixed again, “…on the birthday of V. I. Lenin — April 22…”.",
+    rename1989AnnotCash: "…a gold medal with a portrait of V. I. Lenin and a cash award of 50,000 rubles, or the same sum in foreign currency.",
+    rename1989CapPravda: "By the end of 1989 the country was already deep in “perestroika”: radical reform, political instability, shortages, an internal crisis. The prize was not spared. About the prize's last document, Pravda printed only a short note.",
+    rename1989CapPravdaLead: "By the end of 1989 the country was already deep in “perestroika”: radical reform, political instability, shortages, an internal crisis. The prize was not spared.",
+    rename1989CapPravdaZoom: "About the prize's last document, Pravda printed only a short note.",
     rename1989AskPravda: "So what did it say?",
-    rename1989CapUkaz: "The resolution renames the prize and states a new idea: a mass movement for the survival of humanity, building a nuclear-free world without violence, new political thinking. For the first time a fairly broad statute of the prize also appears",
+    rename1989CapUkaz: "As in 1956, the prize is renamed again. The 1989 change went further. It speaks of renewal and improvement, of new political thinking, of the survival of humanity, of a world without nuclear weapons. It also lists the main documents that came before, which is what you need if you are checking the record.",
     rename1989AskUkaz: "And what’s in the statute?",
-    rename1989CapStatute: "The statute develops the idea from the resolution: equal security, mutual understanding, demilitarization, democratization, shared morality and law, global problems. It also says groups of people and organizations may now receive the prize",
+    rename1989CapStatute: "A statute of the prize also appears. <mark>A long document explaining the renewals and improvements</mark>.",
     rename1989AskStatute: "And what did Pravda print?",
-    rename1989ScanAlt: "Pravda, 12 December 1989, page 1, with the Presidium meeting note marked in the upper right column.",
-    rename1989UkazScanAlt: "Resolution of the Presidium of the Supreme Soviet of the USSR of 11 December 1989, No. 905-1, on the International Lenin Peace Prize.",
-    rename1989StatuteScanAlt: "Statute of the International Lenin Peace Prize, approved 11 December 1989.",
-    rename1989PravdaSource: "Front page of <em>Pravda</em> with a short note on the Presidium meeting. Details are not printed. <a href=\"https://archive.org/details/1989346_4216\" title=\"Pravda, 12 December 1989, no. 346 (26064), page 1\">Scan of the issue</a>.",
+    rename1989ScanAlt: "Pravda, December 12, 1989, page 1, with the Presidium meeting note marked in the upper right column.",
+    rename1989UkazScanAlt: "Resolution of the Presidium of the Supreme Soviet of the USSR of December 11, 1989, No. 905-1, on the International Lenin Peace Prize.",
+    rename1989StatuteScanAlt: "Statute of the International Lenin Peace Prize, approved December 11, 1989.",
+    rename1989PravdaSource: "Front page of <em>Pravda</em> with a short note on the Presidium meeting. Details are not printed. <a href=\"https://archive.org/details/1989346_4216\" title=\"Pravda, December 12, 1989, no. 346 (26064), page 1\">Scan of the issue</a>.",
     rename1989UkazSource: "Resolution on the <button type=\"button\" class=\"fn-ref\" id=\"fnref-9\" data-fn=\"9\">last change to the prize</button>. <a href=\"http://pravo.levonevsky.org/baza/soviet/sssr1118.htm\">Full text</a>.",
     rename1989StatuteSource: "Statute of the International Lenin Peace Prize, approved by the same resolution. <a href=\"http://pravo.levonevsky.org/baza/soviet/sssr1118.htm\">Full text of the statute</a>.",
     n8: "Fig. 8.",
     n9: "Fig. 9.",
     hMap: "Where they came from",
     capMapSeq: "Where are they from?",
-    mapSeqAria: "Mercator map in three stages: raw birth-place scatter, then aggregation by birth region, then aggregation by the region Pravda named. Scroll through the figure to advance. Movers fill red.",
+    mapSeqAria: "Mercator map in three stages: a raw scatter of birthplaces, then birthplaces gathered by region, then the regions Pravda named. Scroll through the figure to move ahead. Anyone who changed region is filled in red.",
     occScrubAria: "Scrub Fig. 3 stages: decree lines, everyone together, occupation groups, class overlaps",
     mapSeqScrubAria: "Scrub Fig. 8 animation: births, regions, Pravda",
     mapSeqCard1Title: "Where were they born?",
     mapSeqCard1Body: "Each open circle is a birthplace.",
     mapSeqCard2Title: "In which <button type=\"button\" class=\"fn-ref\" id=\"fnref-10\" data-fn=\"10\">\"regions\" of the world</button>?",
-    mapSeqCard2Body: "Country borders change; \"region\" borders hold steadier.",
+    mapSeqCard2Body: "Country borders change. The borders of a \"region\" change less.",
     mapSeqCard3Title: "And what did Pravda write?",
     mapSeqCard3Body: "The decree named a country. Sometimes it <span class=\"map-seq-differed\">differed</span> from the country and the \"region\" of birth.",
     mapSqUnitedStates: "United States",
@@ -496,31 +467,22 @@ var I18N = {
     mapSqSoutheastAsia: "Southeast Asia",
     mapSqEastAsia: "East Asia",
     mapSqOceania: "Oceania",
-    female: "Female",
-    male: "Male",
+    female: "Women",
+    male: "Men",
     hGhost: "Ghost winners (draft)",
     capGhost: "Not on this list?",
-    srcGhost: "Each cell is one disputed name. Faces come from the English Wikipedia lead image, not from a Pravda decree plate. Archival documents will join this wall later.",
-    ghostEssay: "<p><strong>[нейрослоп] 8 спорных имён вне 161; почему не в основных графиках; архив R-9522.</strong> Eight names sit outside the portrait charts above. Louis Aragon, Funmilayo Ransome-Kuti, Hikmat Abu Zayd, Sam Nujoma, Charilaos Florakis, and Abdul Sattar Edhi appear on secondary lists, but this telling does not count them with the 161 until the paper trail is settled. Halldór Laxness is named for 1952 on some prize pages, though his Soviet award that year was the World Peace Council literary prize. Martin Andersen Nexø appears on incomplete lists and sat on the prize committee, but is not in a decree.</p><p>Online pages, language Wikipedias, and even the Yearbook of the Great Soviet Encyclopedia do not always agree. Other Soviet orders and medals, and other international prizes, can pull a name into an encyclopedia entry or a web list without proving a Lenin Peace Prize decree in <em>Pravda</em>. The decisive holding would be fond R-9522 in the State Archive of the Russian Federation - read in person, not only through a database record.</p><p>The wall below holds those eight. Sample scans, neighboring awards, and pictures of where they came from will join them here. Until the paper trail is settled, the charts above stay with faces we can show.</p>",
-    methTitle: "Methodology",
-    meth1: "Primary source for the list: scanned issues of <em>Pravda</em>, read decree by decree. Secondary checks: year-by-year lists on the prize pages in <a href=\"https://de.wikipedia.org/wiki/Internationaler_Lenin-Friedenspreis\">German</a>, <a href=\"https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D1%8F_%C2%AB%D0%97%D0%B0_%D1%83%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BC%D0%B8%D1%80%D0%B0_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B0%D0%BC%D0%B8%C2%BB\">Russian</a>, and <a href=\"https://en.wikipedia.org/wiki/Lenin_Peace_Prize\">English</a> Wikipedia; the Yearbook of the Great Soviet Encyclopedia (Ежегодник Большой советской энциклопедии); and a database of the archive of the Committee on the International Lenin Peace Prizes, 1949-1991 (<a href=\"https://guides.rusarchives.ru/terms/6/346/mezhdunarodnye-otnosheniya\">fond R-9522, 1 inventory, 194 files, extreme dates 1949-1991, State Archive of the Russian Federation</a>).",
-    meth2: "Where a Wikipedia footnote or encyclopedia year-list points to a decree, the issue is read in the scanned <em>Pravda</em> archives and the paper is treated as decisive. Disagreements between language Wikipedias, the Yearbook of the Great Soviet Encyclopedia, and other online lists are held for the ghost section. Picasso and Niemeyer keep the years those pages give them when a matching decree line is still open. Fond R-9522 would be the fullest FOIA-like holding; that fund was not opened in person for this project.",
-    meth3: "The prize year is the year named in the decree, not the day the medal was handed over.",
-    meth4: "Stalin prizes for 1951-1955 were announced in December of that year. The 1950 prize was announced on 6 April 1951. Lenin prizes were usually announced around 1 May and named the previous year, or a span such as 1968-1969.",
-    meth5: "Stalin laureates who later exchanged the medal for a Lenin medal are one row, under the Stalin prize.",
-    meth6: "Occupation is the text before the first semicolon in the Wikidata list. Near-synonyms are not merged.",
-    meth7: "Age is the exact fraction of a year between the birth date and the announcement date, not rounded to a whole year. If only the birth year is known, the mark stays on that whole year.",
-    meth8: "The map places each person at the recorded birth coordinates. Shared points are drawn as a small ring. People with no coordinates are left off.",
-    meth9: "Halldór Laxness, Martin Andersen Nexø, and names found only on incomplete lists are held for the ghost section. Laxness's 1952 Soviet prize was the World Peace Council literary prize. Nexø sat on the committee and is not in a decree.",
-    meth10: "Biography, occupation, and coordinates come from Wikidata. Arthur Moulton's birth place follows his English Wikipedia infobox. John Hanly Morgan has no Wikidata item; his dates and New Albany birthplace come from a Unitarian Universalist Ministers Association obituary. A few other birth places without Wikidata coordinates (Thakin Kodaw Hmaing, Ragnar Forbech, Udakendawala Siri Saranankara Thero, Peter Ayodele Curtis Joseph, Hikmat Abu Zayd, Gordon Schaffer) are filled from Wikipedia or local gazetteers. Schaffer's place is Clapham, South London, where Wikipedia says he grew up.",
-    meth12: "Charts before the ghost section count only the 161 laureates who have a portrait file here. The eight without decree portraits are held for that closing section.",
-    meth11: "Headlines in the title wall are generated, not copied from Pravda. The exception is five lines from 19-21 December 1949, the decree on the Stalin Prizes, and «События в Корее» from Pravda, 3 November 1950, no. 307 (11779), which stays in the wall. The date and issue at the side change with the red event then in view. Issue numbers are counted from 18 December 1949, no. 352 (11459), and are not an archival record.",
+    ghostEssay: "<p><strong>[нейрослоп] 8 спорных имён вне 161; почему не в основных графиках; архив R-9522.</strong> Eight names sit outside the portrait charts above. Louis Aragon, Funmilayo Ransome-Kuti, Hikmat Abu Zayd, Sam Nujoma, Charilaos Florakis, and Abdul Sattar Edhi appear on secondary lists, but this story does not count them with the 161 until the paper trail is settled. Halldór Laxness is named for 1952 on some prize pages, though his Soviet award that year was the World Peace Council literary prize. Martin Andersen Nexø appears on incomplete lists and sat on the prize committee, but is not in a decree.</p><p>Online pages, language Wikipedias, and even the Yearbook of the Great Soviet Encyclopedia do not always agree. Other Soviet orders and medals, and other international prizes, can pull a name into an encyclopedia entry or a web list without proving a Lenin Peace Prize decree in <em>Pravda</em>. The decisive file would be collection R-9522 at the State Archive of the Russian Federation, read in person and not only as a database record.</p><p>The wall below holds those eight. Sample scans, neighboring awards, and pictures of the pages that probably supplied each name will join them here. Until the paper trail is settled, the charts above stay with faces we can show.</p>",
+    hData: "The data",
+    dataLorem1: "The main source was the complete archive of the Soviet newspaper Pravda. We marked the old pages up by hand and with <a href=\"https://github.com/PADDLEPADDLE/PADDLEOCR\">PaddleOCR-VL-1.6</a>, a model that reads scanned pages and their layout.",
+    dataLorem2: "Decrees awarding the international prize were printed in the newspaper in full. An issue usually gives the prize year, the surname and given name, the country the person represented, and a short biographical note. For the rest, the exact birthplace and the dates of birth and death, we used AI agents. They checked the newspaper against Wikipedia and Wikidata, in every language those projects have. We also asked the agents for an occupation and, where possible, the country where the person was active. Other primary sources, for example the archive of the Committee on the International Lenin Peace Prizes, 1949–1991 (collection R-9522, 1 inventory, 194 files, covering 1949–1991, State Archive of the Russian Federation), are probably still not digitized. Some published work shows that, besides the decrees, the archive holds verbatim transcripts of the committees’ meetings. Other secondary sources, such as the yearbooks of the Great Soviet Encyclopedia, are almost unavailable online and sometimes contain factual errors.",
+    dataStrip1953Alt: "Pravda, December 21, 1953, page 1, the decree awarding the prize for 1953.",
+    dataStrip1977Alt: "Pravda, May 1, 1979, page 4, the decree awarding the prize for 1977–1978.",
     hintEn: "English Wikipedia article",
     hintRu: "Russian Wikipedia article",
     occMissing: "Occupation not recorded",
     birthCoords: "Birth coordinates",
-    series_stalin: "Stalin Peace Prize",
-    series_lenin: "Lenin Peace Prize",
+    series_stalin: "Stalin Prize",
+    series_lenin: "Lenin Prize",
     series_lenin_peace: "Lenin Peace Prize",
     yearAria: "Laureates by prize year. Each square is one person. Pink squares are women, teal squares are men.",
     yearAssembleAria: "One chart. Squares are laureates on the years named in the decree; pink is women, teal is men. Ribbons fall from those years to the announcement day. Diamond size is how many people were named together.",
@@ -531,26 +493,26 @@ var I18N = {
     mapSeqFacetAsiaOceania: "Asia & Oceania",
     tocExtra: "Achievements",
     capExtra: "Achievements",
-    extraLead: "Each “chronicle” opened one artifact of its era. Click to read.",
+    extraLead: "Each chronicle unlocks one artifact from its era. Click to read.",
     extraWhere1949: "In the chronicle “The founding decree”.",
-    extraWhere1956: "In the chronicle “From Stalin to Lenin”, on the second step.",
-    extraWhere1989: "In the chronicle “The Lenin Peace Prize”, on the second step.",
+    extraWhere1956: "In the chronicle “From Stalin to Lenin”, at the second change.",
+    extraWhere1989: "In the chronicle “The Lenin Peace Prize”, at the second change.",
     extraWherePrize: "Handed over when the other four are here.",
-    extraPrizePendingName: "Badge or postcard",
+    extraPrizePendingName: "Souvenir pin or postcard",
     extraPrizeWait: "A keepsake of the World Congress of Peace Forces, Moscow, October 1973. When the other four are here, one of the two is handed over.",
-    extraBadgeName: "Badge of the Congress of Peace Forces",
-    extraBadgeAbout: "A commemorative badge: World Congress of Peace Forces, Moscow, October 1973.",
+    extraBadgeName: "Souvenir pin of the Congress of Peace Forces",
+    extraBadgeAbout: "A commemorative souvenir pin: World Congress of Peace Forces, Moscow, October 1973.",
     extraCardName: "Postcard of the Congress of Peace Forces",
-    extraCardAbout: "A postal card for the congress in Moscow, 1973: “Peace is the business of everyone.”",
+    extraCardAbout: "A postal card for the congress in Moscow, 1973: “Peace is the business of all, and of each.”",
     extraComplete: "All five are here.",
-    extraUnlocked: "Unlocked",
+    extraUnlocked: "Achievement unlocked!",
     extraListen: "Listen",
-    extraHymnName: "Hymn of the Democratic Youth of the World",
+    extraHymnName: "Anthem of the Democratic Youth of the World",
     extraHymnAbout: "Anatoly Novikov wrote it for the 1947 youth festival, in the same postwar moment as the founding decree.",
     extraStampName: "Stamp of the World Federation of Democratic Youth",
     extraStampAbout: "A 1960 Soviet stamp for the fifteenth year of the World Federation of Democratic Youth, 1945–1960.",
-    extraTbilisiName: "Tbilisi, 1956",
-    extraTbilisiAbout: "A photograph of the March 1956 demonstration at the Stalin monument in Tbilisi.",
+    extraTbilisiName: "Photocard. Tbilisi, 1956",
+    extraTbilisiAbout: "A photocard of the March 1956 demonstration at the Stalin monument in Tbilisi.",
     extraFilmName: "Good Bye, Lenin!",
     extraFilmAbout: "The German film about a country that by 1989 was already coming to an end."
   },
@@ -588,14 +550,10 @@ var I18N = {
     fn9: "Также упомянут в официальном бюллетене государственных актов советского Верховного Совета от <a href=\"https://vedomosti.sssr.su/1989/29/\">1989, № 27, ст. 534</a>, но не отсканирован.",
     fn10: "XIX и XX века были временем активного, документированного изменения границ. Страны и политические образования появлялись и исчезали. Миллионы людей переезжали - добровольно или против своей воли. Поэтому мы сначала геокодировали места рождения лауреатов на основе Викиданных, чтобы показать общее распределение, а затем собрали их в «регионы мест рождения», удобные для визуального сравнения. Далее из указов о премии мы взяли у каждого лауреата страну, представителем которой его объявляли (аффилиацию), и также разделили их на «регионы активной деятельности» на момент премии. После мы сравнили эти «регионы» между собой.",
     fn11: "«2 из 3» - средние две трети списка по возрасту на день объявления: от 16,7-го процентиля (одна шестая с молодого края) до 83,3-го (одна шестая со стороны старших). Пунктир на графике - эти возрасты; средний пунктир - среднее арифметическое.",
+    fn12: "По советским законам вся полнота власти принадлежала Советам (парламентам, представительным органам), а западное разделение властей считалось «буржуазным» пережитком. Считалось, что в «бесклассовом обществе» у всего народа единый интерес.",
     h1: "От Сталинской до Ленинской: советская международная премия «За укрепление мира между народами»",
     opener: "Сорок лет, с 1950 по 1990 год, Советский Союз присуждал собственную премию мира. Она закончилась вместе с государством, которое её давало.",
     intro: "Премии мира присуждают <button type=\"button\" class=\"fn-ref\" id=\"fnref-1\" data-fn=\"1\">самые разные учреждения</button>. Их дают правительства, и их дают религиозные организации, университеты и частные фонды. Одни известны по всему миру, другие известны главным образом тем, кто их получил. Одни длятся всего несколько лет и затем исчезают. Другие присуждают и десятилетия спустя после учреждения. У каждой премии своё определение мира и миростроительства, и каждый наградный комитет судит по своим критериям и <button type=\"button\" class=\"fn-ref\" id=\"fnref-2\" data-fn=\"2\">своим пристрастиям</button>. История ниже - об одной из самых долгих, массовых и важных премий мира XX века.",
-    hook: "<p><strong>[черновик] Копипаста из немецкой википедии</strong> Международная Ленинская премия «За укрепление мира между народами» (до 1955 года: Международная Сталинская премия «За укрепление мира между народами») учреждена 20 декабря 1949 года Президиумом Верховного Совета СССР к семидесятилетию Иосифа Сталина. Её присуждали ежегодно в Москве, не более чем десяти человекам.</p><p>Премия считалась ответом Советского Союза на Нобелевскую премию мира, и её присуждал международный комитет. Обычно награждали сразу нескольких человек. Председателем комитета с 1950 по 1973 год был физик Дмитрий Скобельцын, затем до 1987 года онколог Николай Блохин и, наконец, после того как в 1989 году порядок премии изменили, инженер-сварщик Борис Патон.</p><p>В ходе десталинизации название изменили указом Президиума Верховного Совета от 6 сентября 1956 года на Международную Ленинскую премию «За укрепление мира между народами». Всех прежних лауреатов попросили вернуть медали для обмена. После этого лауреатов объявляли уже не в день рождения Сталина в декабре, а обычно 1 мая.</p><p>11 декабря 1989 года Верховный Совет заново установил порядок присуждения премии. Её должны были присуждать раз в два года, а лауреата или лауреатов объявлять в день рождения Ленина, 22 апреля. До распада Советского Союза в 1991 году по новым правилам премию присудили только ещё один раз.</p>",
-    coldWarEssay: "<p><strong>[черновик] один абзац про идеологический контекст: указ говорит о «мире без пристрастий», Запад видит инструмент влияния; зеркальное недоверие к Нобелю. Зачем: сдвиг от «что это» к «как это читали в холодной войне» перед тем, как идти в Who they were.</strong> Учредительный документ объявил премию наградой людям, которые способствовали укреплению мира и боролись против поджигателей войны. Он заявлял о свободе от политических, религиозных, расовых и иных пристрастий. Однако по мере того как во всё новых театрах глобального противостояния, известного как холодная война, вспыхивали всё новые «пожары», капиталистический блок стал представлять советскую премию мира орудием идеологического влияния коммунистического блока. Однозначная связь с ведущим игроком противоположного лагеря - премию учредила советская законодательная власть и она же формировала международный комитет для рассмотрения номинаций - не смягчала враждебности. Примечательно, что очень похожее недоверие существовало и по другую сторону «железного занавеса» в отношении главной западной награды - Нобелевской премии мира.</p>",
-    occEssay: "<p><strong>[нейрослоп] кто по роду публичной жизни: 64 statesmen / 49 culture + остальные; 27 женщин и где они стоят.</strong> Указ 1949 года назначает премию гражданам любой страны за борьбу против поджигателей войны. Облака показывают, из какой публичной жизни эти люди попали в список.</p><p>Из 161 человека с портретами в этом рассказе 64 отнесены к государственным деятелям и 49 к деятелям культуры. Вместе они составляют большую часть списка. Ученых 15, общественных деятелей 16, религиозных деятелей 10, деятелей рабочего движения 7. Женщин 27. Двенадцать из них стоят в облаке государственных деятелей, семь среди общественных деятелей. В культурном облаке женщин четыре, и столько же среди ученых. Среди религиозных деятелей и в рабочем движении женщин нет.</p>",
-    yearEssay: "<p><strong>[нейрослоп] обещание 5–10 в год держится только в начале; потом столбцы ниже, мультилетние когорты; дыры 1987–89; женщины по годам.</strong> Указ 1949 года обещал от пяти до десяти премий в год. Столбики держат это обещание только вначале.</p><p>На 1950-1955 годы приходятся шесть полных лет и 45 человек. Самый короткий из этих столбиков насчитывает шесть человек, а в 1953 году столбик доходит до десяти, до потолка, который указ сам себе поставил. С 1956 года премия не прерывается, но столбики становятся ниже, часто в четыре или пять человек, а с конца 1960-х одна группа часто покрывает два года. Промежуток 1980-1982 покрывает три года. Всего групп двадцать девять. Одна из них, за 1990 год, состоит из одного человека. Отдельной группы за 1987, 1988 и 1989 год на портретных графиках нет.</p><p>Женщины в премии с первого года: в 1950-м их трое из семи. Дальше целые годы проходят без них. Плотнее всего они стоят в группе 1977-1978 годов: четыре из шести. Среди лауреатов сталинских лет женщин 10 из 45, среди более поздних с портретами 17 из 116.</p>",
-    renameEssay: "<p><strong>[нейрослоп] мост к карусели «Правды»: смерть Сталина → культ личности → переименование; что указ 1956 делает и чего не делает.</strong> На графике 1956 год не пустой. В этой группе семь человек с портретами, и в списке они уже идут как лауреаты Ленинской премии. Между смертью Сталина и переименованием - около трёх лет «Правды», порядка тысячи номеров. Карусель начинается с сообщения о смерти и дальше идёт через обычные полосы уже начавшейся партийной борьбы: кризис лидерства, конфликт взглядов и планов - стратегий в политике и экономике. Рисунок знаком - не повтор, а рифма: как Второй триумвират после смерти Цезаря (Октавиан, Антоний, Лепид) или термидорианский переворот во Франции после казни Робеспьера. История не повторяется, но часто рифмуется. Для этой истории почти вся карусель - шум. Важны два кадра: 2 июля 1956 года газета печатает постановление ЦК «О преодолении культа личности и его последствий»; в сентябре премия меняет имя и портрет на медали.</p><p>Указ о переименовании датирован 6 сентября 1956 года. Он не учреждает новую премию и не закрывает старую. Первая фраза объясняет переименование пожеланиями комитетов. Сумма не меняется: по-прежнему 100 тысяч рублей. Пункт 3 распространяет на лауреатов 1950-1955 годов только диплом и медаль, подпункты «а» и «б», и не распространяет на них денежную часть. Прежних лауреатов, как уже сказано выше, просили вернуть медаль для обмена: на старой портрет Сталина, на новой портрет Ленина. Указ по-прежнему говорит «ежегодно» и «до десяти». Ни один столбик после 1953 года до десяти не доходит.</p>",
     destalinLabel: "Десталинизация в «Правде», 1953-1956",
     destalinNext: "Дальше",
     destalinPrev: "Назад",
@@ -605,13 +563,17 @@ var I18N = {
     destalinAskBeria: "Что было дальше?",
     destalinAskMalenkov: "Что было дальше?",
     destalinAskCult: "Как это повлияло на премию?",
-    destalinAskRename: "Но почему?",
+    destalinAskRename: "Но почему так произошло?",
+    destalinWantKnow: "Хотите узнать?",
+    destalinYes: "Да",
+    destalinNo: "Нет",
     destalinClickHint: "нажмите, чтобы увидеть",
-    destalinCapDeath: "3,5 года назад умер Сталин, совмещавший роли главы партии и главы правительства. Началась борьба за власть среди «коллектива» элит",
-    destalinCapBeria: "Через 4 месяца снимают Берию, главу МВД и органов госбезопасности, прежде НКВД (вскоре расстрелян)",
-    destalinCapMalenkov: "Через 2 года с поста главы правительства уходит Маленков",
-    destalinCapCult: "За три года власть консолидирует Хрущёв, глава правящей партии; он же говорит о культе личности Сталина. Ещё через полтора года он совместит на себе обе роли Сталина",
-    destalinCapRename: "6 сентября 1956 премию переименовали из сталинской в ленинскую",
+    destalinCapDeath: "3,5 года назад <mark>умер Сталин</mark>",
+    destalinCapBeria: "Уже через 4 месяца <mark>увольняют и исключают из партии Берия</mark>, главу внутренней госбезопасности. Вскоре расстрелян",
+    destalinCapMalenkov: "Но через 2 года <mark>уходит и Маленков</mark>",
+    destalinCapCult: "За три года <mark>Хрущёв получает всё больше власти и влияния</mark>, и он же говорит о культе личности Сталина.",
+    destalinCapRename: "6 сентября 1956 премию <mark>переименовали</mark>",
+    destalinRenameSum: "Один идеологический символ заменили на другой, но процедура и идея премии не изменились. Это были <mark>визуальные изменения</mark>.<br>Прошлых победителей попросили вернуть медали со Сталиным для обмена. Статистики по обмену нет. Сейчас сложно найти или увидеть ранние медали.",
     destalinDeathScanAlt: "«Правда», 6 марта 1953 г., стр. 1. Сообщение о смерти И. В. Сталина.",
     destalinDeathSide: "Увеличить сообщение о смерти",
     destalinDeathSource: "Первая полоса «Правды» с сообщением о смерти И. В. Сталина, включая медицинское заключение. <a href=\"https://archive.org/details/195365_1389\" title=\"«Правда», 6 марта 1953 г., № 65 (12633), стр. 1\">Скан номера</a>.",
@@ -624,9 +586,6 @@ var I18N = {
     destalinCultScanAlt: "«Правда», 2 июля 1956 г., стр. 1. Постановление ЦК о преодолении культа личности.",
     destalinCultSide: "Увеличить заголовок постановления",
     destalinCultSource: "Первая полоса «Правды» с постановлением ЦК о преодолении культа личности. <a href=\"https://archive.org/details/1956184_2372\" title=\"«Правда», 2 июля 1956 г., № 184 (13847), стр. 1\">Скан номера</a>.",
-    ageEssay: "<p><strong>[нейрослоп] средний ~60; мало молодых; премия = уже состоявшиеся биографии.</strong> Указ говорит о выдающихся заслугах. На графике возраста эти заслуги принадлежат долгой публичной жизни. Средний возраст около шестидесяти лет, и пунктир стоит примерно там. Моложе сорока только восемь человек. Семидесяти пяти и старше двадцать один человек. Основная масса списка между этими краями: 70 человек от 40 до 59 лет и 62 человека от 60 до 74.</p><p>Женщины в среднем немного моложе мужчин: около 57 лет против около 61. Разрыв небольшой. И в этом премия читается как список уже состоявшихся общественных биографий. Самых молодых и самых старых называет строка под этим абзацем. Важнее не край, а то, как пуст левый конец шкалы.</p>",
-    mapEssay: "<p><strong>[нейрослоп] география рождений vs страна в указе; почему «регионы», а не только точки.</strong> Тот же указ говорит: граждане любой страны, независимо от политических, религиозных и расовых различий. Карта проверяет географию в этой фразе и не проверяет остальное. Рождение не есть гражданство и не есть страна, от которой человека выдвинули. Будь премия домашней почестью Советского Союза, рождения сгустились бы там.</p><p>Они сгустились в других местах. Больше всего записанных рождений во Франции, 12, затем в Германии, 12, в США, 9, и в Индии, 6. Германия в файле одна подпись, без деления на восточную и западную. Россия и Украина вместе дают восемь рождений. Других советских республик среди стран рождения нет. Названных стран рождения больше пятидесяти, так что список широкий. У каждого записанного рождения есть координаты на карте. Мир этой премии - по большей части мир людей, родившихся вне государства, которое её подписало.</p>",
-    decree: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Указ</p><p>Президиума Верховного Совета СССР</p><p>Об учреждении международных</p><p>Сталинских премий</p><p>«За укрепление мира между народами»</p></header><div class=\"ukaz-body\"><p>1. Учредить международные Сталинские премии «За укрепление мира между народами».</p><p>Премии присуждаются гражданам любой страны мира, независимо от их политических, религиозных и расовых различий, за выдающиеся заслуги в деле борьбы против поджигателей войны и за укрепление мира.</p><p>2. Установить, что лица, награждаемые международной Сталинской премией, получают:</p><ul class=\"ukaz-items\"><li>а) диплом лауреата международной Сталинской премии;</li><li>б) золотую нагрудную медаль с изображением И. В. Сталина;</li><li>в) денежную премию в размере 100 тысяч рублей.</li></ul><p>3. Установить, что международные Сталинские премии «За укрепление мира между народами» присуждаются ежегодно в количестве от 5 до 10 премий специальным Комитетом по международным Сталинским премиям, образуемым Президиумом Верховного Совета СССР из представителей демократических сил различных стран мира.</p><p>4. Присуждение премий производить в день рождения Иосифа Виссарионовича Сталина - 21 декабря каждого года.</p><p>Первые премии присудить в 1950 году.</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-sign\">Председатель Президиума Верховного Совета СССР <span class=\"ukaz-who\">Н. ШВЕРНИК.</span></p><p class=\"ukaz-sign\">Секретарь Президиума Верховного Совета СССР <span class=\"ukaz-who\">А. ГОРКИН.</span></p><p class=\"ukaz-place\">Москва, Кремль. 20 декабря 1949 г.</p></footer>",
     seeOriginal: "Увидеть оригинал",
     seeText: "Увидеть расшифровку",
     decreeAnnotTitle: "Об учреждении международных Сталинских премий «За укрепление мира между народами»",
@@ -637,10 +596,10 @@ var I18N = {
     renameAnnotMedal: "…золотую нагрудную медаль с изображением В. И. Ленина; денежную премию в размере 100 тысяч рублей.",
     renameAnnotExchange: "П.п. а) и б) § 2 - диплом и медаль, без денег - распространить также на получивших премию в 1950-1955 гг.",
     renameAnnotTen: "…присуждаются ежегодно в количестве до 10 премий Комитетом по международным Ленинским премиям.",
-    destalinAnnotDeath: "5 марта в 9 час. 50 минут вечера после тяжелой болезни скончался Председатель Совета Министров … Иосиф Виссарионович СТАЛИН.",
-    destalinAnnotBeria: "…заслушав и обсудив доклад тов. Маленкова Г. М. о преступных антипартийных и антигосударственных действиях Л. П. Берия, направленных на подрыв Советского государства в интересах иностранного капитала…",
-    destalinAnnotMalenkov: "Верховный Совет СССР принял заявление тов. Маленкова Г. М. и освободил его от обязанностей Председателя Совета Министров СССР.",
-    destalinAnnotCult: "О преодолении культа личности и его последствий",
+    destalinAnnotDeath: "Сталин совмещал две важные роли — главы правительства и лидера партии. После его смерти власть перешла к «коллективному руководству», и между ведущими группировками элиты началась борьба. Советская система отрицала <button type=\"button\" class=\"fn-ref\" id=\"fnref-12\" data-fn=\"12\">«разделение властей»</button>, но в то же время все элиты опасались чрезмерной консолидации власти в одних руках, поэтому выстраивались сложные неформальные системы сдержек и противовесов.",
+    destalinAnnotBeria: "Доклад «…о преступных антипартийных и антигосударственных действиях Л. П. Берия, направленных на подрыв Советского государства в интересах иностранного капитала…» перед партийным руководством читал <mark>Маленков, глава правительства</mark>",
+    destalinAnnotMalenkov: "Советский парламент соглашается с происходящим. На одном собрании они принимают и оставку Маленкова по собственному желанию, и предложение <mark>Хрущёва, главы партии</mark>, о назначении Булганина новым главой правительства.",
+    destalinAnnotCult: "Он же говорит о культе личности Сталина.<br>А ещё через полтора года он совместит на себе обе роли Сталина",
     decreeScanAlt: "«Правда», 21 декабря 1949 г., стр. 2. Указ отмечен в левой колонке сверху.",
     decreeSide: "Увеличить указ",
     decreePage: "Вся полоса",
@@ -648,7 +607,6 @@ var I18N = {
     rename: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Указ</p><p>Президиума Верховного Совета СССР</p><p>О переименовании международных</p><p>Сталинских премий</p><p>в международные Ленинские премии</p><p>«За укрепление мира между народами»</p></header><div class=\"ukaz-body\"><p>1. Учитывая пожелания Комитетов по международным Сталинским премиям<sup>1</sup>, переименовать международные Сталинские премии в международные Ленинские премии «За укрепление мира между народами».</p><p>2. Установить, что лица, награждаемые международной Ленинской премией, получают:</p><ul class=\"ukaz-items\"><li>а) диплом лауреата международной Ленинской премии;</li><li>б) золотую нагрудную медаль с изображением В. И. Ленина;</li><li>в) денежную премию в размере 100 тысяч рублей.</li></ul><p>3. П. п. а) и б) § 2 настоящего Указа распространить также и на лиц, получивших Международную премию «За укрепление мира между народами» в период 1950-1955 гг.</p><p>4. Установить, что международные Ленинские премии «За укрепление мира между народами» присуждаются ежегодно в количестве до 10 премий Комитетом по международным Ленинским премиям.</p><p>5. Порядок выдвижения кандидатов на международные Ленинские премии «За укрепление мира между народами» и условия присуждения этих премий разрабатывает и публикует Комитет по международным Ленинским премиям.</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-place\">Москва, Кремль. 6 сентября 1956 г.</p></footer><p class=\"ukaz-note\"><sup>1</sup> Были учреждены Указом Президиума Верховного Совета СССР от 20 декабря 1949 г. («Ведомости Верховного Совета СССР», 1949, № 66).</p>",
     renameScanAlt: "«Правда», 8 сентября 1956 г., стр. 1. Указ о переименовании отмечен слева внизу.",
     renameSource: "На снимке полоса «Правды» с напечатанным указом о <button type=\"button\" class=\"fn-ref\" id=\"fnref-8\" data-fn=\"8\">переименовании премии</button>. <a href=\"https://archive.org/details/1956252_3945\" title=\"«Правда», 8 сентября 1956 г., № 252 (13915), стр. 1\">Скан номера</a>.",
-    rename1989Essay: "<p><strong>[нейрослоп] короткий: постановление 11.12.1989; под новым именем только Мандела; дальше распад.</strong> Постановление датировано 11 декабря 1989 года. Полный текст - в другом месте, и это больше, чем переименование.</p><p>Под новым именем премию присудили только один раз: Манделе, за 1990 год. На следующий год Союз распался.</p>",
     rename1989: "<header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Постановление</p><p>Президиума Верховного Совета СССР</p><p>от 11 декабря 1989 г. № 905-1</p><p>О Международной Ленинской премии мира</p></header><div class=\"ukaz-body\"><p class=\"ukaz-note\"><em>«Правда»</em>, 12 декабря 1989 г.: «По сообщению Комитета Верховного Совета СССР по международным делам, с которым выступил А. С. Дзасохов, рассмотрен вопрос о международной Ленинской премии мира. Утверждены новый статус премии и положение о Комитете по международным Ленинским премиям мира.»</p><p>Рассмотрев предложение Комитета Верховного Совета СССР по международным делам о преобразовании международной Ленинской премии «За укрепление мира между народами» и совершенствовании практики ее присуждения с учетом современного этапа движения широких общественных сил за выживание человечества, строительство безъядерного и ненасильственного мира, утверждение в международных делах нового политического мышления, Президиум Верховного Совета СССР постановляет:</p><p>1. Считать целесообразным впредь именовать международную Ленинскую премию «За укрепление мира между народами» международной Ленинской премией мира.</p><p>2. Утвердить Статут международной Ленинской премии мира.</p><p>3. Утвердить Положение о Комитете по международным Ленинским премиям мира.</p><p>4. Считать утратившими силу:</p><ul class=\"ukaz-items\"><li>Указ Президиума Верховного Совета СССР от 6 сентября 1956 года «О международных Ленинских премиях «За укрепление мира между народами»» в редакции Указов от 15 февраля 1980 года и 26 ноября 1986 года;</li><li>Указ Президиума Верховного Совета СССР от 22 апреля 1957 года «Об утверждении диплома и золотой нагрудной медали лауреата международной Ленинской премии «За укрепление мира между народами»» в редакции Указа от 15 февраля 1980 года;</li><li>Постановление Президиума Верховного Совета СССР от 22 апреля 1966 года «О Комитете по международным Ленинским премиям «За укрепление мира между народами»» в редакции Указов от 15 февраля 1980 года и 26 ноября 1986 года.</li></ul></div><header class=\"ukaz-head\"><p class=\"ukaz-kicker\">Из статута</p><p>Международной Ленинской премии мира</p><p>(утверждён тем же постановлением)</p></header><div class=\"ukaz-body\"><p>1. Международная Ленинская премия мира присуждается гражданам любой страны независимо от их политических взглядов, национальности, расы, вероисповедания и общественного положения за выдающиеся заслуги в деятельности, направленной на предотвращение ядерной катастрофы, прекращение гонки вооружений и достижение разоружения, обеспечение всеобщей безопасности, строительство безъядерного и ненасильственного мира, укрепление международного сообщества на принципах нового политического мышления, а также за вклад в борьбу за общечеловеческие интересы и ценности.</p><p>3. Кандидатов на соискание премии могут выдвигать: правительства; академии наук; ассоциации научных работников; союзы писателей, журналистов, художников, композиторов; объединения юристов; женские и молодежные ассоциации и организации; инициативные группы; национальные и международные общественные фонды, организации и движения; научные и исследовательские центры, институты и учреждения; учебные заведения.</p><p>7. … Решение Комитета о присуждении премии публикуется в печати в день рождения В. И. Ленина - 22 апреля соответствующего года.</p><p>9. Лица, удостоенные Международной Ленинской премии мира, получают: диплом лауреата Международной Ленинской премии мира; золотую нагрудную медаль с изображением В. И. Ленина; денежную часть премии в размере 50 тысяч рублей или эквивалентную сумму в иностранной валюте. …</p></div><footer class=\"ukaz-signoff\"><p class=\"ukaz-place\">Москва, Кремль. 11 декабря 1989 г.</p></footer>",
     rename1989ScanAlt: "«Правда», 12 декабря 1989 г., стр. 1. Заметка о заседании Президиума отмечена в правой колонке сверху.",
     rename1989Source: "На снимке полоса «Правды» с сообщением о заседании Президиума на следующий день после постановления; детали не печатают. Полный текст постановления и утверждённого им статута - в другом месте. <a href=\"http://pravo.levonevsky.org/baza/soviet/sssr1118.htm\">Расшифровка постановления и статута</a>. <a href=\"https://archive.org/details/1989346_4216\" title=\"«Правда», 12 декабря 1989 г., № 346 (26064), стр. 1\">Скан номера</a>. <a href=\"https://vedomosti.sssr.su/1989/29/\">«Ведомости Съезда народных депутатов СССР и Верховного Совета СССР», 1989, № 27, ст. 534</a>.",
@@ -659,15 +617,18 @@ var I18N = {
     heroLineParty: "партийные и беспартийные",
     heroLineFaith: "из разных мировых религий",
     heroLineWorld: "из каждой части света",
-    heroScrubAria: "Прокрутка рис. 1. Засечка отмечает переход от портретов к голубю.",
+    heroFameSlip: "Не все из них известны сегодня, но каждый из них определённо внёс свой вклад в историю.",
+    heroScrubAria: "Прокрутка рис. 1. Засечки отмечают равные портреты, просмотры и голубя.",
     n2: "Рис. 2.",
     capPress: "(После)военный мир, в котором учреждали премию",
     n2a: "Хроника 1.",
     capFounding: "Указ, которым учреждали премию",
+    foundingScrubAria: "Прокрутка хроники 1. Засечки отмечают каждую смену.",
+    destalinScrubAria: "Прокрутка хроники 2. Засечки отмечают каждую смену.",
+    rename1989ScrubAria: "Прокрутка хроники 3. Засечки отмечают каждую смену.",
     pressScrubAria: "Прокрутка рис. 2. Засечки отмечают каждый заголовок.",
     hOcc: "Кем они были",
     capOcc: "Чем они занимались, если кратко?",
-    capOccWorld: "Из какого «мира» они были?",
     hDrafts: "Черновые идеи",
     draftsParkNote: "Отложено сюда, пока решаем, что войдёт в основной рассказ.",
     draftsList: "<ul><li>Иллюстрация данных, которые у нас уже есть - сетка сканов из «Правды».</li><li>Двое отказались от денежной награды.</li><li>Динамика и общий призовой фонд премии в долларах или в долларах на сегодня (указы называют денежную премию; также денежная реформа и деноминация 1961).</li><li>Состав или география международного комитета, решавшего, кого награждать - полные данные примерно по 5–15 из около 30 членов; председатель комитета, вероятно, известен по всем годам.</li><li>Что-нибудь про заголовки расширенных газетных статей, описывающих всех лауреатов: «ЛАУРЕАТЫ МЕЖДУНАРОДНЫХ СТАЛИНСКИХ ПРЕМИЙ МИРА», «ВЫДАЮЩИЕСЯ БОРЦЫ ЗА МИР», «В АВАНГАРДЕ БОРЦОВ ЗА МИР», «В ПЕРВЫХ РЯДАХ БОРЦОВ ЗА МИР», «СЛАВНЫЕ БОРЦЫ ЗА МИР И ДРУЖБУ МЕЖДУ НАРОДАМИ», «РАДИ МИРА И ЖИЗНИ НА ЗЕМЛЕ», «Люди с пламенными сердцами» и т. д.</li><li>К призракам: коротко описать, что была ещё премия Всемирного совета / конгресса мира, что этот комитет также выдавал свои медали, и что иностранцам давали государственные награды - например <a href=\"https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D0%B4%D0%B5%D0%BD_%D0%94%D1%80%D1%83%D0%B6%D0%B1%D1%8B_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BE%D0%B2\">Орден Дружбы народов</a> - из-за которых имя может попасть во вторичные списки без указа о Ленинской премии мира.</li><li>Отложено на потом: <a href=\"https://cyberleninka.ru/article/n/holodnaya-voyna-s-modernizmom-mezhdunarodnaya-stalinskaya-premiya-v-kontekste-zapadno-sovetskih-literaturnyh-vzaimodeystviy-perioda/viewer\">«Холодная война с модернизмом…» (КиберЛенинка)</a> - там есть несколько примеров данных из российского архива.</li></ul>",
@@ -677,27 +638,11 @@ var I18N = {
     draftMedalBaAfter: "Ленин, 1976",
     draftMedalBaAria: "Сравнение медали Сталина и медали Ленина. Тяните, чтобы перейти от одной к другой.",
     draftMedalBaCap: "Медали совмещены: Сталинская премия на марке 1953 года (CPA 1717) и Ленинская на марке 1976 года (CPA 4606). Проведите по портрету. Указ 1956 года меняет лицо на медали.",
-    hWorlds: "Миры холодной войны (черновик)",
-    worldsParkNote: "Отложено сюда, пока решаем, вписываются ли они в основной рассказ.",
-    splitNextAria: "Следующая группировка",
-    splitNextToWorld: "Показать миры холодной войны",
-    splitNextToWork: "Показать занятия",
-    yearColorNextAria: "Следующая окраска",
-    yearColorNextToWorld: "Окрасить по миру холодной войны",
-    yearColorNextToGender: "Окрасить по полу",
-    world_first: "«Первый мир»",
-    world_second: "«Второй мир»",
-    world_third: "«Третий мир»",
-    srcOcc: "Один главный класс на человека. Женщины ближе к центру своего облака.",
-    srcOccWorld: "Каждое облако - чтение WINNER_COUNTRY по трём мирам холодной войны: «Первый мир» = сфера США / Запада, «Второй мир» = советская / социалистическая сфера, «Третий мир» = остальные. При двух странах берётся первая. Женщины ближе к центру своего облака. Источник: laureates.csv.",
     n3: "Рис. 3.",
     n3a: "Рис. 3а.",
     n3b: "Рис. 3б.",
     capOccRain: "Кем их представили в указе о награждении",
-    srcOccRain: "Строки о занятиях из указов о присуждении, опубликованных в «Правде», и из подписей к портретам.",
-    srcOccFlock: "Каждый шестиугольник - один лауреат. Женщины ближе к центру.",
     capOccChord: "Победители многогранны",
-    srcOccChord: "На стеблях - люди, которых «Правда» отнесла к двум классам.",
     occStackRain: "Указы были довольно ёмкие. «Совершенство достигается не тогда, когда уже нечего прибавить, а когда уже ничего нельзя отнять».",
     occStackClouds: "Попробуем их классифицировать и показать <button type=\"button\" class=\"fn-ref\" id=\"fnref-4\" data-fn=\"4\">группами</button>.",
     occStackChord: "Однако, для 41% лауреатов <button type=\"button\" class=\"fn-ref\" id=\"fnref-5\" data-fn=\"5\">одного класса мало</button>.",
@@ -716,11 +661,6 @@ var I18N = {
     yearSlipSpan: "Иногда указ называет один год, иногда два или три. Квадрат тянется на эти годы. Штриховка отмечает промежуток.",
     yearSlipAnnounce: "Квадрат остаётся на годе из указа. Лента падает к дню, когда премию объявили. Чем больше ромб, тем больше людей назвали вместе.",
     yearScrubAria: "Прокрутка рис. 4. Засечки отмечают каждую смену.",
-    srcYear: "Каждый столбик - одна группа премии, на середине года или промежутка в указе. Женщины внизу столбика. Сталинская премия идет по 1955 год. С 1956 года это Ленинская премия, а 1990 год - единственная Ленинская премия мира. Источник: laureates.csv.",
-    srcYearWorld: "Каждый столбик - одна группа премии, на середине года или промежутка в указе. Знаки окрашены по трём мирам холодной войны из WINNER_COUNTRY: «Первый мир» = сфера США / Запада, «Второй мир» = советская / социалистическая сфера, «Третий мир» = остальные. «Первый мир» внизу столбика. Источник: laureates.csv.",
-    srcYearSpan: "Группы за несколько лет растянуты на годы из указа; штриховка отмечает эти промежутки. Однолетние премии остаются квадратом. Женщины по-прежнему внизу столбика. Источник: laureates.csv.",
-    srcYearSpanWorld: "Группы за несколько лет растянуты на годы из указа; штриховка отмечает эти промежутки. Окраска по миру холодной войны сохраняется. «Первый мир» внизу столбика. Источник: laureates.csv.",
-    yearAriaWorld: "Лауреаты по году премии. Каждый квадрат - один человек, цвет - мир холодной войны.",
     n4: "Рис. 4.",
     n4a: "Рис. 4а.",
     n5: "Хроника 2.",
@@ -741,48 +681,39 @@ var I18N = {
     announceNoteGap3: "Группа 1980-1982 называет три года в одном указе - самый широкий промежуток на графике.",
     announceNotePerestroika: "В разгар перестройки премия затихает и возвращается ещё раз в 1990-м - примерно три года от последней обычной группы.",
     announceAria: "Две параллельные оси времени. Вверху - год или промежуток в указе. Внизу - день объявления. Ленты соединяют присуждение с объявлением; размер ромба - число людей.",
-    srcAnnounce: "Квадраты сверху - лауреаты на годах из указа. Ленты падают от этих годов к дню объявления; размер ромба - число людей в объявлении. Источник: laureates.csv.",
     hAge: "Сколько им было лет",
     capAge: "Сколько им было лет, когда их наградили?",
     agesScrubAria: "Прокрутка рис. 6. Засечки отмечают смену фокуса.",
-    srcAge: "Каждая точка - один лауреат, по точному возрасту на день объявления, без округления до целого года. Если день рождения неизвестен, точка остаётся на целом годе. Цвет - пол. Источник: laureates.csv.",
     n6: "Рис. 6.",
     n6a: "Рис. 6а.",
-    capBand: "2 из 3",
+    capBand: "Большинство",
     bandAria: "Тот же рой возрастов, что на рис. 6. Средние две трети списка в цвете и с кольцом; хвосты приглушены. Пунктир - средний возраст и границы этой полосы.",
-    srcBand: "Тот же рой возрастов, что на рис. 6. Средние две трети списка в цвете и с кольцом; хвосты приглушены. Пунктир - средний возраст и границы этой полосы (примерно 16,7% и 83,3%). Цвет - пол. Источник: laureates.csv.",
     n6b: "Рис. 6б.",
     capYoung: "До 35 лет",
     youngAria: "Тот же рой возрастов, что на рис. 6. До 35 лет включительно (с округлением) остаются в цвете и с кольцом; остальные приглушены.",
-    srcYoung: "Тот же рой возрастов, что на рис. 6. Для порога возраст округляется до целых лет: 35 и младше остаются в цвете и с кольцом; остальные бледнеют. Источник: laureates.csv.",
     n6c: "Рис. 6в.",
     capOld: "85 лет и старше",
     oldAria: "Тот же рой возрастов, что на рис. 6. 85 лет и старше (с округлением) остаются в цвете и с кольцом; остальные приглушены.",
-    srcOld: "Тот же рой возрастов, что на рис. 6. Для порога возраст округляется до целых лет: 85 и старше остаются в цвете и с кольцом; остальные бледнеют. Источник: laureates.csv.",
     n6d: "Рис. 6г.",
     capPosthumous: "Кого наградили посмертно?",
     posthumousYes: "Посмертно",
     posthumousNo: "При жизни",
     posthumousAria: "Тот же рой возрастов, что на рис. 6. Посмертные лауреаты остаются в цвете и с кольцом; остальные приглушены.",
-    srcPosthumous: "Тот же рой возрастов, что на рис. 6. Посмертно - если так сказано в указе, или если год смерти раньше года объявления. Источник: laureates.csv; формулировка указа в pravda_occupations.js.",
     n6e: "Рис. 6д.",
     capCentury: "Кто родился в XIX веке?",
     centuryYes: "Родились в XIX веке",
     centuryNo: "Родились в XX веке",
     centuryAria: "Тот же рой возрастов, что на рис. 6. Родившиеся до 1900 года остаются в цвете и с кольцом; остальные приглушены.",
-    srcCentury: "Тот же рой возрастов, что на рис. 6. Знаки с годом рождения до 1900 остаются в цвете; остальные бледнеют. Источник: laureates.csv (WINNER_BIRTH_year).",
     n6f: "Рис. 6е.",
     capDied21: "Кто умер в XXI веке?",
     died21Yes: "Умерли в XXI веке",
     died21No: "Умерли раньше или ещё живы",
     died21Aria: "Тот же рой возрастов, что на рис. 6. Умершие в 2000 году и позже остаются в цвете и с кольцом; остальные приглушены.",
-    srcDied21: "Тот же рой возрастов, что на рис. 6. Знаки с годом смерти 2000 и позже остаются в цвете; остальные бледнеют. Источник: laureates.csv (WINNER_DEATH_year).",
     n6g: "Рис. 6ж.",
     capAlive: "А сколько из них живы сегодня?",
     aliveYes: "Живы сегодня",
     aliveNo: "Умерли",
     aliveAria: "Тот же рой возрастов, что на рис. 6. Умершие лауреаты приглушены; живой знак остаётся в цвете и с кольцом.",
-    srcAlive: "Тот же рой возрастов, что на рис. 6. Знаки без записанной даты смерти остаются в цвете; остальные бледнеют. Живы сегодня - WINNER_BIO_living из laureates.csv (нет даты смерти в Викиданных). Источник: laureates.csv.",
     n7: "Хроника 3.",
     capRename1989: "От «За укрепление мира между народами» к Международной Ленинской в «перестройку»",
     rename1989Label: "Переписывание премии в 1989 году",
@@ -793,15 +724,17 @@ var I18N = {
     rename1989AnnotHeader: "Президиум Верховного Совета СССР. Постановление от 11 декабря 1989 г. № 905-1. О Международной Ленинской премии мира",
     rename1989AnnotThinking: "…её присуждения с учетом современного этапа движения широких общественных сил за выживание человечества, строительство безъядерного и ненасильственного мира, утверждение в международных делах нового политического мышления…",
     rename1989AnnotRename: "1. Считать целесообразным впредь именовать международную Ленинскую премию «За укрепление мира между народами» международной Ленинской премией мира.",
-    rename1989AnnotIdeology: "…за выдающиеся заслуги в деятельности, направленной на предотвращение ядерной катастрофы, прекращение гонки вооружений и разоружение, обеспечение всеобщей и равной безопасности, строительство безъядерного и ненасильственного мира, укрепление взаимопонимания и сотрудничества между народами; за реальный вклад в утверждение нового политического мышления, в демилитаризацию, демократизацию и гуманизацию международных отношений на основе общепринятых норм морали и права, в решение глобальных проблем современности; за активную миротворческую деятельность и неустанную борьбу в защиту общечеловеческих интересов и ценностей.",
-    rename1989AnnotGroups: "3. Соискателями премии могут быть: граждане любой страны независимо от политических взглядов и мировоззренческих позиций; инициативные группы; национальные и международные общественные фонды, организации и движения; научные и исследовательские центры, институты и учреждения, учебные заведения.",
-    rename1989AnnotApril: "…публикуется в печати в день рождения В. И. Ленина - 22 апреля…",
+    rename1989AnnotIdeology: "Во-первых, от «дела борьбы против поджигателей войны и за укрепление мира» документ переносит нас к языку «разоружения, гуманизма, демократизации, мира без насилия, глобальных проблем современности».",
+    rename1989AnnotGroups: "Во-вторых, лауреатами могут стать «национальные и международные общественные фонды, организации и движения; научные и исследовательские центры, институты и учреждения, учебные заведения».",
+    rename1989AnnotApril: "В-третьих, снова цементируется практика награждения, «…в день рождения В. И. Ленина — 22 апреля…».",
     rename1989AnnotCash: "…золотая медаль с изображением В. И. Ленина и денежная часть премии в размере 50 тысяч рублей или эквивалентная сумма в иностранной валюте.",
-    rename1989CapPravda: "К концу 1989 года страна уже была глубоко в «перестройке»: дефицит, политическая нестабильность и внутренний кризис. «Правда» напечатала только короткую заметку, но изменение в политике и обществе не обошли и премию стороной",
+    rename1989CapPravda: "К концу 1989 года страна уже была глубоко в «перестройке» — это был период радикальных реформ и политической нестабильности, дефицита и внутреннего кризиса. Однако, радикальные изменения в политике и обществе не обошли стороной и премию. О последнем документе премии «Правда» напечатала только короткую заметку.",
+    rename1989CapPravdaLead: "К концу 1989 года страна уже была глубоко в «перестройке» — это был период радикальных реформ и политической нестабильности, дефицита и внутреннего кризиса. Однако, радикальные изменения в политике и обществе не обошли стороной и премию.",
+    rename1989CapPravdaZoom: "О последнем документе премии «Правда» напечатала только короткую заметку.",
     rename1989AskPravda: "А что там сказано?",
-    rename1989CapUkaz: "Постановление переименовывает премию и формулирует новую идею - движение масс за выживание человечества, строительство безъядерного мира без насилия, новое политическое мышление. Также впервые появляется и довольно широкий статут о премии",
+    rename1989CapUkaz: "Как и в 1956 году, премию снова переименовывают. Но ребрендинг 1989 был глубже — он говорил про обновление и улучшение. Пишут про новое политическое мышление в международных делах, выживание человечества, безъядерный мир. Для исследовательских целей важно, что перечисляют список всех основных документов из прошлого.",
     rename1989AskUkaz: "А что в статуте?",
-    rename1989CapStatute: "Статут поясняет идею из постановления, говоря о равной безопасности, укреплении взаимопонимания, демилитаризации, демократизации, общей морали и праве, глобальных проблемах. Также говорит, что премию теперь могут получать группы людей и организации",
+    rename1989CapStatute: "Также появляется статут о премии. <mark>Большой документ, поясняющий обновления и улучшения</mark>.",
     rename1989AskStatute: "А что написала «Правда»?",
     rename1989ScanAlt: "«Правда», 12 декабря 1989 г., стр. 1. Заметка о заседании Президиума отмечена в правой колонке сверху.",
     rename1989UkazScanAlt: "Постановление Президиума Верховного Совета СССР от 11 декабря 1989 г. № 905-1 о Международной Ленинской премии мира.",
@@ -843,21 +776,12 @@ var I18N = {
     male: "Мужчины",
     hGhost: "«Призраки» списков (черновик)",
     capGhost: "В «Правде» не значатся?",
-    srcGhost: "Каждая ячейка - одно спорное имя. Лица взяты с заглавного снимка английской Википедии, а не с портретной полосы указа в «Правде». Архивные документы присоединятся к этой стене позже.",
     ghostEssay: "<p><strong>[нейрослоп] 8 спорных имён вне 161; почему не в основных графиках; архив R-9522.</strong> Восемь имён стоят вне портретных графиков выше. Луи Арагон, Фунмилайо Рэнсем-Кути, Хикмат Абу-Зейд, Сэм Нуйома, Харилаос Флоракис и Абдул Саттар Эдхи есть во вторичных списках, но в этом рассказе они не входят в счёт 161, пока не сведена бумажная цепочка. Халлдоура Лакснесса на некоторых страницах премии называют за 1952 год, хотя его советская награда того года была литературной премией Всемирного совета мира. Мартин Андерсен-Нексё встречается в неполных списках и входил в комитет премии, но в указах его нет.</p><p>Сетевые страницы, языковые Википедии и даже Ежегодник Большой советской энциклопедии не всегда совпадают. Другие советские ордена и медали, как и другие международные премии, могут втянуть имя в энциклопедическую статью или веб-список, не доказывая указа о Ленинской премии мира в «Правде». Решающим корпусом был бы фонд Р-9522 в Государственном архиве Российской Федерации - прочитанный лично, а не только по записи в базе.</p><p>Стена ниже держит этих восьмерых. Образцы сканов, соседние награды и картинки того, откуда они, вероятно, пришли, присоединятся сюда. Пока бумажная цепочка не сведена, графики выше держатся лиц, которые мы можем показать.</p>",
-    methTitle: "Методология",
-    meth1: "Главный источник списка: сканы номеров «Правды», прочитанные указ за указом. Дополнительные проверки: списки по годам на страницах премии в <a href=\"https://de.wikipedia.org/wiki/Internationaler_Lenin-Friedenspreis\">немецкой</a>, <a href=\"https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D1%8F_%C2%AB%D0%97%D0%B0_%D1%83%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BC%D0%B8%D1%80%D0%B0_%D0%BC%D0%B5%D0%B6%D0%B4%D1%83_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B0%D0%BC%D0%B8%C2%BB\">русской</a> и <a href=\"https://en.wikipedia.org/wiki/Lenin_Peace_Prize\">английской</a> Википедии; Ежегодник Большой советской энциклопедии; база архива Комитета по Международным Ленинским премиям мира, 1949-1991 (<a href=\"https://guides.rusarchives.ru/terms/6/346/mezhdunarodnye-otnosheniya\">Ф. Р-9522, 1 оп., 194 ед. хр., крайние даты: 1949-1991, Государственный архив Российской Федерации</a>).",
-    meth2: "Там, где сноска Википедии или годовой список энциклопедии указывает на указ, номер читается по сканам «Правды», и газета считается решающей. Расхождения между языковыми Википедиями, Ежегодником Большой советской энциклопедии и другими сетевыми списками оставлены для раздела о призраках. Пикассо и Нимейер стоят в годах, которые дают эти статьи, пока строка указа ещё открыта. Фонд Р-9522 был бы самым полным «FOIA-подобным» корпусом; лично для проекта к нему доступа не было.",
-    meth3: "Год премии - это год в заголовке указа, а не день вручения медали.",
-    meth4: "Сталинские премии за 1951-1955 годы объявляли в декабре того же года. Премию за 1950 год объявили 6 апреля 1951 года. Ленинские премии обычно объявляли около 1 мая и называли предыдущим годом или промежутком, например 1968-1969.",
-    meth5: "Сталинские лауреаты, которых позже просили обменять медаль на ленинскую, записаны один раз, как лауреаты Сталинской премии.",
-    meth6: "Род занятий - текст до первой точки с запятой в списке Викиданных. Близкие названия не объединяются.",
-    meth7: "Возраст - точная доля года между датой рождения и датой объявления, без округления до целого. Если известен только год рождения, точка остаётся на этом целом годе.",
-    meth8: "На карте каждый человек стоит в записанных координатах рождения. Общие точки рисуются маленьким кольцом. Люди без координат не показаны.",
-    meth9: "Халлдоур Лакснесс, Мартин Андерсен-Нексё и имена только из неполных списков оставлены для раздела о призраках. Советская премия Лакснесса за 1952 год была литературной премией Всемирного совета мира. Нексё входил в комитет, и в указах его нет.",
-    meth10: "Биография, род занятий и координаты взяты из Викиданных. Место рождения Артура Моултона взято из карточки английской Википедии. У Джона Хэнли Моргана нет объекта Викиданных; даты и место рождения в Нью-Олбани взяты из некролога Ассоциации унитарианских священников. Несколько других мест рождения без координат в Викиданных (Такин Кодо Хмайн, Рагнар Форбекк, Удакендавала Сарананкара Тхеро, Питер Айоделе Куртис Джозеф, Хикмат Абу-Зейд, Гордон Шаффер) заполнены по Википедии или местным справочникам. У Шаффера это Клапхем в Южном Лондоне, где, по Википедии, он вырос.",
-    meth12: "Графики до раздела о призраках считают только 161 лауреата, у которых здесь есть файл портрета. Восемь без портретов из указов оставлены для заключительного раздела.",
-    meth11: "Заголовки в стене составлены искусственно, а не взяты из «Правды». Исключение - пять строк 19-21 декабря 1949 года, указ об учреждении Сталинских премий и «События в Корее» из «Правды» от 3 ноября 1950 года, № 307 (11779): этот заголовок остается в стене. Дата и номер «Правды» сбоку меняются вместе с красным событием, которое сейчас на экране. Номера выпусков отсчитаны от 18 декабря 1949 года, № 352 (11459), и не являются архивной справкой.",
+    hData: "Данные",
+    dataLorem1: "Основным источником данных был полный архив советской газеты «Правда». Для цикла подготовки данных были размечены старые газеты вручную и с помощью <a href=\"https://github.com/PADDLEPADDLE/PADDLEOCR\">PaddleOCR-VL-1.6</a>, ведущей на сегодня Visual-Language-Model для задач Optical Character Recognition и Complex Semantic Layout Analysis.",
+    dataLorem2: "Указы о награждениях международной премией публиковались в газете дословно. Обычно из номера можно узнать год награждения, фамилию и имя, страну аффилиации и короткую выжимку биографии. Для сбора и проверки дополнительных данных, таких как точное место рождения, даты рождения и смерти, мы использовали AI-агентов, которые обходили их и сверяли с массивом данных от фонда Викимедиа - Википедия и Викиданные на всех доступных языках. Дополнительно мы просили агентов выделить биографические справки - род занятий, страну деятельности, где возможно. Другие первичные источники, например архив Комитета по Международным Ленинским премиям мира, 1949-1991 (Ф. Р-9522, 1 оп., 194 ед. хр., крайние даты: 1949-1991, Государственный архив Российской Федерации) вероятно до сих пор не оцифрованы - но некоторые работы онлайн показывают, что кроме текста указов там также хранятся стенограммы совещаний наградных комитетов. Другие вторичные источники, такие как Ежегодники Большой советской энциклопедии за все годы, практически недоступны онлайн и иногда содержат фактические ошибки.",
+    dataStrip1953Alt: "«Правда», 21 декабря 1953, страница 1, указ о присуждении премии за 1953 год.",
+    dataStrip1977Alt: "«Правда», 1 мая 1979, страница 4, указ о присуждении премии за 1977–1978 годы.",
     hintEn: "Статья английской Википедии",
     hintRu: "Статья русской Википедии",
     occMissing: "Занятие не записано",
@@ -886,13 +810,13 @@ var I18N = {
     extraCardName: "Открытка конгресса миролюбивых сил",
     extraCardAbout: "Почтовая открытка к конгрессу в Москве, 1973 год: «Мир — дело всех и каждого!».",
     extraComplete: "Все пять на месте.",
-    extraUnlocked: "Открыто",
+    extraUnlocked: "Достижение разблокировано!",
     extraListen: "Слушать",
     extraHymnName: "Гимн демократической молодёжи мира",
     extraHymnAbout: "Анатолий Новиков написал его к фестивалю молодёжи 1947 года, в том же послевоенном моменте, что и указ об учреждении.",
     extraStampName: "Марка Всемирной федерации демократической молодёжи",
     extraStampAbout: "Марка СССР 1960 года к 15-летию Всемирной федерации демократической молодёжи, 1945–1960.",
-    extraTbilisiName: "Тбилиси, 1956",
+    extraTbilisiName: "Фотокарточка. Тбилиси, 1956",
     extraTbilisiAbout: "Фотокарточка митинга у памятника Сталину в Тбилиси, март 1956 года.",
     extraFilmName: "Good Bye, Lenin!",
     extraFilmAbout: "Немецкий фильм о стране, которая в 1989-м уже подходила к концу."
@@ -960,7 +884,7 @@ function tipBornAffiliatedLine(person) {
   }
   var en = [];
   if (born) en.push("Born in " + born);
-  if (linkedKey) en.push("Affiliated with " + countryLabel(linkedKey));
+  if (linkedKey) en.push("Representative of " + countryLabel(linkedKey));
   return en.join(". ") + (en.length ? "." : "");
 }
 
@@ -971,7 +895,7 @@ function sortName(person) {
 function occLabel(value) {
   if (!value) return t("occMissing");
   var english = {
-    politician: "Statesman",
+    politician: "State figure",
     public_figure: "Civic leader",
     scientist: "Scientist",
     culture: "Cultural figure",
@@ -985,7 +909,7 @@ function occLabel(value) {
 
 function occCountCaption(key, n) {
   var forms = {
-    politician: ["statesman", "statesmen", "государственный деятель", "государственных деятеля", "государственных деятелей"],
+    politician: ["state figure", "state figures", "государственный деятель", "государственных деятеля", "государственных деятелей"],
     public_figure: ["civic leader", "civic leaders", "общественный деятель", "общественных деятеля", "общественных деятелей"],
     scientist: ["scientist", "scientists", "ученый", "ученых", "ученых"],
     culture: ["cultural figure", "cultural figures", "деятель культуры", "деятеля культуры", "деятелей культуры"],
@@ -999,10 +923,6 @@ function occCountCaption(key, n) {
 
 function cloudCaption(n, key) {
   return occCountCaption(key, n);
-}
-
-function worldLabel(value) {
-  return t("world_" + value) || value;
 }
 
 function countryLabel(value) {
@@ -1112,7 +1032,7 @@ function tipLifeDatesLine(person) {
 function tipPrizeLine(person) {
   var year = person.year;
   if (!year || year === "—") {
-    return lang === "ru" ? "Год премии не установлен" : "Prize year unsettled";
+    return lang === "ru" ? "Год премии не установлен" : "Prize year unknown";
   }
   var span = String(year).indexOf("-") >= 0;
   if (lang === "ru") {
@@ -1165,15 +1085,15 @@ function groupPackMeta(n, mode) {
 }
 
 function heroAria(n) {
-  if (lang === "ru") return countNoun(n, "", "", "лауреат", "лауреата", "лауреатов") + " рядами, затем силуэтом голубя с оливковой ветвью";
-  return countNoun(n, "laureate", "laureates", "", "", "") + " in rows, then as a dove with an olive branch";
+  if (lang === "ru") return countNoun(n, "", "", "лауреат", "лауреата", "лауреатов") + " рядами, затем по просмотрам Википедии, затем силуэтом голубя с оливковой ветвью";
+  return countNoun(n, "laureate", "laureates", "", "", "") + " in rows, then by Wikipedia page views, then as a dove with an olive branch";
 }
 
 function heroCountLabel(n) {
   if (lang === "ru") {
     return countNoun(n, "", "", "человек", "человека", "человек") + " в этом рассказе";
   }
-  return countNoun(n, "person", "people", "", "", "") + " in this telling";
+  return countNoun(n, "person", "people", "", "", "") + " in this story";
 }
 
 function heroCountLines(n) {
@@ -1206,35 +1126,6 @@ function cloudAria(n, label, women) {
   return countNoun(n, "laureate", "laureates", "", "", "") + ", " + label + ", " + countNoun(women, "woman", "women", "", "", "");
 }
 
-function splitLead(d) {
-  if (d.mode === "world") {
-    if (lang === "ru") {
-      return "Те же " + countNoun(d.n, "", "", "человек", "человека", "человек") + " разложены по трём мирам холодной войны.";
-    }
-    return "The same " + d.n + " people, repacked into the three Cold War worlds.";
-  }
-  if (lang === "ru") {
-    return "Те же " + countNoun(d.n, "", "", "человек", "человека", "человек") + " разложены по " + d.clouds + " " + ruPlural(d.clouds, "облаку", "облакам", "облакам") + ".";
-  }
-  return "The same " + d.n + " people, repacked into " + d.clouds + " clouds.";
-}
-
-function splitFinding(d) {
-  if (d.mode === "world") {
-    var parts = (d.worlds || []).map(function (row) {
-      return worldLabel(row.key) + " " + row.count;
-    });
-    if (lang === "ru") {
-      return "По стране премии: " + parts.join("; ") + ". Крупнее всех " + worldLabel(d.key) + " - " + d.count + " из " + d.n + ", в том числе " + d.womenHere + " из " + d.women + " женщин.";
-    }
-    return "By prize country: " + parts.join("; ") + ". Largest is " + worldLabel(d.key) + " - " + d.count + " of " + d.n + ", including " + d.womenHere + " of the " + d.women + " women.";
-  }
-  if (lang === "ru") {
-    return occLabel(d.occupation) + " - класс у " + d.count + " из " + d.n + " лауреатов, в том числе у " + d.womenHere + " из " + d.women + " женщин. Вне этой группы " + countNoun(d.otherWomen, "", "", "женщина", "женщины", "женщин") + " и " + countNoun(d.otherOcc, "", "", "класс", "класса", "классов") + ".";
-  }
-  return occLabel(d.occupation) + " is the class for " + d.count + " of the " + d.n + " laureates, including " + d.womenHere + " of the " + d.women + " women. The other " + d.otherWomen + " women are spread across " + d.otherOcc + " classes.";
-}
-
 function tallyMen(n) {
   if (lang === "ru") return countNoun(n, "", "", "мужчина", "мужчины", "мужчин");
   return countNoun(n, "man", "men", "", "", "");
@@ -1265,7 +1156,7 @@ function tallyPrizes(n) {
 
 function tallyAwards(n) {
   if (lang === "ru") return countNoun(n, "", "", "награждение", "награждения", "награждений");
-  return countNoun(n, "awarding", "awardings", "", "", "");
+  return countNoun(n, "round", "rounds", "", "", "");
 }
 
 function tallyLaureates(n) {
@@ -1276,19 +1167,6 @@ function tallyLaureates(n) {
 function tallyCountries(n) {
   if (lang === "ru") return countNoun(n, "", "", "страна", "страны", "стран");
   return countNoun(n, "country", "countries", "", "", "");
-}
-
-function yearLead(d) {
-  if (d.color === "world") {
-    if (lang === "ru") {
-      return "Группы вроде 1968-1969 закрывают годы из указа; штриховка отмечает промежуток. Цвет - мир холодной войны. Больше всего из одного мира в группе - " + d.peakCount + " из " + worldLabel(d.peakWorld) + ", в " + d.year + ".";
-    }
-    return "Cohorts such as 1968-1969 cover the years named in the decree; the hatch marks the span. Color is Cold War world. The most from one world in a cohort is " + d.peakCount + " from " + worldLabel(d.peakWorld) + ", in " + d.year + ".";
-  }
-  if (lang === "ru") {
-    return "Каждый квадрат - один лауреат. Женщины внизу. Иногда премия вручалась за каждый год, например «за 1954 год», а иногда за группу в несколько лет. Больше всего женщин - " + d.women + ", в «группе» «за " + d.year + "гг.». Штриховка выделяет группы.";
-  }
-  return "Cohorts such as 1968-1969 cover the years named in the decree («за 1968-69 гг.»); the hatch marks the span. One person is still one mark. The most women in one cohort is " + d.women + ", in " + d.year + ".";
 }
 
 function ageEsc(text) {
@@ -1314,7 +1192,7 @@ function ageLead(d) {
   if (lang === "ru") {
     return twoThirds + " лауреатам было от " + from + " лет до " + to + " лет на момент награждения.";
   }
-  return twoThirds + " laureates were from " + from + " to " + to + " years old at the award.";
+  return twoThirds + " laureates were between " + from + " and " + to + " years old when the prize was awarded.";
 }
 
 function ageAria(meanText) {
@@ -1386,7 +1264,7 @@ function posthumousLead() {
   if (lang === "ru") {
     return "Индира Ганди, единственный лауреат " + ageKey("посмертно", "on") + ", политический деятель и премьер-министр Индии. Остальные получили премию " + ageKey("при жизни", "off") + ".";
   }
-  return "Indira Gandhi, the only laureate awarded " + ageKey("posthumously", "on") + ", a stateswoman and prime minister of India. Everyone else received the prize " + ageKey("in life", "off") + ".";
+  return "Indira Gandhi, the only laureate awarded " + ageKey("posthumously", "on") + ", a stateswoman and prime minister of India. Everyone else was awarded the prize " + ageKey("while alive", "off") + ".";
 }
 
 function posthumousMarkAria(person, posthumous) {
@@ -1394,7 +1272,7 @@ function posthumousMarkAria(person, posthumous) {
   if (lang === "ru") {
     return base + (posthumous ? ", посмертно" : ", при жизни");
   }
-  return base + (posthumous ? ", posthumous" : ", awarded in life");
+  return base + (posthumous ? ", posthumous" : ", while alive");
 }
 
 function centuryLead() {
@@ -1449,7 +1327,7 @@ function youngExtremeLead() {
     );
   }
   return ageLeadLines(
-    "Interestingly, we can see " + ageKey("three people aged 35 or under", "on") + " on the day of the award:",
+    ageKey("Three people were 35 or under", "on") + " on the day of the award:",
     [
       "Danilo Dolci — the “Gandhi of Sicily,” a writer and civic leader from Italy",
       "Fidel Castro — a revolutionary and statesman from Cuba",
@@ -1470,7 +1348,7 @@ function oldExtremeLead() {
     );
   }
   return ageLeadLines(
-    "... and " + ageKey("three people over 85", "on") + ":",
+    "... and " + ageKey("three people aged 85 or older", "on") + ":",
     [
       "Rockwell Kent — a cultural figure and socialist from the United States",
       "W. E. B. Du Bois — a fighter against racial segregation and a socialist from the United States",

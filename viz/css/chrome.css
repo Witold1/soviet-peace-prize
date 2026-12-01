@@ -119,14 +119,6 @@ h1 {
   margin: 0 0 56px;
 }
 
-.hook {
-  margin: 0 0 1.25rem;
-}
-
-.hook p { margin: 0 0 0.75rem; }
-
-.hook p:last-child { margin-bottom: 0; }
-
 @media (max-width: 640px) {
   h1 { font-size: 34px; }
 }
