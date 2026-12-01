@@ -20,7 +20,7 @@
 :root {
   --ink: #000;
   --line: #e4e4e4;
-  --font-display: "Belozerov SP", Georgia, "Palatino Linotype", Palatino, serif;
+  --font-display: "Pravda Newspaper", "Belozerov SP", Georgia, "Palatino Linotype", Palatino, serif;
   --gold: #e2a320;
   --gold-hot: #a87410;
   --cloud: #3c3c3c;
@@ -36,8 +36,8 @@
   --sticky-step-min: 400px;
 }
 
-html[data-display-font="pravda"] {
-  --font-display: "Pravda Newspaper", "Belozerov SP", Georgia, "Palatino Linotype", Palatino, serif;
+html[data-display-font="belozerov"] {
+  --font-display: "Belozerov SP", Georgia, "Palatino Linotype", Palatino, serif;
 }
 
 html[data-display="phone"] {

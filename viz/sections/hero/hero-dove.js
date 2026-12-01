@@ -99,6 +99,9 @@ function heroDoveLayout() {
 
   board.className = "hero portraits is-morph";
   board.style.height = gridH + "px";
+  // className drops the canvas cover. Hide the bitmap before the DOM
+  // paints, or the equal first frame flashes around the scaled faces.
+  if (typeof heroCanvasReleaseDom === "function") heroCanvasReleaseDom();
 
   var silhouette = document.getElementById("hero-silhouette");
   if (silhouette) {

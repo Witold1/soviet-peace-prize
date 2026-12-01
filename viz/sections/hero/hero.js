@@ -21,10 +21,9 @@ var heroChartH0 = 0;
 var heroChartH1 = 0;
 // Canvas flight duration - feel, not a per-frame DOM cost.
 var HERO_MORPH_MS = 1350;
-// Equal rows, then one step where faces shrink with Wikipedia page views,
-// then the dove. Cuts are fractions of the sticky travel, not of the track.
+// Equal rows, then one played scale (not scrubbed), then the dove.
+// Cuts are fractions of the sticky travel, not of the track.
 var HERO_FAME_START = 0.3;
-var HERO_FAME_DONE = 0.38;
 var HERO_MORPH_PROGRESS = 0.535;
 var HERO_TRACK_VH = 530;
 // Smallest face still reads as a portrait. Side length is the square root of views,
@@ -197,6 +196,8 @@ function heroResetMotion() {
   heroCountReveal = 0;
   heroScrubKey = "";
   heroCold = true;
+  heroFameOn = false;
+  heroFameQuant = -1;
 }
 
 // Hard-cut to wall (0) or dove/hex (1). Used after relayout and on cold boot
@@ -501,6 +502,7 @@ function paintHeroScrub(p) {
 }
 
 var heroFameQuant = -1;
+var heroFameOn = false;
 
 function heroEnsureFame() {
   if (!heroMarks.length || heroMarks[0].fame != null) return;
@@ -522,23 +524,63 @@ function heroEnsureFame() {
   }
 }
 
-function heroFameAmount(progress) {
-  var span = HERO_FAME_DONE - HERO_FAME_START;
-  if (span <= 0) return progress >= HERO_FAME_DONE ? 1 : 0;
-  return heroSmooth(heroClamp01((progress - HERO_FAME_START) / span));
+var heroFameLive = 0;
+
+function heroFameLatched(progress) {
+  if (heroFameOn) return progress >= HERO_FAME_START - 0.035;
+  return progress >= HERO_FAME_START;
 }
 
-function heroPaintFame(amount) {
+// Crossing the step plays the scale once. Scroll does not scrub the sizes,
+// so the portraits stay the real images: clickable and at full resolution.
+function heroPaintFame(progress, snap) {
   heroEnsureFame();
-  amount = heroClamp01(amount == null ? 0 : amount);
-  var quant = Math.round(amount * 40);
-  if (quant === heroFameQuant) return;
+  progress = heroClamp01(progress == null ? 0 : progress);
+  var want = heroFameLatched(progress);
+  heroFameLive = want ? 1 : 0;
+  var quant = want ? 1 : 0;
+  if (want === heroFameOn && quant === heroFameQuant) return;
+  heroFameOn = want;
   heroFameQuant = quant;
-  for (var i = 0; i < heroMarks.length; i++) {
-    var target = heroMarks[i].fame == null ? 1 : heroMarks[i].fame;
-    var scale = heroLerp(1, target, amount);
-    heroMarks[i].el.style.setProperty("--fame", scale.toFixed(4));
+  var board = document.getElementById("hero-board");
+  var instant = !!snap || heroReduced() || heroVisualT > 0.02;
+  if (board) {
+    if (instant) {
+      board.classList.remove("is-fame-anim");
+      void board.offsetHeight;
+    } else {
+      board.classList.add("is-fame-anim");
+    }
   }
+  for (var i = 0; i < heroMarks.length; i++) {
+    var mark = heroMarks[i];
+    var target = !want || mark.fame == null ? 1 : mark.fame;
+    var next = target.toFixed(4);
+    if (mark._fameCss === next) continue;
+    mark._fameCss = next;
+    mark.el.style.setProperty("--fame", next);
+  }
+}
+
+function heroStickyStepPx() {
+  var probe = document.querySelector(".ages-step");
+  if (probe && probe.offsetHeight > 40) return probe.offsetHeight;
+  var phone = document.documentElement.getAttribute("data-display") === "phone";
+  return Math.max(phone ? 320 : 400, heroViewportH() * (phone ? 0.85 : 1));
+}
+
+// Fig. 6 gives a card one sticky step plus the early rise from the beat before.
+// The old window (fame latch → dove) was shorter, so this slip crossed too fast.
+function heroFameSlipSpan() {
+  var track = document.getElementById("hero-track");
+  var pin = document.getElementById("hero-pin");
+  var range = track && pin ? track.offsetHeight - pin.offsetHeight : 0;
+  var park = typeof AGE_PARK === "number" ? AGE_PARK : 0.28;
+  var life = heroStickyStepPx() / Math.max(0.2, 1 - park);
+  if (!(range > 1)) return HERO_MORPH_PROGRESS - HERO_FAME_START;
+  var span = life / range;
+  var maxSpan = HERO_MORPH_PROGRESS - 0.08;
+  return span > maxSpan ? maxSpan : span;
 }
 
 function heroPaintFameSlip(progress) {
@@ -550,8 +592,9 @@ function heroPaintFameSlip(progress) {
     slip.style.opacity = "0";
     return;
   }
-  var span = HERO_MORPH_PROGRESS - HERO_FAME_START;
-  var local = span > 0 ? (progress - HERO_FAME_START) / span : 0;
+  var span = heroFameSlipSpan();
+  var start = HERO_MORPH_PROGRESS - span;
+  var local = span > 0 ? (progress - start) / span : 0;
   var travel = Math.max(160, host.clientHeight || 0);
   var shift;
   var opacity;
@@ -574,13 +617,15 @@ function heroPaintFameSlip(progress) {
   slip.classList.toggle("is-live", live);
   if (live) slip.removeAttribute("aria-hidden");
   else slip.setAttribute("aria-hidden", "true");
+  var fameNote = slip.querySelector(".fn-ref");
+  if (fameNote) fameNote.tabIndex = live ? 0 : -1;
 }
 
 function heroDriveFromScroll(section) {
   var progress = heroTrackProgress();
   buildHeroScrub();
   paintHeroScrub(progress);
-  heroPaintFame(heroFameAmount(progress));
+  heroPaintFame(progress, heroCold || heroReduced());
   heroPaintFameSlip(progress);
   // Caption tracks scroll even while the dove morph is in flight.
   heroPaintCountRide(heroCountRideT(progress));

@@ -200,6 +200,14 @@ html[data-hero-mode="wall"] .hero-slips {
   pointer-events: none;
 }
 
+.hero-slips .fn-ref {
+  pointer-events: none;
+}
+
+.hero-slips .chronicle-slip.is-live .fn-ref {
+  pointer-events: auto;
+}
+
 html[data-hero-mode="wall"] .hero-slips {
   display: none;
 }
@@ -278,6 +286,11 @@ svg.hero {
   inherits: true;
   initial-value: 0;
 }
+@property --fame {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 
 .hero.portraits.is-morph {
   --hero-face: 1;
@@ -341,7 +354,10 @@ svg.hero {
 }
 
 .hero.portraits.is-morph.is-canvas-flight .mark {
+  /* visibility alone does not hide filtered layers on iOS, so the
+     full-size first frame shows around the scaled bitmap. */
   visibility: hidden;
+  opacity: 0;
   pointer-events: none;
   will-change: auto;
 }
@@ -402,6 +418,10 @@ svg.hero {
   transform-origin: center center;
 }
 
+.hero.portraits.is-morph.is-fame-anim .face {
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .hero.portraits:not(.is-morph) .mark {
   position: relative;
 }
@@ -416,9 +436,11 @@ svg.hero {
   filter: grayscale(1) contrast(1.05);
 }
 
-/* Filters + live transforms thrash iOS; drop filter only while marks are moving. */
+/* Filters + live transforms thrash iOS. Drop grayscale while the dove
+   bitmap covers the wall, or a filtered layer still shows through it. */
 .hero.portraits.is-morph.is-animating .portrait .face img,
-.hero.portraits.is-morph.is-faces-off .portrait .face img {
+.hero.portraits.is-morph.is-faces-off .portrait .face img,
+.hero.portraits.is-morph.is-canvas-flight .portrait .face img {
   filter: none;
 }
 

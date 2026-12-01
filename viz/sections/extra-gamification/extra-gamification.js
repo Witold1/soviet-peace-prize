@@ -10,7 +10,8 @@ var EXTRA_ITEMS = [
   {
     id: "hymn",
     section: "decree-1949",
-    kind: "disc",
+    kind: "photo",
+    file: "player-epg-4.jpg",
     href: "https://www.youtube.com/watch?v=lFuyHyGYFVA",
     nameKey: "extraHymnName",
     aboutKey: "extraHymnAbout",
@@ -159,24 +160,16 @@ function extraEnsurePrize() {
 
 function extraEmptySvg(kind) {
   var box = EXTRA_BOX[kind] || [80, 104];
-  var w = box[0];
-  var h = box[1];
-  return (
-    '<svg viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
-    '<rect x="3" y="3" width="' + (w - 6) + '" height="' + (h - 6) + '" fill="#fff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3 3"/>' +
-    "</svg>"
-  );
+  return '<svg viewBox="0 0 ' + box[0] + " " + box[1] + '" aria-hidden="true"></svg>';
 }
 
 function extraObjectSvg(kind) {
   if (kind === "disc") {
     return (
       '<svg viewBox="0 0 80 80" aria-hidden="true">' +
-      '<circle cx="40" cy="40" r="36" fill="#1a1a1a"/>' +
-      '<circle cx="40" cy="40" r="28" fill="none" stroke="#3a3a3a" stroke-width="0.7"/>' +
-      '<circle cx="40" cy="40" r="22" fill="none" stroke="#3a3a3a" stroke-width="0.7"/>' +
-      '<circle cx="40" cy="40" r="14" fill="#f3efe6"/>' +
-      '<circle cx="40" cy="40" r="2.1" fill="#1a1a1a"/>' +
+      '<circle cx="40" cy="40" r="36" fill="#000"/>' +
+      '<circle cx="40" cy="40" r="7" fill="#fff"/>' +
+      '<circle cx="40" cy="40" r="1.5" fill="#000"/>' +
       "</svg>"
     );
   }
@@ -210,7 +203,8 @@ function extraAppendSlot(board, item, owned) {
   slot.setAttribute("data-extra-slot", item.id);
   slot.setAttribute("aria-expanded", open ? "true" : "false");
   slot.setAttribute("aria-controls", "extra-tip-" + item.id);
-  if (item.file) extraPutFigure(slot, item.file);
+  if (!owned) slot.innerHTML = extraEmptySvg(item.kind);
+  else if (item.file) extraPutFigure(slot, item.file);
   else slot.innerHTML = extraObjectSvg(item.kind);
   mount.appendChild(slot);
 
@@ -282,11 +276,15 @@ function extraPaintToast(item) {
   var icon = item.file
     ? '<img src="' + EXTRA_FIG + item.file + '" alt="">'
     : extraObjectSvg(item.kind);
+  var n = extraOwnedCount();
+  if (n === EXTRA_ITEMS.length && EXTRA_ITEMS.length) n += 1;
+  var total = EXTRA_ITEMS.length + 1;
+  var line = t("extraUnlocked").replace("%1", String(n)).replace("%5", String(total));
   host.innerHTML =
     '<div class="extra-toast-icon">' + icon + "</div>" +
     '<div class="extra-toast-copy">' +
-    '<p class="extra-toast-kicker">' + extraEsc(t("extraUnlocked")) + "</p>" +
-    '<p class="extra-toast-name">' + extraEsc(t(item.nameKey)) + "</p>" +
+      '<p class="extra-toast-line">' + extraEsc(line) + "</p>" +
+      '<p class="extra-toast-name">' + extraEsc(t(item.nameKey)) + "</p>" +
     "</div>";
 }
 
@@ -325,27 +323,7 @@ function syncExtra() {
   if (extraToastCurrent && extraToastOn) extraPaintToast(extraToastCurrent);
 }
 
-function watchExtraSections() {
-  var ids = [];
-  EXTRA_ITEMS.forEach(function (item) {
-    if (item.section === "decree-1949" && ids.indexOf(item.section) === -1) {
-      ids.push(item.section);
-    }
-  });
-  if (!("IntersectionObserver" in window)) {
-    ids.forEach(function (id) { extraMarkSection(id, true); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) extraMarkSection(entry.target.id);
-    });
-  }, { threshold: 0 });
-  ids.forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) io.observe(el);
-  });
-}
+function watchExtraSections() {}
 
 function resetExtra() {
   extraState = { seen: {} };

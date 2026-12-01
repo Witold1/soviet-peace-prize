@@ -537,13 +537,6 @@ html[data-display="phone"] .map-seq-comments.is-rise .map-seq-slip,
   transform: translate(-50%, -50%);
 }
 
-/* Question stays on the left. Only the note is centered. */
-html[data-display="phone"] .map-seq-comments.is-rise .map-seq-rail-ask .map-seq-slip,
-.map-seq-comments.is-rise .map-seq-rail-ask .map-seq-slip {
-  left: 0;
-  right: auto;
-  transform: none;
-}
 
 .map-squares {
   display: block;

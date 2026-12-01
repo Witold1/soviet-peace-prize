@@ -1473,7 +1473,7 @@ function renderMapSequence() {
     });
   }
 
-  // Narrow: the note is centered. The question sits above it, on the left.
+  // Narrow: question and note share one center. The question sits one gap above the note.
   // Both rise and both leave, including the last pair.
   function paintRise(p) {
     var travel = Math.max(160, comments ? comments.clientHeight : 0);
@@ -1515,8 +1515,8 @@ function renderMapSequence() {
       var step = slip.getAttribute("data-step") || "1";
       var note = noteH[step] || 0;
       var ask = askH[step] || 0;
-      // Top edge of the question sits one gap above the centered note.
-      place(slip, -(note / 2 + gap + ask), false);
+      // Same center as the note, then up by half of each box plus the gap.
+      place(slip, -(note / 2 + gap + ask / 2), true);
     });
     noteSlips.forEach(function (slip) {
       place(slip, 0, true);

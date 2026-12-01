@@ -854,9 +854,15 @@ function paintFoundingSlips() {
 
 function syncFounding() {
   if (!foundingUseSticky()) return;
-  foundingApplyStep(foundingStepName(foundingProgress()));
+  var steps = foundingAnnotSteps();
+  var step = foundingStepName(foundingProgress());
+  foundingApplyStep(step);
   paintFoundingSlips();
   paintFoundingScrub();
+  // page -> title is the first change. The second change opens the hymn.
+  if (steps.indexOf(step) >= 2 && typeof extraMarkSection === "function") {
+    extraMarkSection("decree-1949");
+  }
 }
 
 layoutFounding();

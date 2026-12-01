@@ -22,13 +22,12 @@ section > .viz:first-child { margin-top: 0; }
 }
 
 .figcap h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.35em;
+  display: block;
   margin: 0;
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   font: inherit;
   font-family: var(--font-display);
   font-size: 30px;
@@ -36,17 +35,21 @@ section > .viz:first-child { margin-top: 0; }
   letter-spacing: 0.02em;
   line-height: 1.25;
   white-space: nowrap;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  /* Horizontal pan is the browser's own scroll. pan-y alone made the finger
+     wait on the scripted scrollLeft path, which lags on iOS. */
+  touch-action: pan-x pan-y;
 }
 
-.figcap h2 > .fig-no {
-  flex: none;
+.figcap h2::-webkit-scrollbar {
+  display: none;
 }
 
-.figcap h2 > :not(.fig-no) {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.figcap h2.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 figcaption {
@@ -156,6 +159,19 @@ html:not([data-dev-plain]) #decree-1956,
 html:not([data-dev-plain]) #decree-1989 {
   outline: 1px dashed rgba(0, 0, 0, 0.45);
   outline-offset: -1px;
+}
+
+/* Off-screen postcard for language models that read the markup. */
+.llm-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .dev-controls {

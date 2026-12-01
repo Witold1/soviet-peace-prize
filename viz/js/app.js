@@ -229,7 +229,7 @@ window.addEventListener("resize", function () {
   var key = "laureates-dev-display-font";
   function currentFont() {
     var font = document.documentElement.getAttribute("data-display-font");
-    return font === "pravda" ? "pravda" : "belozerov";
+    return font === "belozerov" ? "belozerov" : "pravda";
   }
   function syncDisplayFont() {
     var font = currentFont();
@@ -266,7 +266,7 @@ window.addEventListener("resize", function () {
     try { sessionStorage.setItem(key, font); } catch (err) {}
     try {
       var url = new URL(window.location.href);
-      if (font === "belozerov") url.searchParams.delete("font");
+      if (font === "pravda") url.searchParams.delete("font");
       else url.searchParams.set("font", font);
       history.replaceState(null, "", url);
     } catch (err) {}

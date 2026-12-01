@@ -9,10 +9,6 @@ var heroCanvasDpr = 1;
 var heroCanvasW = 0;
 var heroCanvasH = 0;
 
-function heroCanvasFlight() {
-  return !heroReduced();
-}
-
 function heroCanvasEnsure() {
   var board = document.getElementById("hero-board");
   if (!board) return null;
@@ -26,10 +22,17 @@ function heroCanvasEnsure() {
   return canvas;
 }
 
+function heroCanvasDprFor(cssW) {
+  // Phone / narrow: 1x backing store. 161 drawImage frames at 2× hangs iOS.
+  var narrow = document.documentElement.getAttribute("data-display") === "phone"
+    || cssW <= 430;
+  return Math.min(narrow ? 1 : 2, window.devicePixelRatio || 1);
+}
+
 function heroCanvasResize(cssW, cssH) {
   var canvas = heroCanvasEnsure();
   if (!canvas || !heroCanvasCtx) return;
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var dpr = heroCanvasDprFor(cssW);
   var w = Math.max(1, Math.round(cssW));
   var h = Math.max(1, Math.round(cssH));
   if (w === heroCanvasW && h === heroCanvasH && dpr === heroCanvasDpr) return;
@@ -41,6 +44,20 @@ function heroCanvasResize(cssW, cssH) {
   canvas.style.width = w + "px";
   canvas.style.height = h + "px";
   heroCanvasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function heroCanvasClear() {
+  if (!heroCanvasCtx || !heroCanvasEl) return;
+  // Identity clear. A transformed clearRect on iOS leaves the previous
+  // frame's edges, which read as borders around the shrinking faces.
+  heroCanvasCtx.setTransform(1, 0, 0, 1, 0, 0);
+  heroCanvasCtx.clearRect(0, 0, heroCanvasEl.width, heroCanvasEl.height);
+  heroCanvasCtx.setTransform(heroCanvasDpr, 0, 0, heroCanvasDpr, 0, 0);
+}
+
+function heroCanvasReleaseDom() {
+  if (heroCanvasEl) heroCanvasEl.style.display = "none";
+  heroCanvasActive = false;
 }
 
 function heroCanvasHexPath(ctx, cx, cy, w, h) {
@@ -137,23 +154,26 @@ function heroCanvasPaint(t) {
   var tileH = tile * HERO_HEX_ASPECT;
   var gold = typeof GOLD === "string" ? GOLD : "#e2a320";
 
-  ctx.clearRect(0, 0, heroCanvasW, heroCanvasH);
+  heroCanvasClear();
+
+  var fameAmount = typeof heroFameLive === "number" ? heroFameLive : 1;
 
   for (var i = 0; i < heroMarks.length; i++) {
     var mark = heroMarks[i];
     var point = heroLayout.points[i];
     if (!point) continue;
     var fameTarget = mark.fame == null ? 1 : mark.fame;
-    var fameNow = heroLerp(1, fameTarget, typeof heroFameAmount === "function" ? heroFameAmount(heroTrackProgress()) : 0);
+    var fameNow = heroLerp(1, fameTarget, fameAmount);
     var w = heroLerp(cell * fameNow, tile, t);
     var h = heroLerp(cell * fameNow, tileH, t);
     var cx = heroLerp(point.x0, point.x1, t);
     var cy = heroLerp(point.y0, point.y1, t);
     var x = cx - w / 2;
     var y = cy - h / 2;
-    var img = mark.face && mark.face.querySelector("img");
-    var mirrored = !!(img && img.classList.contains("is-mirrored"));
-    var isPortrait = mark.el && mark.el.classList.contains("portrait");
+    var img = mark.img || (mark.face && mark.face.querySelector("img"));
+    if (img && !mark.img) mark.img = img;
+    var mirrored = !!mark.mirrored;
+    var isPortrait = !!mark.isPortrait;
 
     if (faceOpacity > 0.01 && img) {
       ctx.globalAlpha = faceOpacity;
@@ -188,6 +208,7 @@ function heroCanvasMount() {
   board.classList.add("is-canvas-flight", "is-animating", "is-faces-off");
   board.classList.remove("is-tiles-on");
   heroCanvasActive = true;
+  if (heroCanvasEl) heroCanvasEl.style.display = "block";
   return true;
 }
 

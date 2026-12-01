@@ -6,8 +6,7 @@ function sectionFadeReduced() {
 
 var SECTION_FADE_NODES = null;
 // Lock fade math to a stable viewport height. Live innerHeight jumps when the
-// mobile URL bar hides - on a tall section like #births (Fig. 8)
-// that makes opacity thresholds twitch and feels like a scroll jump.
+// mobile URL bar hides; that makes opacity thresholds twitch.
 var SECTION_FADE_HEIGHT = 0;
 
 function sectionFadeHeight() {
@@ -19,10 +18,21 @@ function refreshSectionFadeHeight() {
   SECTION_FADE_HEIGHT = window.innerHeight || 1;
 }
 
+function sectionFadeClear(ids) {
+  ids.forEach(function (id) {
+    var node = document.getElementById(id);
+    if (!node) return;
+    node.style.opacity = "";
+    delete node.dataset.fadeOpacity;
+  });
+}
+
 function sectionFadeNodes() {
   if (!SECTION_FADE_NODES) {
+    // Fig. 8, Keepsakes, and The data stay opaque - they close the story.
+    sectionFadeClear(["births", "extra-gamification", "data"]);
     SECTION_FADE_NODES = Array.prototype.slice.call(
-      document.querySelectorAll("#decree-1949, #occupation, #decree-1956, #years, #decree-1989, #ages, #births, #extra-gamification, #data, #footnotes")
+      document.querySelectorAll("#decree-1949, #occupation, #decree-1956, #years, #decree-1989, #ages, #footnotes")
     );
   }
   return SECTION_FADE_NODES;

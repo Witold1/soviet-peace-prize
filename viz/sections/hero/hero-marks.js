@@ -60,7 +60,18 @@ function heroBuildBoard(opts) {
     if (typeof WIKI_VIEWS === "object" && WIKI_VIEWS) {
       views = Number(WIKI_VIEWS[person.i]) || 0;
     }
-    marks.push({ el: mark, face: face, tile: tile, index: index, i: person.i, views: views });
+    var img = face.querySelector("img");
+    marks.push({
+      el: mark,
+      face: face,
+      tile: tile,
+      img: img || null,
+      mirrored: !!(img && img.classList.contains("is-mirrored")),
+      isPortrait: mark.classList.contains("portrait"),
+      index: index,
+      i: person.i,
+      views: views
+    });
   });
 
   return { board: hero, marks: marks, ordered: ordered, withPortrait: withPortrait };
