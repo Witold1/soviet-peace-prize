@@ -44,7 +44,7 @@ var DECREE_BERIA_ANNOTS = [
 ];
 
 var DECREE_MALENKOV_ANNOTS = [
-  { id: "malenkov", x: 0.405, y: 0.054, w: 0.57, h: 0.028, textKey: "destalinAnnotMalenkov" }
+  { id: "malenkov", x: 0.405, y: 0.054, w: 0.57, h: 0.063, textKey: "destalinAnnotMalenkov" }
 ];
 
 var UKAZ_ANNOT_SETS = [

@@ -73,12 +73,20 @@
   fill-opacity: 0.3;
 }
 
+/* Hull strokes sit above hexes. Keep them inert on touch so taps reach the
+   mark polygons (tip two-tap); mouse still gets stroke hover for filtering. */
 .occ-compound-hull {
-  pointer-events: stroke;
+  pointer-events: none;
   cursor: pointer;
   transition:
     stroke-opacity 0.18s ease,
     stroke-width 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ-compound-hull {
+    pointer-events: stroke;
+  }
 }
 
 .occ-compound-hull.is-dim,

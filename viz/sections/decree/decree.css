@@ -1023,6 +1023,17 @@ html[data-display="phone"] .chronicle-scrub {
   padding: 0 0.12em;
 }
 
+/* Same ink chip as Fig. 6 focus phrases. */
+.chronicle-slip mark.is-ink,
+.destalin-caption mark.is-ink {
+  background: #1a1a1a;
+  color: #f7f2ea;
+  padding: 0 0.16em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .chronicle-slip.is-live {
   z-index: 2;
   pointer-events: auto;

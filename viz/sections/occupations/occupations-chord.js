@@ -866,7 +866,7 @@ function occChordPaintStory() {
   var labels = parts ? parts.labels : Array.prototype.slice.call(svg.querySelectorAll(".occ-compound-svg-label"));
   var hexes = parts ? parts.hexes : Array.prototype.slice.call(svg.querySelectorAll("polygon[data-cluster]"));
   occChordClearMarks(svg, hulls, washes, labels, hexes);
-  if (occChordStory !== "triples" && occChordStory !== "civic") return;
+  if (occChordStory !== "multi" && occChordStory !== "triples" && occChordStory !== "civic") return;
 
   svg.classList.add("is-filtering");
   var compounds = {};
@@ -885,6 +885,22 @@ function occChordPaintStory() {
       if (kindClassOnly && l.dataset.kind !== "class") return;
       if (l.dataset.key === key) l.classList.add("is-hot");
     });
+  }
+
+  // 41%: same treatment as the triple beat — lit marks and their class
+  // frames stay, only the other laureates fade.
+  if (occChordStory === "multi") {
+    hexes.forEach(function (poly) {
+      if (poly.dataset.multi !== "1" && Number(poly.dataset.rawN) < 2) return;
+      poly.classList.add("is-hot");
+      if (poly.dataset.compound) {
+        compounds[poly.dataset.compound] = true;
+        poly.dataset.compound.split("|").forEach(function (k) { classKeys[k] = true; });
+      }
+    });
+    Object.keys(compounds).forEach(function (key) { hotChrome(key, false); });
+    Object.keys(classKeys).forEach(function (key) { hotChrome(key, true); });
+    return;
   }
 
   if (occChordStory === "civic") {
@@ -1011,6 +1027,16 @@ function renderOccChord() {
     occChordPaintStory();
   }
 
+  // Hover filter is mouse-only. On touch it steals the first tap (dims the
+  // flower) and fights tip.js two-tap open - worst on the final all-points
+  // view, the only chord step where this filter is even allowed.
+  function occChordHoverFilterOk(event) {
+    if (occChordStory) return false;
+    var type = event && event.pointerType;
+    if (type === "touch" || type === "pen") return false;
+    return true;
+  }
+
   function hotClass(key) {
     if (!key || occChordStory) return;
     occChordClearMarks(svg, hulls, washes, labels, hexes);
@@ -1065,19 +1091,25 @@ function renderOccChord() {
   }
 
   hulls.forEach(function (hull) {
-    hull.addEventListener("pointerenter", function () {
+    hull.addEventListener("pointerenter", function (event) {
+      if (!occChordHoverFilterOk(event)) return;
       if (hull.dataset.kind === "hub") hotCompound(hull.dataset.key);
       else hotClass(hull.dataset.key);
     });
-    hull.addEventListener("pointerleave", clearHot);
+    hull.addEventListener("pointerleave", function (event) {
+      if (!occChordHoverFilterOk(event)) return;
+      clearHot();
+    });
   });
   svg.addEventListener("pointerover", function (event) {
+    if (!occChordHoverFilterOk(event)) return;
     var poly = event.target.closest && event.target.closest("polygon[data-cluster]");
     if (!poly) return;
     if (poly.dataset.multi === "1" && poly.dataset.compound) hotCompound(poly.dataset.compound);
     else hotClass(poly.dataset.cluster);
   });
   svg.addEventListener("pointerout", function (event) {
+    if (!occChordHoverFilterOk(event)) return;
     var next = event.relatedTarget && event.relatedTarget.closest
       ? event.relatedTarget.closest("polygon[data-cluster], .occ-compound-hull")
       : null;

@@ -363,6 +363,9 @@ function deactivate(mark) {
 
 document.body.addEventListener("pointerover", function (event) {
   if (isTouchPointer(event.pointerType)) return;
+  // After a touch, browsers may synthesize mouse pointerover; do not treat
+  // that as hover or it opens/closes the tip and resets the two-tap arm.
+  if (isTouchPointer(lastPointerType)) return;
   if (insideTip(event.target)) return;
   if (pinned || armed) return;
   const mark = markFrom(event.target);
@@ -372,12 +375,14 @@ document.body.addEventListener("pointerover", function (event) {
 
 document.body.addEventListener("pointermove", function (event) {
   if (isTouchPointer(event.pointerType)) return;
+  if (isTouchPointer(lastPointerType)) return;
   if (!current || pinned || armed || tip.hidden || insideTip(event.target)) return;
   placeTip(event.clientX, event.clientY);
 });
 
 document.body.addEventListener("pointerout", function (event) {
   if (isTouchPointer(event.pointerType)) return;
+  if (isTouchPointer(lastPointerType)) return;
   const toTip = insideTip(event.relatedTarget);
   const mark = markFrom(event.target);
   if (mark) {

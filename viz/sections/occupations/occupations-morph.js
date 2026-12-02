@@ -337,6 +337,7 @@ function occPaintNarrowChordStory() {
   var story = null;
   if (step === "6") story = "civic";
   else if (step === "5") story = "triples";
+  else if (step === "4") story = "multi";
   occChordSetStory(story);
 }
 
@@ -1470,8 +1471,10 @@ function occChordStoryForProgress(progress) {
   var tick = occStackTick(progress);
   var civic = occSlipLocal(tick, 6);
   var triples = occSlipLocal(tick, 5);
+  var multi = occSlipLocal(tick, 4);
   if (civic >= 0.12 && civic <= 1.02) return "civic";
   if (triples >= 0.12 && triples <= 1.02) return "triples";
+  if (multi >= 0.12 && multi <= 1.02) return "multi";
   return null;
 }
 
