@@ -416,6 +416,20 @@ html[data-display="phone"] .press-scrub {
   --mark-curve-layer: var(--mark-curve);
 }
 
+.press-slip .press-rain-mark {
+  --mark-pad-x: 0.14em;
+  --mark-pad-y: 0.06em;
+  --mark-tilt: 0deg;
+  --mark-shift: 0%;
+  --mark-wash-h: 92%;
+  --mark-curve-h: 0.4em;
+  --mark-curve-w: 108%;
+  --mark-curve-y: 96%;
+  --mark-curve-layer: var(--mark-curve);
+  font-weight: 700;
+}
+
+.press-slip .press-rain-mark,
 .press-rain-line.is-hot.is-live {
   --mark-wash: rgba(242, 201, 77, 0.62);
   --mark-blob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath fill='%23f2c94d' fill-opacity='0.72' d='M3 24c26-14 55-19 86-15 34 5 61 17 97 13 28-3 40-12 51-7 2 10-12 16-30 17-40 3-78-5-118-3-30 2-58 8-86 2-4-1-8-5-10-7z'/%3E%3Cpath fill='%23e8b020' fill-opacity='0.35' d='M12 20c46-9 90-5 132 4 24 5 44 2 62-4v8c-20 6-44 7-70 3-40-6-84-11-124-6-4 0-6-3-6-5 2-1 4 0 6 0z'/%3E%3C/svg%3E");
@@ -515,6 +529,45 @@ html[data-display="phone"] .press-scrub {
   pointer-events: auto;
 }
 
+.press-slip {
+  box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: max-content;
+  max-width: min(36rem, 88%);
+  margin: 0;
+  padding: 0.48rem 0.78rem;
+  border: 1px solid rgba(26, 26, 26, 0.62);
+  background: rgba(255, 255, 255, 0.94);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.press-slip.is-live {
+  pointer-events: auto;
+}
+
+.press-stage.is-slip-step .press-folder,
+.press-stage:has(> .press-slip.is-live) .press-folder {
+  visibility: hidden;
+}
+
+html[data-display="phone"] .press-slip {
+  max-width: 92%;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.9rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .press-scrub {
     display: none;
@@ -567,5 +620,22 @@ html[data-display="phone"] .press-scrub {
     transform: none;
     text-align: left;
     pointer-events: auto;
+  }
+
+  .press-slip {
+    position: static;
+    left: auto;
+    top: auto;
+    z-index: auto;
+    width: auto;
+    max-width: min(36rem, 100%);
+    transform: none;
+    opacity: 1;
+    margin: 0.75rem 0;
+    pointer-events: auto;
+  }
+
+  .press-stage:has(> .press-slip.is-live) .press-folder {
+    visibility: visible;
   }
 }

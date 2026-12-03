@@ -1,4 +1,4 @@
-/* Corpus of Pravda decree pages: a small wall, then two pages large enough to read. */
+/* Corpus of Pravda decree pages: a small wall, then marked examples in a slider. */
 
 .data-wall {
   display: grid;
@@ -38,16 +38,103 @@
 }
 
 .data-strips {
+  margin-top: 28px;
+  container-type: inline-size;
+}
+
+.data-slider-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.data-slider-step,
+.data-slider-dots button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+.data-slider-step {
+  width: 32px;
+  height: 32px;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.data-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.data-slider-dots button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.data-slider-dots button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -4px 0 0 -4px;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+
+.data-slider-dots button[aria-current="true"] {
+  cursor: default;
+}
+
+.data-slider-dots button[aria-current="true"]::before {
+  background: #000;
+}
+
+.data-slider-step:focus-visible,
+.data-slider-dots button:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 3px;
+}
+
+.data-slide {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px 16px;
   align-items: start;
-  margin-top: 28px;
+}
+
+.data-slide[hidden] {
+  display: none;
 }
 
 .data-strip {
   margin: 0;
+  min-width: 0;
   scroll-margin-top: 24px;
+}
+
+.data-slide-tool {
+  /* Same block height as the taller of the two decree pages beside it. */
+  height: calc((100cqi - 16px) / 2 * 1866 / 1280);
+  align-content: center;
+}
+
+.data-strip-tool {
+  grid-column: 1 / -1;
+}
+
+.data-strip-tool img {
+  border: 1px solid var(--line);
 }
 
 .data-sheet {
@@ -87,7 +174,14 @@
   }
 
   .data-strips {
-    gap: 14px 10px;
     margin-top: 22px;
+  }
+
+  .data-slide {
+    gap: 14px 10px;
+  }
+
+  .data-slide-tool {
+    height: calc((100cqi - 10px) / 2 * 1866 / 1280);
   }
 }

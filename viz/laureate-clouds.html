@@ -202,6 +202,11 @@
         </div>
       </div>
     </section>
+    <div class="essay press-bridge">
+      <p data-i18n="pressBridge1" data-i18n-html>Однако вместе с новыми конфликтами росла и популярность международных движений и конгрессов за мир. Например, для одного из таких конгрессов, проходившего в Париже в 1949 году, Пабло Пикассо создал изображение белой голубки - <em>La Colombe</em>, которая вскоре стала известным всем символом мира.</p>
+      <p data-i18n="pressBridge2" data-i18n-html>Созданную примерно в то же время в Москве международную награду часто рассматривают как альтернативу Нобелевской премии мира. В одном из оцифрованных <a href="https://docs.historyrussia.org/ru/nodes/441325-fadeev-stalinu-ob-uchrezhdenii-mezhdunarodnyh-premiy-sovetskogo-soyuza-11-noyabrya-1949-g#mode/inspect/page/1/zoom/4">архивных документов</a> действительно встречается утверждение, что <button type="button" class="fn-ref" id="fnref-15" data-fn="15">члены Нобелевского комитета</button> начали «угодничать перед англо-американскими империалистами». Новая советская премия, в свою очередь, должна была поддерживать миролюбивые прогрессивные силы во всех странах мира. Конечно, в противоположном лагере раскалывающегося мира новую советскую международную награду также стали считать инструментом идеологического влияния.</p>
+      <p data-i18n="pressBridge3">В любом случае на разных театрах глобального противостояния, известного как холодная война, вспыхивали всё новые «пожары». На этом фоне в истории послевоенного движения за мир открывалась новая глава — и зажигались новые звёзды.</p>
+    </div>
     <section id="decree-1949">
     <figure class="doc" id="founding-fig">
       <div class="chronicle-scrolly" id="founding-scrolly">
@@ -799,7 +804,16 @@
         <p data-i18n="dataLorem1" data-i18n-html>Основным источником данных был полный архив советской газеты «Правда». Для цикла подготовки данных были размечены старые газеты вручную и с помощью <a href="https://github.com/PADDLEPADDLE/PADDLEOCR">PaddleOCR-VL-1.6</a>, ведущей на сегодня Visual-Language-Model для задач Optical Character Recognition и Complex Semantic Layout Analysis.</p>
         <p data-i18n="dataLorem2">Указы о награждениях международной премией публиковались в газете дословно. Обычно из номера можно узнать год награждения, фамилию и имя, страну аффилиации и короткую выжимку биографии. Для сбора и проверки дополнительных данных, таких как точное место рождения, даты рождения и смерти, мы использовали AI-агентов, которые обходили их и сверяли с массивом данных от фонда Викимедиа - Википедия и Викиданные на всех доступных языках. Дополнительно мы просили агентов выделить биографические справки - род занятий, страну деятельности, где возможно. Другие первичные источники, например архив Комитета по Международным Ленинским премиям мира, 1949-1991 (Ф. Р-9522, 1 оп., 194 ед. хр., крайние даты: 1949-1991, Государственный архив Российской Федерации) вероятно до сих пор не оцифрованы - но некоторые работы онлайн показывают, что кроме текста указов там также хранятся стенограммы совещаний наградных комитетов. Другие вторичные источники, такие как Ежегодники Большой советской энциклопедии за все годы, практически недоступны онлайн и иногда содержат фактические ошибки.</p>
       </div>
-      <div class="data-strips">
+      <div class="data-strips" id="data-strips">
+        <div class="data-slider-bar">
+          <button type="button" class="data-slider-step" data-dir="-1" data-i18n-aria="dataSliderPrev" aria-label="Previous example"><span aria-hidden="true">←</span></button>
+          <div class="data-slider-dots" data-i18n-aria="dataSliderDots" aria-label="Marked examples">
+            <button type="button" data-slide="0" aria-current="true" data-i18n-aria="dataSliderPages" aria-label="Marked decree pages"></button>
+            <button type="button" data-slide="1" data-i18n-aria="dataSliderTool" aria-label="Portrait annotator"></button>
+          </div>
+          <button type="button" class="data-slider-step" data-dir="1" data-i18n-aria="dataSliderNext" aria-label="Next example"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="data-slide is-current">
         <figure class="data-strip" id="data-1953">
           <div class="data-sheet">
             <img src="../figures/data-pages/strips/1953.jpg" width="1280" height="1866" alt="Pravda, 21 December 1953, page 1, the decree awarding the prize for 1953." data-i18n-alt="dataStrip1953Alt" loading="lazy" decoding="async">
@@ -830,6 +844,12 @@
             </svg>
           </div>
         </figure>
+        </div>
+        <div class="data-slide data-slide-tool" hidden>
+        <figure class="data-strip data-strip-tool" id="data-tool">
+          <img src="../figures/custom_tool_ui.JPG" width="2555" height="1144" alt="The annotator used to mark portrait boxes on a Pravda page and assign each box to a laureate." data-i18n-alt="dataStripToolAlt" loading="lazy" decoding="async">
+        </figure>
+        </div>
       </div>
     </section>
 
@@ -893,6 +913,14 @@
         <li id="fn-13">
           <span data-i18n="fn13" data-i18n-html>We collected real page views by people (not robots) on Wikipedia in every language for 60 days: from 2 October through 30 November 2026. We used <a href="https://www.mediawiki.org/wiki/Extension:PageViewInfo">PageViewInfo</a>. An example request: https://{language}.wikipedia.org/w/api.php?action=query&amp;prop=pageviews, for example see <a href="https://en.wikipedia.org/w/api.php?action=query&amp;prop=pageviews&amp;titles=Pablo_Picasso">Pablo_Picasso’s in English Wikipedia</a>. In total there were more than 5500 pages.</span>
           <a class="footnotes-back" href="#fnref-13" data-i18n="fnBackLink">To the text</a>
+        </li>
+        <li id="fn-14">
+          <span data-i18n="fn14" data-i18n-html>We use headlines from the Soviet newspaper <em>Pravda</em>. The conflicts we selected are mixed visually with the events of peacetime routine. Some headlines are generated for now, so the event is easier to describe. A fuller list of conflicts since 1945 is in <a href="https://www.armyupress.army.mil/Portals/7/military-review/Archives/English/Dir-Select/military-review-december-1962-original.pdf">Peace in Our Time: Fact or Fable?</a>, <em>Military Review</em>, December 1962, pp. 55–58. Newspaper analysis as a way to describe the Cold War narrative is used, for example, in <a href="https://www.jstor.org/stable/24758258">How Dominant Narratives Rise and Fall: Military Conflict, Politics, and the Cold War Consensus</a>.</span>
+          <a class="footnotes-back" href="#fnref-14" data-i18n="fnBackLink">To the text</a>
+        </li>
+        <li id="fn-15">
+          <span data-i18n="fn15" data-i18n-html>Debates over the Nobel Committee’s commitment to the anti-war principles expressed in Alfred Nobel’s <a href="https://www.nobelpeaceprize.org/nobel-peace-prize/history/alfred-nobel-s-will">last will</a> have been around since the founding date and continue to this day. Nobel prize's website maintains a page about some selected <a href="https://www.nobelprize.org/prizes/themes/controversies-and-criticisms/">controversies and criticisms</a> from the past.</span>
+          <a class="footnotes-back" href="#fnref-15" data-i18n="fnBackLink">To the text</a>
         </li>
       </ol>
     </section>
@@ -977,6 +1005,7 @@
   <script src="sections/extra-gamification/extra-gamification.js"></script>
   <script src="sections/footnotes/footnotes.js"></script>
   <script src="sections/press/press.js"></script>
+  <script src="sections/data/data.js"></script>
   <script src="sections/toc/toc.js"></script>
   <script src="js/shared/figcap-pan.js"></script>
   <script src="js/shared/section-fade.js"></script>

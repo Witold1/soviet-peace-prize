@@ -82,6 +82,14 @@ h2 {
   margin-bottom: 0;
 }
 
+.essay.press-bridge {
+  margin: 18px 0 40px;
+}
+
+.essay.prize-bridge {
+  margin: 1.75rem 0 2.5rem;
+}
+
 .lead {
   margin: 0 0 8px;
 }

@@ -161,7 +161,7 @@ function buildPressSample() {
     "1949-10-16"
   ];
   var reds = [
-    { iso: eventDates[0], ru: "Об объявлении 3 сентября ПРАЗДНИКОМ ПОБЕДЫ", en: "On declaring 3 September a VICTORY DAY public holiday", filler: true, instability: true }
+    { iso: eventDates[0], ru: "Об объявлении 3 сентября ПРАЗДНИКОМ ПОБЕДЫ НАД ЯПОНИЕЙ", en: "On declaring 3 September a VICTORY OVER JAPAN DAY public holiday", filler: true, instability: true }
   ];
   PRESS_PEACE.forEach(function (pair, index) {
     reds.push({ iso: eventDates[index + 1], ru: pair[0], en: pair[1], filler: true, instability: true });

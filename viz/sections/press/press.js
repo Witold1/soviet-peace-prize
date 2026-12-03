@@ -23,6 +23,11 @@ function pressIssue(iso) {
   var monthsEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var n = Math.round((utc - yearStart) / 86400000) + 1;
   var serial = 11459 + delta;
+  // 3 September 1945 is printed as no. 211 (9982), not the calendar-day count.
+  if (iso === "1945-09-03") {
+    n = 211;
+    serial = 9982;
+  }
   var edition = n + " (" + serial + ")";
   if (lang === "ru") {
     return {
@@ -40,7 +45,13 @@ function pressIssue(iso) {
 
 function syncIssue(iso) {
   var issue = document.getElementById("press-issue");
-  if (!issue || !iso) return;
+  if (!issue) return;
+  if (!iso) {
+    issue.hidden = true;
+    delete issue.dataset.iso;
+    return;
+  }
+  issue.hidden = false;
   if (issue.dataset.iso === iso && issue.dataset.lang === lang) return;
   issue.dataset.iso = iso;
   issue.dataset.lang = lang;
@@ -306,15 +317,39 @@ function layoutPress() {
   reel.style.transform = "none";
   pressEvents = redEvents();
   pressStep = pressStepSize();
-  pressTravel = pressEvents.length * pressStep + (pressEvents.length ? pressTail() : 0);
+  pressTravel = pressTravelForEvents();
   buildPressScrub();
   section.style.height = (pin.offsetHeight + pressTravel) + "px";
 }
 
-function redEvents() {
-  return pressRows.filter(function (row) {
-    return row.classList.contains("is-instability") || row.classList.contains("is-prize");
+function ensurePressSlip() {
+  var slip = document.getElementById("press-slip-allies");
+  if (!slip) {
+    slip = document.createElement("p");
+    slip.id = "press-slip-allies";
+    slip.className = "press-slip";
+    slip.setAttribute("data-i18n", "pressSlipAllies");
+    slip.setAttribute("data-i18n-html", "");
+  }
+  slip.innerHTML = typeof t === "function" ? t("pressSlipAllies") : "";
+  var victory = null;
+  pressRows.forEach(function (row) {
+    if (row.dataset && row.dataset.ru === "Об объявлении 3 сентября ПРАЗДНИКОМ ПОБЕДЫ НАД ЯПОНИЕЙ") victory = row;
   });
+  var stage = document.querySelector("#prize .press-stage");
+  if (pressReduced() && victory) victory.insertAdjacentElement("afterend", slip);
+  else if (stage) stage.appendChild(slip);
+  return slip;
+}
+
+function redEvents() {
+  var events = [];
+  pressRows.forEach(function (row) {
+    if (!(row.classList.contains("is-instability") || row.classList.contains("is-prize"))) return;
+    events.push(row);
+    if (row.dataset.ru === "Об объявлении 3 сентября ПРАЗДНИКОМ ПОБЕДЫ НАД ЯПОНИЕЙ") events.push(ensurePressSlip());
+  });
+  return events;
 }
 
 
@@ -327,39 +362,122 @@ function syncPress() {
     var resting = pressEvents[0];
     markInstability(resting);
     syncIssue(resting ? resting.dataset.iso : pressRows[0].dataset.iso);
+    paintPressSlip(0);
     return;
   }
   var passed = Math.min(pressTravel, Math.max(0, 16 - section.getBoundingClientRect().top));
-  var index = 0;
-  if (pressEvents.length) {
-    index = Math.min(pressEvents.length - 1, Math.floor(passed / pressStep));
-  }
-  var currentEvent = pressEvents[index] || null;
-  markInstability(currentEvent);
-  syncIssue(currentEvent ? currentEvent.dataset.iso : pressRows[0].dataset.iso);
+  var at = pressEventAt(passed);
+  markInstability(at.event);
+  syncIssue(at.event && at.event.dataset.iso ? at.event.dataset.iso : null);
+  paintPressSlip(at);
   paintPressScrub(pressTravel ? passed / pressTravel : 0);
 }
 
-function pressSegments() {
-  if (!pressEvents.length) return 0;
-  return pressEvents.length + (pressTail() ? 1 : 0);
+var PRESS_SLIP_BEATS = 3;
+
+function pressBeat(event) {
+  return event && event.classList && event.classList.contains("press-slip") ? PRESS_SLIP_BEATS : 1;
+}
+
+function pressBeatLine() {
+  var starts = [];
+  var cursor = 0;
+  pressEvents.forEach(function (event) {
+    starts.push(cursor);
+    cursor += pressBeat(event) * pressStep;
+  });
+  return { starts: starts, end: cursor };
+}
+
+function pressTravelForEvents() {
+  var line = pressBeatLine();
+  return line.end + (pressEvents.length ? pressTail() : 0);
+}
+
+function pressEventAt(passed) {
+  var line = pressBeatLine();
+  var index = 0;
+  var i;
+  for (i = 0; i < pressEvents.length; i++) {
+    var next = i + 1 < line.starts.length ? line.starts[i + 1] : line.end;
+    if (passed < next) {
+      index = i;
+      break;
+    }
+    index = i;
+  }
+  var event = pressEvents[index] || null;
+  var span = Math.max(pressBeat(event) * pressStep, 1);
+  var start = line.starts[index] || 0;
+  return { index: index, event: event, local: (passed - start) / span };
+}
+
+function pressSmoother(t) {
+  t = Math.max(0, Math.min(1, t));
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+function pressSlipShift(t, travel) {
+  var enterEnd = 0.28;
+  var exitStart = 0.55;
+  if (t <= enterEnd) return travel + pressSmoother(t / enterEnd) * (0 - travel);
+  if (t >= exitStart) return pressSmoother((t - exitStart) / (1 - exitStart)) * -travel;
+  return 0;
+}
+
+function pressSlipOpacity(t) {
+  if (t <= 0.22) return pressSmoother(t / 0.22);
+  if (t >= 0.78) return pressSmoother((1 - t) / 0.22);
+  return 1;
+}
+
+function paintPressSlip(at) {
+  var slip = document.getElementById("press-slip-allies");
+  if (!slip) return;
+  if (pressReduced()) {
+    slip.style.transform = "";
+    slip.style.opacity = "";
+    return;
+  }
+  var stage = slip.parentElement;
+  var travel = Math.max(160, (stage && stage.clientHeight) || 0);
+  var local = at && at.event === slip ? at.local : -1;
+  if (at && at.event !== slip && pressEvents.indexOf(slip) >= 0 && pressEvents.indexOf(slip) < at.index) {
+    local = 2;
+  }
+  var shift = travel;
+  var opacity = 0;
+  if (local > 1) {
+    shift = -travel;
+  } else if (local >= 0) {
+    shift = pressSlipShift(local, travel);
+    opacity = pressSlipOpacity(local);
+  }
+  slip.style.transform = "translate(-50%, -50%) translateY(" + shift.toFixed(2) + "px)";
+  slip.style.opacity = opacity.toFixed(3);
+  var live = opacity > 0.15 && local >= 0 && local <= 1;
+  slip.classList.toggle("is-live", live);
+  if (live) slip.removeAttribute("aria-hidden");
+  else slip.setAttribute("aria-hidden", "true");
 }
 
 function buildPressScrub() {
   var host = document.getElementById("press-scrub-marks");
   var scrub = document.getElementById("press-scrub");
   if (!host || !scrub) return;
-  var segments = pressSegments();
-  if (host.dataset.segments !== String(segments)) {
-    host.dataset.segments = String(segments);
+  var line = pressBeatLine();
+  var total = pressTravel || 1;
+  var cuts = line.starts.concat([line.end, total]);
+  var signature = cuts.join(",");
+  if (host.dataset.cuts !== signature) {
+    host.dataset.cuts = signature;
     host.replaceChildren();
-    var i;
-    for (i = 0; i <= segments; i++) {
+    cuts.forEach(function (cut) {
       var mark = document.createElement("span");
       mark.className = "press-scrub-mark";
-      mark.style.left = (segments ? (i / segments) * 100 : 0).toFixed(2) + "%";
+      mark.style.left = ((cut / total) * 100).toFixed(2) + "%";
       host.appendChild(mark);
-    }
+    });
   }
   var input = document.getElementById("press-scrub-input");
   if (input && !input.dataset.bound) {
@@ -422,12 +540,15 @@ function clearFade(frame) {
 }
 
 function markInstability(current) {
+  var slip = current && current.classList && current.classList.contains("press-slip");
   if (current !== pressCurrent) {
     if (pressCurrent) pressCurrent.classList.remove("is-current");
-    if (current) current.classList.add("is-current");
+    if (current && !slip) current.classList.add("is-current");
     pressCurrent = current;
   }
-  var key = current ? current.dataset.ru : "";
+  var stage = document.querySelector("#prize .press-stage");
+  if (stage) stage.classList.toggle("is-slip-step", !!slip);
+  var key = !slip && current ? current.dataset.ru : "";
   document.querySelectorAll(".press-rain-line.is-hot").forEach(function (line) {
     line.classList.toggle("is-live", !!key && line.dataset.ru === key);
   });
